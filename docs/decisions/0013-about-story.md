@@ -1,0 +1,29 @@
+# 0013 – "Om mig": "Vägen hit" with the timeline
+
+- **Date:** 2026-11-20
+- **Status:** Decided, built
+- **Decided by:** Caroline Lindström; built by Claude Code
+
+## In short
+
+"Vägen hit" follows the design's story version (`OmMigB.dc.html`): a tinted band with the timeline ("I korthet") in a narrow column that stays in view beside the story, the opening line in the display font, highlighted words, a taped polaroid in the text, and the Askås film with a quote and a link.
+
+## Decisions
+
+**Block editor content, styled by group classes.** Unlike the hero (0012) there is no script and nothing the content can break, so the words stay in the editor where Caroline writes them. The theme styles the groups she names: `about-story` (around the two columns), `about-timeline`, `about-road-here`, `about-polaroid` and `about-askas`. The cost: the layout depends on those classes and the blocks' order, which the README lists.
+
+**The timeline needs no extra markup.** Each list item is "when", a line break, "what". `::first-line` gives the first line the step's colour and the mono font, so the list stays a plain list in the editor.
+
+**A lilac band in light mode** (Caroline's call). The design's light band is warm beige, which doesn't belong to the site's cool light palette. Dark mode uses the design's `#1A1827` (the existing `--color-bg-tint`), light mode `#F4F2FD`. The timeline's coloured text gets darker shades in light mode, each checked against the band: `#8A6A00` 4.58:1, `#5B4FC4` 5.64:1, `#1D5C96` 6.27:1 (WCAG 2.2 SC 1.4.3, 4.5:1). In dark mode the design's yellow, lilac and sky are 11:1 or more.
+
+**The editor's highlight colours are overridden.** The editor's Highlight writes a colour into each `<mark>`'s style attribute. The story's marker stroke replaces it (with `!important`, the only way past an inline style), one colour per paragraph that has any, yellow, lilac, sky (`:nth-child(… of p:has(mark))`).
+
+**Smaller than the design in two places:**
+- The film's yellow plate sticks out 12 px and turns 2°, not 16 px and 3°: at 800 to 1100 px the design's corner reached past the page's side margin and the page scrolled sideways.
+- The polaroid doesn't lean out of the text column (the design pulls it 80 px right), for the same reason.
+
+**No italic quote.** The design sets the Askås quote in italic; the site's fonts have no italic (0001), and a faked one reads poorly. It's muted, with a yellow line, instead.
+
+**No scroll reveal.** The design slides each paragraph up as it scrolls in. Left out for now: it's motion on every paragraph of a long text, and the page reads fine without it. Easy to add later behind `@supports (animation-timeline: view())` and `data-motion="on"`.
+
+**The polaroid's tape lies in the flow, not `position: absolute`.** axe treats an absolutely placed pseudo-element with a background, bigger than a quarter of the text's own box, as an unknown background behind it, and reported the small caption as "needs review". It skips pseudo-elements that aren't absolutely placed, so the tape is a block pulled over the edge with negative margins.

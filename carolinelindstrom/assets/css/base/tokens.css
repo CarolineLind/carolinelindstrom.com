@@ -367,6 +367,17 @@ Breakpoints (media queries can't read variables):
   --radius-code-squircle: 32px;
 
   /*
+  "Vägen hit" on "Om mig" (components/about-story.css): the band behind it, the
+  timeline's text colours (4.5:1 against the band in both modes) and the
+  film's background before it plays
+  */
+  --color-story-bg: var(--color-bg-tint);
+  --color-story-yellow: var(--color-yellow);
+  --color-story-lilac: var(--color-lilac);
+  --color-story-sky: var(--color-sky);
+  --color-video-bg: #0E0D16;
+
+  /*
   "Om mig" hero (components/about-hero.css): the page's h1, three taped
   polaroids that spread on hover and can be dragged, and doodles that rock
   slowly beside them (--dur-bob, paused with motion off). The polaroid is
@@ -458,6 +469,12 @@ selectors that name it untouched, so it doesn't affect the site.
 
   /* Start page hero paper: a soft, tinted shadow on the light background */
   --color-paper-shadow: rgb(40 30 80 / 28%);
+
+  /* "Vägen hit": a lilac band (Caroline's call), and text colours that pass 4.5:1 on it */
+  --color-story-bg: #F4F2FD;
+  --color-story-yellow: #8A6A00;
+  --color-story-lilac: #5B4FC4;
+  --color-story-sky: #1D5C96;
 
   /* "Om mig" polaroids: a soft, tinted shadow, a light empty photo area and a thin outline */
   --color-polaroid-empty: #E3E1F0;

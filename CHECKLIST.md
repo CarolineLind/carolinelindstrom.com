@@ -125,7 +125,9 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] Hero: polaroids that spread, drag and shuffle; words and images in Customize → "Om mig" (decision 0012)
   - [ ] Review (Caroline): dragging the polaroids on a real phone; does a thumb on a polaroid get in the way of scrolling?
   - [ ] Om mig content in WordPress (Caroline): remove the old hero (cover block with the h1 "Vem är jag då?" and the text); until then the page has two h1s. Add the three pictures and their alt text in Customize → "Om mig"
-  - [ ] "Vägen hit" (story with the facts column). The design's light palette there (warm beige) is wrong and needs adjusting
+  - [x] "Vägen hit": the timeline beside the story, a lilac band in light mode (decision 0013)
+  - [ ] "Vägen hit" content in WordPress (Caroline): move the polaroid group up to just after the first story paragraph, so the text wraps around it; group the film, its caption, the quote and the link in an `about-askas` group (film as a video or embed block with its caption, the quote as a quote block, the link as a link); highlight the three words
+  - [ ] Discuss: the design's scroll reveal on the story's paragraphs (left out, decision 0013)
   - [ ] Verktyg, Utanför skärmen
 - [x] Reading time and word count above every page, publish and update dates below (decision 0012)
 - [ ] Tillgänglighet

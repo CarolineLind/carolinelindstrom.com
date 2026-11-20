@@ -1,0 +1,409 @@
+/* --------------------------------------------------
+ * ------------------ ABOUT STORY -------------------
+ * -------------------------------------------------- */
+
+/*
+"Vägen hit" on "Om mig", as in the design's story version (OmMigB): a tinted
+band with the timeline ("I korthet") in a narrow column that stays in view
+beside the story, a taped polaroid in the text, highlighted words, and the
+Askås film with a quote and a link.
+All of it is block editor content, styled by the classes Caroline gives the
+groups (Block → Advanced → Additional CSS class):
+  .about-story      a group around the two below (the band and the columns)
+  .about-timeline   "// i korthet" and a list, one item per step: when, a
+                    line break, then what ("8 år" ↵ "Advokat?")
+  .about-road-here  the story: h2, paragraphs, an .about-polaroid group and
+                    an .about-askas group (the film, the quote, the link)
+Decision: docs/decisions/0013-about-story.md.
+*/
+
+/* ---------------------- BAND ---------------------- */
+
+/*
+The band reaches the window's edges: a shadow as wide as the screen in the
+same colour, clipped to the band's height, so the content keeps the page's
+column
+*/
+.entry-content > .about-story {
+  max-width: none;
+  margin-block: var(--space-11);
+  padding-block: var(--space-14);
+  background-color: var(--color-story-bg);
+  box-shadow: 0 0 0 100vmax var(--color-story-bg);
+  clip-path: inset(0 -100vmax);
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+/* The timeline and the story side by side from 1000 px, stacked below */
+.about-story > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (width >= 1000px) {
+  .about-story > .wp-block-group__inner-container {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-13);
+  }
+}
+
+/* The editor's spacing between blocks doesn't apply inside the grid */
+.about-story > .wp-block-group__inner-container > * {
+  margin: 0;
+}
+
+/* -------------------- TIMELINE -------------------- */
+
+/*
+Stays in view while the story scrolls past, below the sticky header
+(--header-height, CLAUDE.md). Only beside the story: stacked it scrolls away
+*/
+@media (width >= 1000px) {
+  .about-timeline {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-7));
+  }
+}
+
+.about-timeline > .wp-block-group__inner-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about-timeline > .wp-block-group__inner-container > * {
+  margin: 0;
+}
+
+/* "// i korthet" */
+.about-timeline p {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
+
+/* A line down the side with a dot at each step */
+.about-timeline :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--color-border);
+  list-style: none;
+}
+
+/*
+Each step: when (the first line, in the step's colour) and what (the display
+font). ::first-line styles the line before the break, so the list needs no
+extra markup. Colours go yellow, lilac, sky and round again
+*/
+.about-timeline li {
+  --step: var(--color-story-yellow);
+  --step-dot: var(--color-ring-yellow);
+
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: var(--fw-display);
+  line-height: 1.3;
+  letter-spacing: var(--ls-tight);
+}
+
+.about-timeline li:nth-child(3n + 2) {
+  --step: var(--color-story-lilac);
+  --step-dot: var(--color-ring-lilac);
+}
+
+.about-timeline li:nth-child(3n) {
+  --step: var(--color-story-sky);
+  --step-dot: var(--color-ring-sky);
+}
+
+.about-timeline li::first-line {
+  color: var(--step);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+}
+
+.about-timeline li::before {
+  position: absolute;
+  top: 5px;
+  left: -26px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--step-dot);
+  content: "";
+}
+
+/* --------------------- STORY ---------------------- */
+
+.about-road-here {
+  max-width: var(--measure-wide);
+}
+
+.about-road-here > .wp-block-group__inner-container > * {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-6);
+}
+
+.about-road-here h2 {
+  margin-bottom: var(--space-7);
+}
+
+/* The first paragraph after the heading is the story's opening line */
+.about-road-here h2 + p {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--fw-display);
+  line-height: 1.35;
+  letter-spacing: var(--ls-tight);
+}
+
+/*
+Highlighted words (Format → Highlight in the editor): a soft marker stroke
+under the lower part of the word, one colour per paragraph that has any,
+yellow, lilac, sky and round again. The editor writes the colour it was
+given into the mark's style attribute; the story's own colours win over it
+*/
+.about-road-here mark {
+  --mark: var(--color-ring-yellow);
+
+  /* stylelint-disable declaration-no-important -- overrides the inline colours the editor's Highlight writes */
+  background: none !important;
+  color: inherit !important;
+
+  /* stylelint-enable declaration-no-important */
+  box-shadow: inset 0 -.38em 0 color-mix(in srgb, var(--mark) 30%, transparent);
+}
+
+.about-road-here p:nth-child(3n + 2 of p:has(mark)) mark {
+  --mark: var(--color-ring-lilac);
+}
+
+.about-road-here p:nth-child(3n of p:has(mark)) mark {
+  --mark: var(--color-ring-sky);
+}
+
+/* -------------------- POLAROID -------------------- */
+
+/*
+A photo taped into the story like the hero's polaroids (about-hero.css, same
+colours): an image block and its caption (the image's own caption, or a
+paragraph under it) in a group with the class about-polaroid. In the story it
+leans into the text on the right
+*/
+.about-polaroid {
+  --tape: var(--color-sky);
+
+  position: relative;
+  width: 250px;
+  padding: 10px 10px 14px;
+  border-radius: var(--radius-xs);
+  outline: 1px solid var(--color-polaroid-outline);
+  background: var(--color-polaroid);
+  box-shadow: 0 22px 40px -18px var(--color-polaroid-shadow);
+  rotate: 3deg;
+}
+
+/*
+The tape: in the flow at the top, pulled up over the edge and out of the
+layout with negative margins. Not position: absolute, which axe would read as
+an unknown background behind the small caption and report (CLAUDE.md, Gotchas)
+*/
+.about-polaroid::before {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 74px;
+  height: 22px;
+  margin: -21px auto -1px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tape) var(--polaroid-tape-mix), transparent);
+  transform: rotate(-4deg);
+  content: "";
+}
+
+.about-polaroid > .wp-block-group__inner-container > * {
+  max-width: none;
+  margin: 0;
+}
+
+.about-polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.about-polaroid :is(figcaption, p) {
+  margin: 10px 0 0;
+  color: var(--color-polaroid-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.about-road-here .about-polaroid {
+  float: right;
+  margin: var(--space-1) 0 var(--space-7) var(--space-8);
+}
+
+/* --------------------- ASKÅS ---------------------- */
+
+/*
+A group with the class about-askas after the story: the film (a video or an
+embed block, its caption as a label on its lower edge), a quote and a
+paragraph with the link. Below the floating polaroid, never beside it
+*/
+.about-road-here .about-askas {
+  clear: both;
+  max-width: none;
+  margin-top: var(--space-8);
+}
+
+.about-askas > .wp-block-group__inner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.about-askas > .wp-block-group__inner-container > * {
+  max-width: 100%;
+  margin: 0;
+}
+
+/*
+The film on a yellow plate that sticks out at the bottom right, turned a
+little. A bit less than the design (16 px and 3deg), so its corner stays
+inside the page's side margin and the page never scrolls sideways
+*/
+.about-askas :is(.wp-block-video, .wp-block-embed) {
+  position: relative;
+  width: 100%;
+  margin: 0 0 var(--space-3);
+}
+
+.about-askas :is(.wp-block-video, .wp-block-embed)::before {
+  position: absolute;
+  z-index: 0;
+  inset: var(--space-3) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-ring-yellow);
+  transform: rotate(2deg);
+  content: "";
+}
+
+.about-askas :is(video, .wp-block-embed__wrapper) {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-video-bg);
+}
+
+/* The caption as a label across the film's lower edge */
+.about-askas :is(.wp-block-video, .wp-block-embed) figcaption {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: calc(-1 * var(--space-4)) 0 0 var(--space-4);
+  padding: 7px 14px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-story-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.about-askas figcaption::before {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-ring-yellow);
+  content: "";
+}
+
+.about-askas .wp-block-quote {
+  max-width: 460px;
+  padding: var(--space-1) 0 var(--space-1) var(--space-5);
+  border-left: 3px solid var(--color-ring-yellow);
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.about-askas .wp-block-quote p {
+  margin: 0;
+}
+
+/*
+The last paragraph's link: bold, underlined in yellow, with an arrow that
+steps forward on hover and focus (like the start page's "Läs mer")
+*/
+.about-askas > .wp-block-group__inner-container > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  border-bottom: 3px solid var(--color-ring-yellow);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.about-askas > .wp-block-group__inner-container > p:last-child a::after {
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  content: "";
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.about-askas > .wp-block-group__inner-container > p:last-child a:is(:hover, :focus-visible)::after {
+  transform: translate(calc(var(--link-step) / 2), calc(var(--link-step) / -2));
+}
+
+/* --------------------- PHONE ---------------------- */
+
+@media (width <= 720px) {
+  .entry-content > .about-story {
+    padding-block: var(--space-10);
+  }
+
+  .about-road-here h2 + p {
+    font-size: 23px;
+  }
+
+  .about-road-here .about-polaroid {
+    float: none;
+    width: 220px;
+    margin: var(--space-2) auto var(--space-7);
+  }
+
+  .about-askas :is(.wp-block-video, .wp-block-embed)::before {
+    inset: 10px -10px -10px 10px;
+  }
+}

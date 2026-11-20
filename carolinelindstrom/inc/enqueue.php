@@ -44,6 +44,7 @@ function clind_enqueue_styles() {
 		'cl-code-type'   => 'assets/css/components/code-editor-typing.css',
 		'cl-page-meta'   => 'assets/css/components/page-meta.css',
 		'cl-about-hero'  => 'assets/css/components/about-hero.css',
+		'cl-about-story' => 'assets/css/components/about-story.css',
 	);
 
 	$previous = array();

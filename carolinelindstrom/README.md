@@ -142,6 +142,16 @@ The h1 and a short text beside a pile of three taped polaroids, with a sparkle, 
 
 Why it's built this way, and where it differs from the design: [docs/decisions/0012-about-hero.md](../docs/decisions/0012-about-hero.md).
 
+## "Om mig": "Vägen hit"
+
+The story under the hero: a tinted band with the timeline beside the text. It's all block editor content; the theme styles it by the classes the groups get (Block → Advanced → Additional CSS class), in `components/about-story.css`:
+
+- **`about-story`**: a group around the two below. It gives the band and puts them side by side from 1000 px.
+- **`about-timeline`**: a paragraph ("// i korthet") and a list. Each item is when, a line break (Shift+Enter), then what: "8 år" ↵ "Advokat?". The dots and colours go yellow, lilac, sky and round again.
+- **`about-road-here`**: the h2, then the opening line (the first paragraph, larger), then the story. Highlight a word (Format → Highlight, any colour) for the marker stroke. An `about-polaroid` group (an image and its caption) floats right beside the paragraphs after it, so place it where the text should wrap around it. Last, an `about-askas` group: the film (video or embed block, its caption becomes the label), a quote block, and a paragraph with the link.
+
+Why it's built this way: [docs/decisions/0013-about-story.md](../docs/decisions/0013-about-story.md).
+
 ## Reading time and dates
 
 Every page (not the start page) shows reading time and word count above its content ("6–9 minuter · 1 438 ord") and the publish and update dates below it, from `template-parts/content/page-meta.php`. Use it in a new page template with `get_template_part( 'template-parts/content/page-meta', null, array( 'part' => 'reading' ) )`, or `'dates'`. The reading speeds are in `inc/page-meta.php`.
