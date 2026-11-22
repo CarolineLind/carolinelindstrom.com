@@ -373,6 +373,7 @@ unknown background behind the text on the card before the film is allowed
   transform: rotate(var(--plate-turn));
   transform-origin: left center;
   content: "";
+  transition: transform var(--dur-slide) var(--ease-spring);
 }
 
 .about-askas :is(video, .wp-block-embed__wrapper, .embed-consent__frame) {
@@ -516,6 +517,17 @@ steps forward on hover and focus (like the start page's "Läs mer")
 
 .about-askas > .wp-block-group__inner-container > p:last-child a:is(:hover, :focus-visible)::after {
   transform: translate(calc(var(--link-step) / 2), calc(var(--link-step) / -2));
+}
+
+/*
+On hover, and while focus is in the film (the consent card's link, or the
+player), the film's plate straightens up with a little spring, as in the
+design. A state change, so one curve both ways (0004). It turns transform,
+not the translate and rotate that the scroll animates (above), so the two
+never fight
+*/
+.about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent):is(:hover, :focus-within)::before {
+  transform: rotate(calc(var(--plate-turn) / 4));
 }
 
 /* --------------------- PHONE ---------------------- */
