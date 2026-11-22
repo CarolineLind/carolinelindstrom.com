@@ -148,7 +148,7 @@ The story under the hero: a tinted band with the timeline beside the text. It's 
 
 - **`about-story`**: a group around the two below. It gives the band and puts them side by side from 1000 px.
 - **`about-timeline`**: a paragraph ("// i korthet") and a list. Each item is when, a line break (Shift+Enter), then what: "8 år" ↵ "Advokat?". The dots and colours go yellow, lilac, sky and round again.
-- **`about-road-here`**: the h2, then the opening line (the first paragraph, larger), then the story. Highlight a word (Format → Highlight, any colour) for the marker stroke. An `about-polaroid` group (an image and its caption) floats right beside the paragraphs after it, so place it where the text should wrap around it. Last, an `about-askas` group: the film (video or embed block, its caption becomes the label), a quote block, and a paragraph with the link.
+- **`about-road-here`**: the h2, then the opening line (the first paragraph, larger), then the story. Make a word **bold** (Ctrl/Cmd+B), or use Highlight (the toolbar's ⌄ menu, any colour), for the marker stroke. An `about-polaroid` group (an image and its caption) floats right beside the paragraphs after it, so place it where the text should wrap around it. Last, an `about-askas` group: the film, a quote block, and a paragraph with the link. The film can be a video block or an embed block (its caption becomes the label), or an iframe in a Custom HTML block followed by a paragraph, which becomes the label.
 
 Why it's built this way: [docs/decisions/0013-about-story.md](../docs/decisions/0013-about-story.md).
 

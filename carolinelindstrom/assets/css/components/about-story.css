@@ -86,14 +86,22 @@ Stays in view while the story scrolls past, below the sticky header
   font-size: var(--fs-small);
 }
 
-/* A line down the side with a dot at each step */
+/*
+A line down the side with a dot at each step. The dot's place is worked out
+from the line's width and gap (--rail, --rail-gap), so it sits on the line's
+middle
+*/
 .about-timeline :is(ul, ol) {
+  --rail: 2px;
+  --rail-gap: 18px;
+  --step-dot-size: 12px;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
   margin: 0;
-  padding: 0 0 0 18px;
-  border-left: 2px solid var(--color-border);
+  padding: 0 0 0 var(--rail-gap);
+  border-left: var(--rail) solid var(--color-border);
   list-style: none;
 }
 
@@ -105,13 +113,14 @@ extra markup. Colours go yellow, lilac, sky and round again
 .about-timeline li {
   --step: var(--color-story-yellow);
   --step-dot: var(--color-ring-yellow);
+  --step-lh: 1.3;
 
   position: relative;
   margin: 0;
   font-family: var(--font-display);
   font-size: 19px;
   font-weight: var(--fw-display);
-  line-height: 1.3;
+  line-height: var(--step-lh);
   letter-spacing: var(--ls-tight);
 }
 
@@ -133,12 +142,13 @@ extra markup. Colours go yellow, lilac, sky and round again
   letter-spacing: 0;
 }
 
+/* Centred on the line sideways, and on the first line's height */
 .about-timeline li::before {
   position: absolute;
-  top: 5px;
-  left: -26px;
-  width: 12px;
-  height: 12px;
+  top: calc((var(--step-lh) * 1em - var(--step-dot-size)) / 2);
+  left: calc(-1 * (var(--rail-gap) + (var(--rail) + var(--step-dot-size)) / 2));
+  width: var(--step-dot-size);
+  height: var(--step-dot-size);
   border-radius: 50%;
   background: var(--step-dot);
   content: "";
@@ -159,8 +169,8 @@ extra markup. Colours go yellow, lilac, sky and round again
   margin-bottom: var(--space-7);
 }
 
-/* The first paragraph after the heading is the story's opening line */
-.about-road-here h2 + p {
+/* The first paragraph after the heading (and the polaroid, if it's placed first) is the story's opening line */
+.about-road-here :is(h2, :where(h2 + .about-polaroid)) + p {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: var(--fw-display);
@@ -169,27 +179,31 @@ extra markup. Colours go yellow, lilac, sky and round again
 }
 
 /*
-Highlighted words (Format → Highlight in the editor): a soft marker stroke
-under the lower part of the word, one colour per paragraph that has any,
-yellow, lilac, sky and round again. The editor writes the colour it was
-given into the mark's style attribute; the story's own colours win over it
+Highlighted words: bold (Ctrl/Cmd + B) or Highlight (the toolbar's ⌄ menu →
+Highlight) in the editor. A soft marker stroke under the lower part of the
+word, one colour per paragraph that has any, yellow, lilac, sky and round
+again. Highlight writes the colour it was given into the mark's style
+attribute; the story's own colours win over it
 */
-.about-road-here mark {
+.about-road-here :is(mark, strong) {
   --mark: var(--color-ring-yellow);
 
-  /* stylelint-disable declaration-no-important -- overrides the inline colours the editor's Highlight writes */
-  background: none !important;
-  color: inherit !important;
-
-  /* stylelint-enable declaration-no-important */
   box-shadow: inset 0 -.38em 0 color-mix(in srgb, var(--mark) 30%, transparent);
 }
 
-.about-road-here p:nth-child(3n + 2 of p:has(mark)) mark {
+/* stylelint-disable declaration-no-important -- overrides the inline colours the editor's Highlight writes */
+.about-road-here mark {
+  background: none !important;
+  color: inherit !important;
+}
+
+/* stylelint-enable declaration-no-important */
+
+.about-road-here p:nth-child(3n + 2 of p:has(mark, strong)) :is(mark, strong) {
   --mark: var(--color-ring-lilac);
 }
 
-.about-road-here p:nth-child(3n of p:has(mark)) mark {
+.about-road-here p:nth-child(3n of p:has(mark, strong)) :is(mark, strong) {
   --mark: var(--color-ring-sky);
 }
 
@@ -263,9 +277,12 @@ an unknown background behind the small caption and report (CLAUDE.md, Gotchas)
 /* --------------------- ASKÅS ---------------------- */
 
 /*
-A group with the class about-askas after the story: the film (a video or an
-embed block, its caption as a label on its lower edge), a quote and a
-paragraph with the link. Below the floating polaroid, never beside it
+A group with the class about-askas after the story: the film, a quote and a
+paragraph with the link. Below the floating polaroid, never beside it.
+The film is a video block, an embed block or an iframe in a Custom HTML block
+(held back until the visitor allows it, inc/embeds.php: .embed-consent). Its
+caption becomes a label on its lower edge: the block's own caption, or, after
+an HTML block, the paragraph straight after it
 */
 .about-road-here .about-askas {
   clear: both;
@@ -288,25 +305,37 @@ paragraph with the link. Below the floating polaroid, never beside it
 /*
 The film on a yellow plate that sticks out at the bottom right, turned a
 little. A bit less than the design (16 px and 3deg), so its corner stays
-inside the page's side margin and the page never scrolls sideways
+inside the page's side margin and the page never scrolls sideways.
+The plate and the film share the grid's first cell, and the negative margins
+stretch the plate past it. Not position: absolute, which axe would read as an
+unknown background behind the text on the card before the film is allowed
+(CLAUDE.md, Gotchas). A caption goes in the row below
 */
-.about-askas :is(.wp-block-video, .wp-block-embed) {
+.about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent) {
   position: relative;
+  display: grid;
   width: 100%;
   margin: 0 0 var(--space-3);
 }
 
-.about-askas :is(.wp-block-video, .wp-block-embed)::before {
-  position: absolute;
+.about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent) > :not(figcaption) {
+  grid-area: 1 / 1;
+}
+
+.about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent)::before {
   z-index: 0;
-  inset: var(--space-3) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);
+  grid-area: 1 / 1;
+  margin: var(--space-3) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);
   border-radius: var(--radius-lg);
   background: var(--color-ring-yellow);
+
+  /* Turned around its left edge: around its middle, the top left corner peeked out above the film */
   transform: rotate(2deg);
+  transform-origin: left center;
   content: "";
 }
 
-.about-askas :is(video, .wp-block-embed__wrapper) {
+.about-askas :is(video, .wp-block-embed__wrapper, .embed-consent__frame) {
   position: relative;
   z-index: 1;
   display: block;
@@ -317,8 +346,34 @@ inside the page's side margin and the page never scrolls sideways
   background: var(--color-video-bg);
 }
 
-/* The caption as a label across the film's lower edge */
-.about-askas :is(.wp-block-video, .wp-block-embed) figcaption {
+/*
+The card shown until the visitor allows the film (embed.css): the film's size
+and corners, on its own surface so its text keeps the page's contrast
+*/
+.about-askas .embed-consent__fallback {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 9;
+
+  /* auto (not embed.css's player height): 16:9, but taller if its text needs it */
+  min-height: auto;
+  border-radius: var(--radius-lg);
+}
+
+/* A film is 16:9 at any width, whatever height its embed code says */
+.about-askas iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/*
+The caption as a label across the film's lower edge. The paragraph after an
+HTML block is a sibling, so it is pulled up past the gap and the plate's room
+*/
+.about-askas :is(.wp-block-video, .wp-block-embed) figcaption,
+.about-askas .embed-consent + p {
   position: relative;
   z-index: 2;
   display: inline-flex;
@@ -336,7 +391,11 @@ inside the page's side margin and the page never scrolls sideways
   text-align: left;
 }
 
-.about-askas figcaption::before {
+.about-askas .embed-consent + p {
+  margin-top: calc(-1 * (var(--space-5) + var(--space-3) + var(--space-4)));
+}
+
+.about-askas > .wp-block-group__inner-container :is(figcaption, .embed-consent + p)::before {
   flex-shrink: 0;
   width: 8px;
   height: 8px;
@@ -393,7 +452,7 @@ steps forward on hover and focus (like the start page's "Läs mer")
     padding-block: var(--space-10);
   }
 
-  .about-road-here h2 + p {
+  .about-road-here :is(h2, :where(h2 + .about-polaroid)) + p {
     font-size: 23px;
   }
 
@@ -403,7 +462,7 @@ steps forward on hover and focus (like the start page's "Läs mer")
     margin: var(--space-2) auto var(--space-7);
   }
 
-  .about-askas :is(.wp-block-video, .wp-block-embed)::before {
-    inset: 10px -10px -10px 10px;
+  .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent)::before {
+    margin: 10px -10px -10px 10px;
   }
 }

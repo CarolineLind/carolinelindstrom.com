@@ -16,7 +16,9 @@
 
 **A lilac band in light mode** (Caroline's call). The design's light band is warm beige, which doesn't belong to the site's cool light palette. Dark mode uses the design's `#1A1827` (the existing `--color-bg-tint`), light mode `#F4F2FD`. The timeline's coloured text gets darker shades in light mode, each checked against the band: `#8A6A00` 4.58:1, `#5B4FC4` 5.64:1, `#1D5C96` 6.27:1 (WCAG 2.2 SC 1.4.3, 4.5:1). In dark mode the design's yellow, lilac and sky are 11:1 or more.
 
-**The editor's highlight colours are overridden.** The editor's Highlight writes a colour into each `<mark>`'s style attribute. The story's marker stroke replaces it (with `!important`, the only way past an inline style), one colour per paragraph that has any, yellow, lilac, sky (`:nth-child(… of p:has(mark))`).
+**Bold words get the marker stroke, and the editor's highlight colours are overridden.** Bold is what's at hand while writing (Highlight hides in a menu), so `<strong>` and `<mark>` both get the stroke (Caroline used bold, 2026-11-22). The editor's Highlight writes a colour into each `<mark>`'s style attribute; the stroke replaces it (with `!important`, the only way past an inline style). One colour per paragraph that has any, yellow, lilac, sky (`:nth-child(… of p:has(mark, strong))`).
+
+**The film may be an iframe in a Custom HTML block.** The site holds back third-party iframes until the visitor allows them (`inc/embeds.php`, `.embed-consent`), so the film's frame, plate and size apply to that wrapper too. A Custom HTML block has no caption, so the paragraph straight after it becomes the label. The card shown before consent keeps its own surface (`--color-surface`), not the film's dark background, so its text keeps its contrast in light mode.
 
 **Smaller than the design in two places:**
 - The film's yellow plate sticks out 12 px and turns 2°, not 16 px and 3°: at 800 to 1100 px the design's corner reached past the page's side margin and the page scrolled sideways.
@@ -26,4 +28,4 @@
 
 **No scroll reveal.** The design slides each paragraph up as it scrolls in. Left out for now: it's motion on every paragraph of a long text, and the page reads fine without it. Easy to add later behind `@supports (animation-timeline: view())` and `data-motion="on"`.
 
-**The polaroid's tape lies in the flow, not `position: absolute`.** axe treats an absolutely placed pseudo-element with a background, bigger than a quarter of the text's own box, as an unknown background behind it, and reported the small caption as "needs review". It skips pseudo-elements that aren't absolutely placed, so the tape is a block pulled over the edge with negative margins.
+**The polaroid's tape and the film's plate lie in the flow, not `position: absolute`.** axe treats an absolutely placed pseudo-element with a background, bigger than a quarter of the text's own box, as an unknown background behind it, and reported the small caption, and the consent card's text, as "needs review". It skips pseudo-elements that aren't absolutely placed, so the tape is a block pulled over the edge with negative margins, and the plate shares a grid cell with the film, stretched past it with negative margins. The plate turns around its left edge, so its top corner never peeks out above the film.
