@@ -14,7 +14,13 @@
 
 **The timeline needs no extra markup.** Each list item is "when", a line break, "what". `::first-line` gives the first line the step's colour and the mono font, so the list stays a plain list in the editor.
 
-**A lilac band in light mode** (Caroline's call). The design's light band is warm beige, which doesn't belong to the site's cool light palette. Dark mode uses the design's `#1A1827` (the existing `--color-bg-tint`), light mode `#F4F2FD`. The timeline's coloured text gets darker shades in light mode, each checked against the band: `#8A6A00` 4.58:1, `#5B4FC4` 5.64:1, `#1D5C96` 6.27:1 (WCAG 2.2 SC 1.4.3, 4.5:1). In dark mode the design's yellow, lilac and sky are 11:1 or more.
+**A lilac band in light mode** (Caroline's call). The design's light band is warm beige, which doesn't belong to the site's cool light palette. Dark mode uses the design's `#1A1827` (the existing `--color-bg-tint`), light mode `#F4F2FD`. In light mode the timeline's text is muted, `#4B4D6E`, 7.33:1 on the band (WCAG 2.2 SC 1.4.3, 4.5:1), and the colour lives in the dots, as in the design (changed 2026-11-22; before that the text had dark shades of each colour). In dark mode the design's yellow, lilac and sky text is 11:1 or more.
+
+**The timeline ends in a dashed tail** (the design, 2026-11-22): the line runs from dot to dot, one piece per step, and goes on past the last step as a dashed line, the road onward.
+
+**The band follows straight on from the hero** (2026-11-22). As the first block on the page it has no section padding or margin of its own above it, so the space between the two is the hero's own, as in the design (150 px on desktop, 96 on phones). Before, the page's section padding and the band's margin added 160 px (136 on phones).
+
+**The marker stroke is full pastel in light mode** (the design, 2026-11-22), a little higher (.42 em, .38 in dark mode), and soft (30 %) in dark mode. The text on it is 11:1 or more. A word that wraps gets the stroke on both lines (`box-decoration-break: clone`; Safari only knows the `-webkit-` name, [WebKit bug 318129](https://bugs.webkit.org/show_bug.cgi?id=318129)).
 
 **Bold words get the marker stroke, and the editor's highlight colours are overridden.** Bold is what's at hand while writing (Highlight hides in a menu), so `<strong>` and `<mark>` both get the stroke (Caroline used bold, 2026-11-22). The editor's Highlight writes a colour into each `<mark>`'s style attribute; the stroke replaces it (with `!important`, the only way past an inline style). One colour per paragraph that has any, yellow, lilac, sky (`:nth-child(… of p:has(mark, strong))`).
 

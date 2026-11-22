@@ -368,13 +368,18 @@ Breakpoints (media queries can't read variables):
 
   /*
   "Vägen hit" on "Om mig" (components/about-story.css): the band behind it, the
-  timeline's text colours (4.5:1 against the band in both modes) and the
-  film's background before it plays
+  timeline's text colours (4.5:1 against the band in both modes), the marker
+  stroke under highlighted words (its colours and height) and the film's
+  background before it plays
   */
   --color-story-bg: var(--color-bg-tint);
   --color-story-yellow: var(--color-yellow);
   --color-story-lilac: var(--color-lilac);
   --color-story-sky: var(--color-sky);
+  --color-story-mark-yellow: color-mix(in srgb, var(--color-yellow) 30%, transparent);
+  --color-story-mark-lilac: color-mix(in srgb, var(--color-lilac) 30%, transparent);
+  --color-story-mark-sky: color-mix(in srgb, var(--color-sky) 30%, transparent);
+  --story-mark-height: .38em;
   --color-video-bg: #0E0D16;
 
   /*
@@ -493,11 +498,20 @@ selectors that name it untouched, so it doesn't affect the site.
   /* Start page hero paper: a soft, tinted shadow on the light background */
   --color-paper-shadow: rgb(40 30 80 / 28%);
 
-  /* "Vägen hit": a lilac band (Caroline's call), and text colours that pass 4.5:1 on it */
+  /*
+  "Vägen hit": a lilac band (Caroline's call). As in the design, the
+  timeline's text is muted (7.3:1 on the band) and its colour lives in the
+  dots, and the marker stroke is the full pastel, a little higher
+  (the text on it 11:1 or more)
+  */
   --color-story-bg: #F4F2FD;
-  --color-story-yellow: #8A6A00;
-  --color-story-lilac: #5B4FC4;
-  --color-story-sky: #1D5C96;
+  --color-story-yellow: var(--color-muted);
+  --color-story-lilac: var(--color-muted);
+  --color-story-sky: var(--color-muted);
+  --color-story-mark-yellow: #FFE486;
+  --color-story-mark-lilac: #CDCCF9;
+  --color-story-mark-sky: #B7DCFF;
+  --story-mark-height: .42em;
 
   /* "Om mig" polaroids: a soft, tinted shadow, a light empty photo area and a thin outline */
   --color-polaroid-empty: #E3E1F0;
