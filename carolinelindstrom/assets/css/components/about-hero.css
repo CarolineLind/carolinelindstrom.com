@@ -4,7 +4,8 @@
 
 /*
 The top of "Om mig" (template-parts/about/hero.php): the h1 and a short text
-beside a pile of three taped polaroids, with doodles rocking around them.
+beside a pile of three taped polaroids. Stickers lie over the hero
+(about-stickers.css).
 The pile spreads on hover and on focus (the shuffle button inside it), each
 polaroid can be dragged, and "Blanda bilderna" scatters them (js/about-hero.js).
 Decision: docs/decisions/0012-about-hero.md.
@@ -38,8 +39,17 @@ above and below
   overflow-x: clip;
 }
 
-/* The rows' gap leaves room for the shuffle button under the pile when the two wrap */
+/*
+The rows' gap leaves room for the shuffle button under the pile when the two wrap.
+--pile-basis and --pile-shift (how far the pile reaches into the left margin
+on wide screens) are shared with the stickers, which follow the pile
+*/
 .about-hero__inner {
+  --pile-basis: 440px;
+  --pile-shift: clamp(0px, (100vw - var(--container-max)) / 2, var(--space-11));
+
+  /* The stickers' layer (about-stickers.css) covers this box */
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -54,12 +64,12 @@ above and below
 
 /*
 First in the markup, so the h1 is read first; drawn after the pile. Above the
-pile, with a ring of the page's colour, so a polaroid dragged under it never
-makes it hard to read
+pile and the stickers (about-stickers.css), with a ring of the page's colour,
+so a polaroid or sticker dragged under it never makes it hard to read
 */
 .about-hero__text {
   position: relative;
-  z-index: var(--z-base);
+  z-index: calc(var(--z-base) + 1);
   flex: 999 1 520px;
   display: flex;
   flex-direction: column;
@@ -97,10 +107,10 @@ z-index (raised on each drag) inside the pile, under the text
 
   position: relative;
   order: -1;
-  flex: 1 1 440px;
+  flex: 1 1 var(--pile-basis);
   max-width: 500px;
   aspect-ratio: 500 / 470;
-  margin-left: calc(-1 * clamp(0px, (100vw - var(--container-max)) / 2, var(--space-11)));
+  margin-left: calc(-1 * var(--pile-shift));
   container-type: inline-size;
   isolation: isolate;
 }
@@ -233,98 +243,13 @@ anywhere else still scrolls the page (Caroline's call)
   text-align: center;
 }
 
-/* -------------------- DOODLES --------------------- */
-
-.about-hero__doodle {
-  position: absolute;
-  z-index: 1;
-  top: calc(var(--top) * var(--u));
-  left: calc(var(--left) * var(--u));
-  width: calc(var(--size) * var(--u));
-  max-width: none;
-  height: auto;
-  overflow: visible;
-  pointer-events: none;
-  color: var(--doodle-color);
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  animation: about-hero-bob calc(var(--dur-bob) * var(--bob, 1)) ease-in-out var(--bob-delay, 0s) infinite;
-}
-
-.about-hero__doodle path {
-  vector-effect: non-scaling-stroke;
-}
-
-/*
-The doodles can be dragged too (Caroline's call), like the polaroids (DRAGGING
-above). The whole box takes the pointer, not just the thin lines, so they are
-easy to grab. translate moves them; the rocking stays on transform
-*/
-.js .about-hero__doodle {
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  translate: var(--dx, 0) var(--dy, 0);
-}
-
-.about-hero__doodle[data-dragging] {
-  cursor: grabbing;
-}
-
-.about-hero__doodle--sparkle {
-  --top: -44;
-  --left: 404;
-  --size: 58;
-  --doodle-color: var(--color-ring-sky);
-  --bob: .92;
-  --bob-delay: -1.2s;
-}
-
-.about-hero__doodle--flower {
-  --top: 404;
-  --left: 318;
-  --size: 92;
-  --doodle-color: var(--color-ring-lilac);
-  --bob: 1.16;
-  --bob-delay: -2.6s;
-}
-
-/* The face sits on the pile's corner, over the polaroids */
-.about-hero__doodle--face {
-  --top: -30;
-  --left: -30;
-  --size: 96;
-  --doodle-color: var(--color-ring-yellow);
-
-  z-index: 3;
-}
-
-/*
-A slow rock back and forth: ambient decoration that loops, so it only runs
-with motion on and stops with the motion toggle (utilities.css)
-*/
-@keyframes about-hero-bob {
-  0%,
-  100% {
-    transform: rotate(-7deg);
-  }
-
-  50% {
-    transform: rotate(7deg) translateY(-7px);
-  }
-}
-
 /* -------------------- SHUFFLE --------------------- */
 
 /* Below the pile; hidden without JavaScript, which it needs (absolute: no layout shift) */
 .about-hero__shuffle {
   position: absolute;
 
-  /* Over the polaroids and doodles, which about-hero.js stacks from 4 up to 9 */
+  /* Over the polaroids, which about-hero.js stacks from 4 up */
   z-index: 10;
   bottom: calc(-1 * var(--space-11));
   left: 0;
@@ -382,7 +307,7 @@ part's --enter-step (set with the part above)
 
 /*
 One column, the pile first and as in the design's phone board: smaller
-polaroids closer together, a gentler spread, the doodles moved in
+polaroids closer together and a gentler spread
 */
 @media (width <= 720px) {
   .about-hero__inner {
@@ -426,24 +351,6 @@ polaroids closer together, a gentler spread, the doodles moved in
   .about-hero__caption {
     margin-top: calc(8 * var(--u));
     font-size: var(--fs-label);
-  }
-
-  .about-hero__doodle--sparkle {
-    --top: -26;
-    --left: 290;
-    --size: 44;
-  }
-
-  .about-hero__doodle--flower {
-    --top: 300;
-    --left: 250;
-    --size: 72;
-  }
-
-  .about-hero__doodle--face {
-    --top: -26;
-    --left: -14;
-    --size: 70;
   }
 
   .about-hero__shuffle {

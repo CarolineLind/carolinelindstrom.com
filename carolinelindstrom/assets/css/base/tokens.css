@@ -379,8 +379,8 @@ Breakpoints (media queries can't read variables):
 
   /*
   "Om mig" hero (components/about-hero.css): the page's h1, three taped
-  polaroids that spread on hover and can be dragged, and doodles that rock
-  slowly beside them (--dur-bob, paused with motion off). The polaroid is
+  polaroids that spread on hover and can be dragged, and stickers that bob
+  slowly over them (--dur-bob, paused with motion off). The polaroid is
   white in both modes, like a real photo: its caption ink is fixed with it.
   The outline only shows in light mode, where white meets the light page
   */
@@ -392,6 +392,29 @@ Breakpoints (media queries can't read variables):
   --color-polaroid-shadow: rgb(0 0 0 / 75%);
   --polaroid-tape-mix: 75%;
   --dur-bob: 5s;
+
+  /*
+  "Om mig" stickers (components/about-stickers.css): printed paper, so the
+  same colours in both modes. Only the shadow under them follows the mode.
+  --sticker-cut is the white die-cut edge around a sticker's shape
+  */
+  --sticker-ink: #15131F;
+  --sticker-white: #FFF;
+  --sticker-lilac: #CDCCF9;
+  --sticker-lilac-shade: #B3B0E6;
+  --sticker-lilac-deep: #A9A6F0;
+  --sticker-violet: #8E86E8;
+  --sticker-yellow: #FFE486;
+  --sticker-yellow-shade: #E5C24E;
+  --sticker-gold: #F5C842;
+  --sticker-pink: #E8A5C4;
+  --sticker-sky: #DCEEFF;
+  --sticker-metal: #C9C6DD;
+  --sticker-metal-shade: #8E8AA6;
+  --sticker-wood: #F2D3A6;
+  --sticker-cut: 2px;
+  --sticker-shadow: rgb(0 0 0 / 45%);
+  --sticker-float: 6px;
 
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
@@ -480,6 +503,9 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-polaroid-empty: #E3E1F0;
   --color-polaroid-shadow: rgb(40 30 80 / 28%);
   --color-polaroid-outline: #00000024;
+
+  /* "Om mig" stickers: a softer, tinted shadow */
+  --sticker-shadow: rgb(40 30 90 / 22%);
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);

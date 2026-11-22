@@ -3,15 +3,16 @@
  * -------------------------------------------------- */
 
 /*
-The polaroids and doodles in the "Om mig" hero (components/about-hero.css):
-	Drag: with a mouse, pen or finger. A polaroid or doodle follows the pointer,
+The polaroids and stickers in the "Om mig" hero (components/about-hero.css,
+components/about-stickers.css):
+	Drag: with a mouse, pen or finger. A polaroid or sticker follows the pointer,
 	comes to the top of the pile and stays where it is let go, at most half off
 	the hero's sides (so it can always be grabbed back).
 	Only they take the touch (touch-action in the CSS), so a finger anywhere
 	else scrolls the page.
-	"Blanda bilderna": scatters the pile, the alternative to dragging for the
+	"Blanda bilderna": scatters the polaroids (the stickers stay), the alternative to dragging for the
 	keyboard and for single taps (docs/decisions/0012-about-hero.md).
-Where a polaroid has been moved to is --dx and --dy on it (the CSS translate).
+Where a piece has been moved to is --dx and --dy on it (the CSS translate).
 Loaded on Om mig only (inc/enqueue.php).
 */
 (function () {
@@ -26,8 +27,8 @@ Loaded on Om mig only (inc/enqueue.php).
 
 	var photos = Array.prototype.slice.call(pile.querySelectorAll('[data-about-photo]'));
 
-	/* Everything that can be dragged: the polaroids and the doodles, back to front */
-	var pieces = Array.prototype.slice.call(pile.querySelectorAll('[data-about-photo], .about-hero__doodle'));
+	/* Everything that can be dragged: the polaroids, then the stickers above them */
+	var pieces = Array.prototype.slice.call(hero.querySelectorAll('[data-about-photo], .about-sticker'));
 	var shuffle = pile.querySelector('[data-about-shuffle]');
 	var order = pieces.slice();
 	var drag = null;
@@ -44,8 +45,10 @@ Loaded on Om mig only (inc/enqueue.php).
 
 	/*
 	The one moved last lies on top. z-index from 4, in the order they were
-	stacked (the DOM order), under the shuffle button (10), so nothing dragged
-	ever covers the button
+	stacked (the DOM order). The polaroids stay under the shuffle button (10),
+	since they share the pile's stacking context; the stickers have their own
+	layer above the pile (about-stickers.css), so the order only counts
+	among the polaroids and among the stickers
 	*/
 	var raise = function (piece) {
 		order.splice(order.indexOf(piece), 1);
@@ -62,7 +65,7 @@ Loaded on Om mig only (inc/enqueue.php).
 	/* ---------------------- DRAG ---------------------- */
 
 	/*
-	How far a polaroid or doodle may be moved (its --dx and --dy) and stay inside the
+	How far a polaroid or sticker may be moved (its --dx and --dy) and stay inside the
 	hero, measured from where it lies now. The box includes the tilt.
 	overhang (0 to 1): how much of its width may go past the hero's sides,
 	where the hero clips it (overflow-x: clip), so the page never scrolls sideways

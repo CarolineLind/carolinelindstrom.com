@@ -123,7 +123,9 @@ Where the header differs from the design: `docs/decisions/0003-header.md`.
 pa11y findings in today's draft content (2026-10-23), all in the content, none in the theme: text colors with too little contrast, iframes without `title`, image links without alt text, an inline SVG with its own colors. Run `npm run test:a11y` again as each page is rebuilt.
 - [ ] Om mig: the story version (OmMigB) chosen, built section by section
   - [x] Hero: polaroids that spread, drag and shuffle; words and images in Customize → "Om mig" (decision 0012)
-  - [ ] Review (Caroline): dragging the polaroids on a real phone; does a thumb on a polaroid get in the way of scrolling?
+  - [x] Hero: stickers instead of doodles, under the text and draggable (decision 0012)
+  - [ ] Review (Caroline): dragging the polaroids and stickers on a real phone; does a thumb on one get in the way of scrolling?
+  - [ ] Discuss: the "Färgelanda" stamp's motif. The design's red bull is Dalsland's provincial arms, drawn by someone else with no known license; it has our own sun-over-hills drawing for now (decision 0012)
   - [ ] Om mig content in WordPress (Caroline): remove the old hero (cover block with the h1 "Vem är jag då?" and the text); until then the page has two h1s. Add the three pictures and their alt text in Customize → "Om mig"
   - [x] "Vägen hit": the timeline beside the story, a lilac band in light mode (decision 0013)
   - [ ] "Vägen hit" content in WordPress (Caroline): remove the "Mer nyfiken på Askås?" paragraph before the `about-askas` group (it's also the film's label inside the group) and the empty paragraph in the polaroid group

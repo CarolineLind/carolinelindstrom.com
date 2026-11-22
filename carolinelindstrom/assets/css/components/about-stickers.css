@@ -1,0 +1,332 @@
+/* --------------------------------------------------
+ * ----------------- ABOUT STICKERS -----------------
+ * -------------------------------------------------- */
+
+/*
+The stickers in the "Om mig" hero (template-parts/about/stickers.php): seven
+die-cut stickers that bob slowly, spread over the hero as in the design.
+They lie over the polaroids but under the text (Caroline's call; the design
+puts them over the text too, where they could cover it), and can be dragged
+like the polaroids (js/about-hero.js). Decision: docs/decisions/0012-about-hero.md.
+*/
+
+/* --------------------- LAYER ---------------------- */
+
+/*
+Covers the hero's inner box. A container, so the places below can use its
+width (cqw). Above the pile (z-index auto), under the text (z-base + 1,
+about-hero.css). Only the stickers themselves take the pointer.
+--pile and --pile-top: the pile's width and top (STICKER below)
+*/
+.about-stickers {
+  --pile-max: 500;
+  --pile: var(--pile-basis);
+  --pile-top: var(--space-12);
+
+  position: absolute;
+  z-index: var(--z-base);
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+/*
+A sticker dragged onto "Blanda bilderna" must not cover the button while it
+has focus (SC 2.4.11): the layer drops under the pile until focus moves on
+*/
+.about-hero__inner:has(.about-hero__shuffle:focus-visible) .about-stickers {
+  z-index: -1;
+}
+
+/* -------------------- STICKER --------------------- */
+
+/*
+Two ways to place a sticker's centre, both from the design's px:
+  Relative to the hero: --x across the design's 1280 px wide hero (so it
+  scales with the width), --y down from the top of the content.
+  Relative to the pile (--on-pile, and all of them on narrower screens):
+  --xs and --ys in px of the design's pile (--pile-max wide), scaled with the
+  pile's real width (--pile), so they stay on the same spot of it.
+--k is one design px. translate is where it has been dragged to (--dx, --dy,
+set by about-hero.js), applied before the tilt
+*/
+.about-sticker {
+  --k: min(1px, 100cqw / 1280);
+
+  position: absolute;
+  top: calc(var(--pile-top) + var(--y) * 1px);
+  left: calc(var(--x) / 1280 * 100cqw);
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  translate: var(--dx, 0) var(--dy, 0);
+}
+
+.about-sticker--on-pile {
+  --k: calc(var(--pile) / var(--pile-max));
+
+  top: calc(var(--pile-top) + var(--ys) * var(--k));
+  left: calc(var(--gutter) - var(--pile-shift) + var(--xs) * var(--k));
+}
+
+/*
+The white die-cut edge is six hard drop shadows around the shape, then the
+soft shadow under it. The filter sits on the same element as the bob, so
+the browser moves the finished picture instead of repainting it each frame
+*/
+.about-sticker__art {
+  display: block;
+  width: calc(var(--w) * var(--k));
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px var(--sticker-shadow));
+  animation: about-sticker-float calc(var(--dur-bob) * var(--bob, 1)) ease-in-out var(--bob-delay, 0s) infinite;
+}
+
+.about-sticker__art--cut {
+  filter:
+    drop-shadow(var(--sticker-cut) 0 0 var(--sticker-white))
+    drop-shadow(calc(-1 * var(--sticker-cut)) 0 0 var(--sticker-white))
+    drop-shadow(0 var(--sticker-cut) 0 var(--sticker-white))
+    drop-shadow(0 calc(-1 * var(--sticker-cut)) 0 var(--sticker-white))
+    drop-shadow(0 6px 8px var(--sticker-shadow));
+}
+
+/*
+A slow float up and down: ambient decoration that loops, so it only runs
+with motion on and stops with the motion toggle (utilities.css)
+*/
+@keyframes about-sticker-float {
+  50% {
+    translate: 0 calc(-1 * var(--sticker-float));
+  }
+}
+
+/* -------------------- DRAGGING -------------------- */
+
+/* Only with JavaScript, which does the dragging; touch-action as on the polaroids */
+.js .about-sticker {
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.about-sticker[data-dragging] {
+  cursor: grabbing;
+}
+
+/* ------------------- THE SEVEN -------------------- */
+
+/* --w is the width in the design's px; --bob stretches the float's time a little, so they don't move in step */
+.about-sticker--tape {
+  --xs: 150;
+  --ys: 24;
+  --w: 90;
+  --tilt: -8deg;
+  --bob-delay: -.4s;
+}
+
+.about-sticker--smile {
+  --x: 1117;
+  --y: 79;
+  --w: 78;
+  --tilt: 9deg;
+  --bob: .92;
+  --bob-delay: -2.1s;
+}
+
+.about-sticker--heart {
+  --x: 590;
+  --y: 374;
+  --w: 70;
+  --tilt: 11deg;
+  --bob: 1.08;
+  --bob-delay: -1.2s;
+}
+
+/* Out on the pile's corner: the design has it over "liten Caroline", a caption the visitor reads */
+.about-sticker--home {
+  --xs: 10;
+  --ys: 420;
+  --w: 87;
+  --tilt: -6deg;
+  --bob: .96;
+  --bob-delay: -3s;
+}
+
+/* Beside "Blanda bilderna", not over it (the design has it a little higher, over a taller pile) */
+.about-sticker--pencil {
+  --xs: 280;
+  --ys: 505;
+  --w: 90;
+  --tilt: 7deg;
+  --bob: 1.12;
+  --bob-delay: -1.7s;
+}
+
+.about-sticker--bulb {
+  --x: 1080;
+  --y: 464;
+  --w: 60;
+  --tilt: -10deg;
+  --bob: .88;
+  --bob-delay: -2.6s;
+}
+
+.about-sticker--karlstad {
+  --x: 1172;
+  --y: 474;
+  --w: 87;
+  --tilt: 8deg;
+  --bob: 1.04;
+  --bob-delay: -.9s;
+}
+
+/* -------------------- COLOURS --------------------- */
+
+/* Lines first (no fill), so a fill class on the same shape wins */
+.sticker-ink-line {
+  fill: none;
+  stroke: var(--sticker-ink);
+}
+
+.sticker-white-line {
+  fill: none;
+  stroke: var(--sticker-white);
+}
+
+.sticker-yellow-line {
+  fill: none;
+  stroke: var(--sticker-yellow-shade);
+}
+
+.sticker-metal-line {
+  fill: none;
+  stroke: var(--sticker-metal-shade);
+}
+
+.sticker-ink {
+  fill: var(--sticker-ink);
+}
+
+.sticker-white {
+  fill: var(--sticker-white);
+}
+
+.sticker-lilac {
+  fill: var(--sticker-lilac);
+}
+
+.sticker-lilac-shade {
+  fill: var(--sticker-lilac-shade);
+}
+
+.sticker-lilac-deep {
+  fill: var(--sticker-lilac-deep);
+}
+
+.sticker-violet {
+  fill: var(--sticker-violet);
+}
+
+.sticker-yellow {
+  fill: var(--sticker-yellow);
+}
+
+.sticker-gold {
+  fill: var(--sticker-gold);
+}
+
+.sticker-pink {
+  opacity: .8;
+  fill: var(--sticker-pink);
+}
+
+.sticker-sky {
+  fill: var(--sticker-sky);
+}
+
+.sticker-metal {
+  fill: var(--sticker-metal);
+}
+
+.sticker-wood {
+  fill: var(--sticker-wood);
+}
+
+.sticker-serif {
+  font-family: var(--font-display);
+}
+
+.sticker-mono {
+  font-family: var(--font-mono);
+}
+
+/* -------------------- NARROWER -------------------- */
+
+/*
+Below 1080 px the pile and the text no longer fit side by side (their flex
+bases in about-hero.css: 440 + 72 + 520 px, plus the gutters) and the pile
+goes on top. Then three stickers stay, all placed around the pile as on the
+design's phone board, the heart beside "Blanda bilderna"
+*/
+@media (width < 1080px) {
+  .about-sticker--smile,
+  .about-sticker--home,
+  .about-sticker--pencil,
+  .about-sticker--bulb {
+    display: none;
+  }
+
+  .about-stickers {
+    --pile: min(var(--pile-max) * 1px, 100cqw - 2 * var(--gutter));
+  }
+
+  .about-sticker {
+    --k: calc(var(--pile) / var(--pile-max));
+
+    top: calc(var(--pile-top) + var(--ys) * var(--k));
+    left: calc(var(--gutter) - var(--pile-shift) + var(--xs) * var(--k));
+  }
+
+  .about-sticker--tape {
+    --xs: 150;
+    --ys: 20;
+  }
+
+  .about-sticker--heart {
+    --xs: 330;
+    --ys: 512;
+  }
+
+  .about-sticker--karlstad {
+    --xs: 470;
+    --ys: 50;
+  }
+}
+
+/* The design's phone board: a 332 px pile, smaller stickers */
+@media (width <= 720px) {
+  .about-stickers {
+    --pile-max: 332;
+    --pile-top: var(--space-6);
+  }
+
+  .about-sticker--tape {
+    --xs: 16;
+    --ys: 8;
+    --w: 72;
+  }
+
+  .about-sticker--heart {
+    --xs: 290;
+    --ys: 380;
+    --w: 56;
+  }
+
+  .about-sticker--karlstad {
+    --xs: 306;
+    --ys: 12;
+    --w: 67;
+  }
+}

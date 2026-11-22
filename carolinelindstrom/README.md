@@ -75,7 +75,7 @@ carolinelindstrom/
 │   ├── header/               Menu, menu button and toggles
 │   ├── footer/               Contact block and footer links
 │   ├── front/                Start page sections (hero, keyword banner, Läs vidare, code editor)
-│   ├── about/                The Om mig hero
+│   ├── about/                The Om mig hero and its stickers
 │   ├── sky.php               Dots and twinkling stars behind a section
 │   └── content/              Page content and post lists
 └── assets/
@@ -138,7 +138,8 @@ Why it's built in the theme and not in the editor, and where it differs from the
 The h1 and a short text beside a pile of three taped polaroids, with a sparkle, a flower and a smiling face rocking around them. The pile spreads on hover and when its button has focus; each polaroid can be dragged with a mouse or a finger; "Blanda bilderna" scatters them.
 
 - **Change the heading, text, pictures or captions** under **Appearance → Customize → "Om mig"**. A picture's alt text is written in the media library; without one it counts as decoration. Without a picture the polaroid shows an empty photo area.
-- **How it's built:** `page-om-mig.php` (WordPress picks it by the slug `om-mig`) prints the hero from `template-parts/about/hero.php`, then the page's editor content. `about-hero.css` places everything in the design's px times `--u`, so the pile scales with its width. `about-hero.js` only drags and shuffles: where a polaroid has moved to is `--dx`/`--dy` (the CSS `translate`), kept inside the hero.
+- **How it's built:** `page-om-mig.php` (WordPress picks it by the slug `om-mig`) prints the hero from `template-parts/about/hero.php`, then the page's editor content. `about-hero.css` places everything in the design's px times `--u`, so the pile scales with its width. `about-hero.js` only drags and shuffles: where a polaroid or sticker has moved to is `--dx`/`--dy` (the CSS `translate`), kept inside the hero.
+- **The stickers:** `template-parts/about/stickers.php` (the SVGs, coloured with `.sticker-*` classes from tokens) and `about-stickers.css`. Each sticker's centre is either `--x`/`--y` across the design's 1280 px hero, or `--xs`/`--ys` on the pile (`--on-pile`, and all of them below 1080 px), so it stays on the same spot of the pile as that scales. To move one, change its numbers there.
 
 Why it's built this way, and where it differs from the design: [docs/decisions/0012-about-hero.md](../docs/decisions/0012-about-hero.md).
 

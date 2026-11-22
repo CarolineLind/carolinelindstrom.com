@@ -1,9 +1,10 @@
 <?php
 /*
 The "Om mig" hero (components/about-hero.css, js/about-hero.js): the page's h1
-and a short text beside a pile of three taped polaroids, with doodles around
-them. The pile spreads on hover and focus; with a mouse each polaroid and doodle can be
-dragged, on touch too, and "Blanda bilderna" scatters them (the alternative to
+and a short text beside a pile of three taped polaroids, with stickers spread
+over the hero (template-parts/about/stickers.php). The pile spreads on hover
+and focus; each polaroid and sticker can be dragged, with a mouse or a finger,
+and "Blanda bilderna" scatters the polaroids (the alternative to
 dragging for keyboard and single taps, see docs/decisions/0012-about-hero.md).
 Words and images come from Customize → "Om mig" (inc/about-page.php).
 Without an image a polaroid shows an empty photo area, so the pile still works.
@@ -24,9 +25,6 @@ $clind_tapes = array( 'yellow', 'sky', 'lilac' );
 		</div>
 
 		<div class="about-hero__pile" data-about-pile>
-			<?php clind_doodle( 'sparkle', 'about-hero__doodle about-hero__doodle--sparkle' ); ?>
-			<?php clind_doodle( 'flower', 'about-hero__doodle about-hero__doodle--flower' ); ?>
-
 			<?php foreach ( $clind_about['photos'] as $clind_i => $clind_photo ) : ?>
 				<figure class="about-hero__photo about-hero__photo--<?php echo absint( $clind_i + 1 ); ?> about-hero__photo--<?php echo esc_attr( $clind_tapes[ $clind_i ] ); ?>" data-about-photo>
 					<?php if ( $clind_photo['image'] ) : ?>
@@ -54,12 +52,12 @@ $clind_tapes = array( 'yellow', 'sky', 'lilac' );
 				</figure>
 			<?php endforeach; ?>
 
-			<?php clind_doodle( 'face', 'about-hero__doodle about-hero__doodle--face' ); ?>
-
 			<button class="about-hero__shuffle" type="button" data-about-shuffle>
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
 				<?php esc_html_e( 'Blanda bilderna', 'carolinelindstrom' ); ?>
 			</button>
 		</div>
+
+		<?php get_template_part( 'template-parts/about/stickers' ); ?>
 	</div>
 </section>
