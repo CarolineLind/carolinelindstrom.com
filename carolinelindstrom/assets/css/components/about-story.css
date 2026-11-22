@@ -493,8 +493,12 @@ HTML block is a sibling, so it is pulled up past the gap and the plate's room
 }
 
 /*
-The last paragraph's link: bold, underlined in yellow, with an arrow that
-steps forward on hover and focus (like the start page's "Läs mer")
+The last paragraph's link: bold, underlined in yellow, with an arrow. On
+hover and focus the gap before the arrow grows, as in the design: the arrow
+moves sideways and the link, and so its underline, grows with it. The gap is
+a layout property, not a transform, because the underline has to grow too;
+it's one small inline box, so the cost is tiny. A state change: one curve
+both ways (0004)
 */
 .about-askas > .wp-block-group__inner-container > p:last-child a {
   display: inline-flex;
@@ -504,6 +508,11 @@ steps forward on hover and focus (like the start page's "Läs mer")
   border-bottom: 3px solid var(--color-story-line-yellow);
   font-weight: var(--fw-bold);
   text-decoration: none;
+  transition: gap var(--dur-base) var(--ease-in-out);
+}
+
+.about-askas > .wp-block-group__inner-container > p:last-child a:is(:hover, :focus-visible) {
+  gap: var(--space-4);
 }
 
 .about-askas > .wp-block-group__inner-container > p:last-child a::after {
@@ -512,11 +521,6 @@ steps forward on hover and focus (like the start page's "Läs mer")
   background: currentcolor;
   content: "";
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.about-askas > .wp-block-group__inner-container > p:last-child a:is(:hover, :focus-visible)::after {
-  transform: translate(calc(var(--link-step) / 2), calc(var(--link-step) / -2));
 }
 
 /*
