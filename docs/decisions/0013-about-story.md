@@ -26,6 +26,8 @@
 
 **No italic quote.** The design sets the Askås quote in italic; the site's fonts have no italic (0001), and a faked one reads poorly. It's muted, with a yellow line, instead.
 
+**The film's plate slides out as the film scrolls in** (Caroline's call, 2026-11-22, like the portrait's plate on the start page, 0010). With motion on, it starts straight and hidden right behind the film and reaches its resting place when the film is halfway up the screen (`animation-range: entry 25% cover 50%`). Unlike the start page it stops there: carried on past its place as the film left, it covered the quote's first line. CSS scroll-driven animation only, behind `@supports`; browsers without it (and motion off) show the plate at rest. It moves only while the visitor scrolls, so nothing moves on its own (WCAG 2.2.2).
+
 **No scroll reveal.** The design slides each paragraph up as it scrolls in. Left out for now: it's motion on every paragraph of a long text, and the page reads fine without it. Easy to add later behind `@supports (animation-timeline: view())` and `data-motion="on"`.
 
 **The polaroid's tape and the film's plate lie in the flow, not `position: absolute`.** axe treats an absolutely placed pseudo-element with a background, bigger than a quarter of the text's own box, as an unknown background behind it, and reported the small caption, and the consent card's text, as "needs review". It skips pseudo-elements that aren't absolutely placed, so the tape is a block pulled over the edge with negative margins, and the plate shares a grid cell with the film, stretched past it with negative margins. The plate turns around its left edge, so its top corner never peeks out above the film.

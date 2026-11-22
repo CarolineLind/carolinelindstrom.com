@@ -312,6 +312,9 @@ unknown background behind the text on the card before the film is allowed
 (CLAUDE.md, Gotchas). A caption goes in the row below
 */
 .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent) {
+  --plate: var(--space-3);
+  --plate-turn: 2deg;
+
   position: relative;
   display: grid;
   width: 100%;
@@ -325,12 +328,12 @@ unknown background behind the text on the card before the film is allowed
 .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent)::before {
   z-index: 0;
   grid-area: 1 / 1;
-  margin: var(--space-3) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3);
+  margin: var(--plate) calc(-1 * var(--plate)) calc(-1 * var(--plate)) var(--plate);
   border-radius: var(--radius-lg);
   background: var(--color-ring-yellow);
 
   /* Turned around its left edge: around its middle, the top left corner peeked out above the film */
-  transform: rotate(2deg);
+  transform: rotate(var(--plate-turn));
   transform-origin: left center;
   content: "";
 }
@@ -366,6 +369,39 @@ and corners, on its own surface so its text keeps the page's contrast
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+}
+
+/*
+With motion on, the plate slides out from behind the film as it scrolls in,
+like the portrait's plate on the start page follows the scroll
+(start-hero-scroll.css, decision 0010). It starts straight and hidden right
+behind the film, and reaches its resting place when the film's middle is
+halfway up the screen. It never moves past that place: further out, it covered
+the quote below. translate and rotate, so the resting transform stays.
+Browsers without scroll-driven animations show it at rest
+*/
+@supports (animation-timeline: view()) {
+  .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent) {
+    view-timeline: --about-film;
+  }
+
+  html[data-motion="on"] .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent)::before {
+    animation: about-film-plate linear both;
+    animation-timeline: --about-film;
+    animation-range: entry 25% cover 50%;
+  }
+}
+
+@keyframes about-film-plate {
+  from {
+    translate: calc(-1 * var(--plate)) calc(-1 * var(--plate));
+    rotate: calc(-1 * var(--plate-turn));
+  }
+
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+  }
 }
 
 /*
@@ -462,7 +498,7 @@ steps forward on hover and focus (like the start page's "Läs mer")
     margin: var(--space-2) auto var(--space-7);
   }
 
-  .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent)::before {
-    margin: 10px -10px -10px 10px;
+  .about-askas > .wp-block-group__inner-container > :is(.wp-block-video, .wp-block-embed, .embed-consent) {
+    --plate: 10px;
   }
 }
