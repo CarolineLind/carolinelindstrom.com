@@ -16,6 +16,8 @@
 
 **A lilac band in light mode** (Caroline's call). The design's light band is warm beige, which doesn't belong to the site's cool light palette. Dark mode uses the design's `#1A1827` (the existing `--color-bg-tint`), light mode `#F4F2FD`. In light mode the timeline's text is muted, `#4B4D6E`, 7.33:1 on the band (WCAG 2.2 SC 1.4.3, 4.5:1), and the colour lives in the dots, as in the design (changed 2026-11-22; before that the text had dark shades of each colour). In dark mode the design's yellow, lilac and sky text is 11:1 or more.
 
+**Two yellows in light mode, as in the design** (2026-11-22). The film's plate and its label's dot are the pastel `#FFE486` in both modes (before, the plate took the site's darker line yellow in light mode, which looked wrong). The lines (the quote's, the link's underline, the timeline's yellow dots) use the design's `#E5B800` in light mode, a little brighter than the site's `#D9A900` (`--color-ring-yellow`, header and logo). All of these are decoration, not the only sign of anything, so they need no contrast ratio (the link is bold and has an arrow).
+
 **The timeline ends in a dashed tail** (the design, 2026-11-22): the line runs from dot to dot, one piece per step, and goes on past the last step as a dashed line, the road onward.
 
 **The band follows straight on from the hero** (2026-11-22). As the first block on the page it has no section padding or margin of its own above it, so the space between the two is the hero's own, as in the design (150 px on desktop, 96 on phones). Before, the page's section padding and the band's margin added 160 px (136 on phones).

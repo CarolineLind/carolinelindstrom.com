@@ -369,8 +369,10 @@ Breakpoints (media queries can't read variables):
   /*
   "Vägen hit" on "Om mig" (components/about-story.css): the band behind it, the
   timeline's text colours (4.5:1 against the band in both modes), the marker
-  stroke under highlighted words (its colours and height) and the film's
-  background before it plays
+  stroke under highlighted words (its colours and height), the yellow of the
+  film's plate and its label's dot (pastel in both modes, as in the design),
+  the yellow of the lines (the quote's, the link's, the timeline's dot) and
+  the film's background before it plays
   */
   --color-story-bg: var(--color-bg-tint);
   --color-story-yellow: var(--color-yellow);
@@ -380,6 +382,8 @@ Breakpoints (media queries can't read variables):
   --color-story-mark-lilac: color-mix(in srgb, var(--color-lilac) 30%, transparent);
   --color-story-mark-sky: color-mix(in srgb, var(--color-sky) 30%, transparent);
   --story-mark-height: .38em;
+  --color-story-plate: var(--color-yellow);
+  --color-story-line-yellow: var(--color-ring-yellow);
   --color-video-bg: #0E0D16;
 
   /*
@@ -512,6 +516,9 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-story-mark-lilac: #CDCCF9;
   --color-story-mark-sky: #B7DCFF;
   --story-mark-height: .42em;
+
+  /* The design's light yellow for lines on this page, a little brighter than --color-ring-yellow */
+  --color-story-line-yellow: #E5B800;
 
   /* "Om mig" polaroids: a soft, tinted shadow, a light empty photo area and a thin outline */
   --color-polaroid-empty: #E3E1F0;
