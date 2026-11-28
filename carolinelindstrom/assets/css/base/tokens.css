@@ -47,6 +47,10 @@ Breakpoints (media queries can't read variables):
   --color-selection-bg: var(--color-accent);
   --color-selection-text: var(--color-ink-on-accent);
 
+  /* Selected headings: white letters with a black outline (--selection-outline) on the yellow */
+  --color-selection-heading-text: #FFF;
+  --color-selection-heading-outline: #000;
+
   /* Code syntax */
   --color-code-string: var(--color-yellow);
   --color-code-keyword: var(--color-lilac);
@@ -125,6 +129,25 @@ Breakpoints (media queries can't read variables):
     1.5px -1.5px var(--color-bg),
     -1.5px 1.5px var(--color-bg);
 
+  /* A 3px outline around selected headings, built like --text-halo but in 16 directions so the corners stay closed (::selection can't take a stroke) */
+  --selection-outline:
+    3px 0 var(--color-selection-heading-outline),
+    0 3px var(--color-selection-heading-outline),
+    -3px 0 var(--color-selection-heading-outline),
+    0 -3px var(--color-selection-heading-outline),
+    2.75px 1.15px var(--color-selection-heading-outline),
+    -1.15px 2.75px var(--color-selection-heading-outline),
+    -2.75px -1.15px var(--color-selection-heading-outline),
+    1.15px -2.75px var(--color-selection-heading-outline),
+    2.1px 2.1px var(--color-selection-heading-outline),
+    -2.1px 2.1px var(--color-selection-heading-outline),
+    -2.1px -2.1px var(--color-selection-heading-outline),
+    2.1px -2.1px var(--color-selection-heading-outline),
+    1.15px 2.75px var(--color-selection-heading-outline),
+    -2.75px 1.15px var(--color-selection-heading-outline),
+    -1.15px -2.75px var(--color-selection-heading-outline),
+    2.75px -1.15px var(--color-selection-heading-outline);
+
   /* Font families. The fonts and their size-matched fallbacks live in fonts.css */
   --font-display: 'EB Garamond', 'EB Garamond Fallback', 'Times New Roman', serif;
   --font-body: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
@@ -160,6 +183,9 @@ Breakpoints (media queries can't read variables):
 
   /* Letter spacing */
   --ls-display: -.02em;
+
+  /* Headings only: a little looser, so the selection outline doesn't run the letters (å, ä, ö) together */
+  --ls-heading: .01em;
   --ls-tight: -.02em;
   --ls-label: .08em;
 
@@ -277,9 +303,14 @@ Breakpoints (media queries can't read variables):
 
   /*
   The hero's h1: smaller than --fs-h1 on wide screens, where the paper shares
-  the row with the portrait, so the heading stays on two lines (Caroline's call)
+  the row with the portrait, so the heading stays on two lines (Caroline's call).
+  About 6% smaller than before --ls-heading opened up, so no line count grew
+  (measured every 5px from 320 to 2560px)
   */
-  --fs-hero-title: clamp(56px, 7.5vw, 120px);
+  --fs-hero-title: clamp(51px, 7.05vw, 113px);
+
+  /* Looser than --lh-display, so a selected line's yellow doesn't cover the descenders above (Caroline's call) */
+  --lh-hero-title: 1.15;
   --photo-max-tablet: 320px;
   --photo-max-mobile: 260px;
   --hero-side-min: 48px;
@@ -391,9 +422,11 @@ Breakpoints (media queries can't read variables):
   polaroids that spread on hover and can be dragged, and stickers that bob
   slowly over them (--dur-bob, paused with motion off). The polaroid is
   white in both modes, like a real photo: its caption ink is fixed with it.
-  The outline only shows in light mode, where white meets the light page
+  The outline only shows in light mode, where white meets the light page.
+  The title stays on one line at every width (Caroline's call): sized for
+  --ls-heading, with a minimum that shrinks below 350px to fit 320px screens
   */
-  --fs-about-title: clamp(52px, 8.6vw, 138px);
+  --fs-about-title: clamp(min(49px, 14vw), 8.1vw, 130px);
   --color-polaroid: #FFF;
   --color-polaroid-outline: transparent;
   --color-polaroid-text: #15131F;

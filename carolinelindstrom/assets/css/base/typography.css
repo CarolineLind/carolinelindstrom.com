@@ -18,13 +18,20 @@ body {
   color: var(--color-selection-text);
 }
 
+/* Headings: white letters outlined in black, so the large text pops on the yellow */
+:is(h1, h2, h3, h4, .h1, .h2, .h3)::selection,
+:is(h1, h2, h3, h4, .h1, .h2, .h3) ::selection {
+  color: var(--color-selection-heading-text);
+  text-shadow: var(--selection-outline);
+}
+
 /* -------------------- HEADINGS -------------------- */
 
 h1, h2, h3, h4,
 .h1, .h2, .h3 {
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  letter-spacing: var(--ls-display);
+  letter-spacing: var(--ls-heading);
   line-height: var(--lh-heading);
   text-wrap: balance;
 }

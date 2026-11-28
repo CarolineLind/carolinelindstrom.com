@@ -146,6 +146,7 @@ The lines are 5 % of the text colour, far below anything that affects contrast.
   --enter-step: 3;
 
   font-size: var(--fs-hero-title);
+  line-height: var(--lh-hero-title);
 }
 
 .start-hero__text {
