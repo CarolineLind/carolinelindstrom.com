@@ -6,7 +6,7 @@
 
 ## In short
 
-The header follows `Main.dc.html`: logo, menu with a sliding line and sparkles, the "Pausa rörelse" and "Ljust läge" toggles, a "Meny" button on phones and a scroll progress bar. A few details differ from the design, for accessibility or because of how the theme works. This file lists them.
+The header follows `Main.dc.html`: logo, menu with a sliding line (the design's sparkles were removed on 2026-11-28), the "Pausa rörelse" and "Ljust läge" toggles, a "Meny" button on phones and a scroll progress bar. A few details differ from the design, for accessibility or because of how the theme works. This file lists them.
 
 ## Decision
 
@@ -32,5 +32,5 @@ The header follows `Main.dc.html`: logo, menu with a sliding line and sparkles, 
 | --- | --- |
 | Markup | `carolinelindstrom/header.php`, `template-parts/header/site-nav.php`, `template-parts/header/toggles.php` |
 | Toggles, menu button | `carolinelindstrom/assets/js/header.js` |
-| Menu link label (reserved bold width) and sparkle markup | `clind_nav_item_title()` in `carolinelindstrom/inc/template-tags.php` |
+| Menu link label (reserved bold width) | `clind_nav_item_title()` in `carolinelindstrom/inc/template-tags.php` |
 | Styles | `assets/css/layout/header.css`, `components/toggles.css`, `menu-button.css`, `nav-indicator.css`, `scroll-progress.css` |

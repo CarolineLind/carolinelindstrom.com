@@ -78,7 +78,7 @@ Proof of concept built and working. Decisions: `docs/decisions/0002-preferences-
 Where the header differs from the design: `docs/decisions/0003-header.md`.
 - [x] Toggles "Pausa rörelse" and "Ljust läge" (icon only below 1000 px)
 - [x] Mobile menu button (hamburger that becomes an X, Escape closes)
-- [x] Sliding menu indicator with the sparkles (anchor positioning, with a fallback)
+- [x] Sliding menu indicator (anchor positioning, with a fallback); the sparkles were removed
 - [x] Scroll progress bar (scroll-driven, hidden when motion is off)
 - [x] Hand-drawn `<cl>` logo, written in once after the first-visit dialog (`docs/decisions/0005-logo-and-favicon.md`)
 - [x] Sticky header (from 600 px window height) with `scroll-padding` from `--header-height`; mobile menu as a panel over the content

@@ -114,7 +114,7 @@ Breakpoints (media queries can't read variables):
   --color-backdrop-first: var(--color-bg);
   --blur-glass: 10px;
 
-  /* A ring of background color around letters, so text stays readable over sparkles and the glass header */
+  /* A ring of background color around letters, so text stays readable over decorations and the glass header */
   --text-halo:
     2px 0 var(--color-bg),
     -2px 0 var(--color-bg),

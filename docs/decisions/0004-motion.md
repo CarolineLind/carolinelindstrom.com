@@ -37,7 +37,7 @@ Bigger things and longer distances get more time, small things less. Material's 
 | Medium: buttons, menus, panels | 250–400 ms | `--dur-base` (.3s), `--dur-slow` (.4s) |
 | Large: across the screen, page-level | 450–600 ms | `--dur-slide` (.55s), up to .6s |
 
-Nothing the visitor waits on should take longer than about half a second. Decorative motion that nobody waits for, like the sparkles, can be slower.
+Nothing the visitor waits on should take longer than about half a second. Decorative motion that nobody waits for, like the twinkling stars, can be slower.
 
 ### 3. Springs and bounce
 
@@ -51,7 +51,7 @@ Only on the way in. On the way out the container leaves as a whole and its conte
 
 ### 5. Interruptible
 
-A visitor can change their mind mid-animation, for example by closing the menu while it's still opening. Use **CSS transitions** for state changes. They pick up from where the element is, while keyframe animations restart from the beginning. Keep `@keyframes` for things that only play once (list items coming in) or loop (sparkles).
+A visitor can change their mind mid-animation, for example by closing the menu while it's still opening. Use **CSS transitions** for state changes. They pick up from where the element is, while keyframe animations restart from the beginning. Keep `@keyframes` for things that only play once (list items coming in) or loop (twinkling stars).
 
 ### 6. Performance
 

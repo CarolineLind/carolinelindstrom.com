@@ -2,7 +2,7 @@
 /*
 Menu button and main menu. The button needs JavaScript (assets/js/header.js),
 so it's hidden without it, and the menu then stays open on phones.
-Each link gets a label that reserves its bold width and sparkles (clind_nav_item_title), and the menu a sliding line (.nav-ind).
+Each link gets a label that reserves its bold width (clind_nav_item_title), and the menu a sliding line (.nav-ind).
 */
 ?>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
