@@ -56,6 +56,8 @@ function clind_enqueue_styles() {
 		'cl-a11y-quote'  => 'assets/css/components/a11y-quote.css',
 		'cl-a11y-subs'   => 'assets/css/components/a11y-subtitles.css',
 		'cl-a11y-wcag'   => 'assets/css/components/a11y-wcag.css',
+		'cl-a11y-case'   => 'assets/css/components/a11y-case.css',
+		'cl-reveal'      => 'assets/css/components/reveal.css',
 	);
 
 	$previous = array();

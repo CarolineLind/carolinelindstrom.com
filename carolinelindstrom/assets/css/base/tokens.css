@@ -593,6 +593,18 @@ Breakpoints (media queries can't read variables):
   --wcag-levels-space: var(--space-8);
   --wcag-rings-max: 340px;
 
+  /*
+  A case on "Tillgänglighet" (components/a11y-case.css): the heading beside
+  the text. The links' lilac underline (darker in light mode) and how far the
+  heading sits below the header while it sticks
+  */
+  --color-a11y-case-link: var(--color-ring-lilac);
+  --a11y-case-link-line: 3px;
+  --a11y-case-sticky-gap: var(--space-7);
+
+  /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
+  --reveal-distance: 32px;
+
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
 

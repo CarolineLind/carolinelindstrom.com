@@ -1,0 +1,43 @@
+/* --------------------------------------------------
+ * --------------------- REVEAL ---------------------
+ * -------------------------------------------------- */
+
+/*
+An experiment (CHECKLIST.md, "Discuss"): the blocks of a section slide up a
+little as they scroll in, as the design's reveal. On "Tillgänglighet":
+"Ta till exempel undertexter", "WCAG" and the case sections.
+Linked to the scroll, so it follows the finger and runs linear. Only
+transform, so the text is readable at every step and nothing below moves
+(no layout shift). Browsers without scroll-driven animations show the blocks
+at rest; with motion off utilities.css stops it.
+Decision: docs/decisions/0020-a11y-case.md.
+*/
+
+/*
+The blocks start below their places, and the last one reaches past its
+parent. axe measures blocks off screen, still at the start, and can't find a
+background outside the parent (CLAUDE.md, Gotchas). So the parent reaches as
+far down, and the negative margin keeps what follows where it was
+*/
+:is(.a11y-subtitles, .a11y-wcag, .a11y-case) > .wp-block-group__inner-container {
+  margin-bottom: calc(-1 * var(--reveal-distance));
+  padding-bottom: var(--reveal-distance);
+}
+
+@supports (animation-timeline: view()) {
+  html[data-motion="on"] :is(.a11y-subtitles, .a11y-wcag, .a11y-case) > .wp-block-group__inner-container > * {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+}
+
+@keyframes reveal {
+  from {
+    translate: 0 var(--reveal-distance);
+  }
+
+  to {
+    translate: none;
+  }
+}

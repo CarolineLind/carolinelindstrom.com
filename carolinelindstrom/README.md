@@ -215,6 +215,15 @@ A tinted band with the heading beside the text, then the three WCAG levels as ri
 
 Why it's built this way: [docs/decisions/0019-a11y-wcag.md](../docs/decisions/0019-a11y-wcag.md).
 
+## Case sections (Tillgänglighet)
+
+"Askås standardmall" and the sections after it: the heading beside the text, the heading staying in view while the text scrolls past. Block editor content, styled by one shared class:
+
+- **Structure in the editor:** a Group with the class `a11y-case` holding the h2, then the text. The first paragraph is the lead (larger); the rest are muted. Links get a thick lilac underline.
+- **How it's built:** `components/a11y-case.css`. From 720 px a grid puts the heading in the first column and everything else in the second (1 : 2). The heading spans every row and is `position: sticky` below the header; the empty rows are 0 high because `row-gap` is 0 and the blocks are spaced with margins. A line above the section, hidden right after the "WCAG" band. With motion on, each block slides up 32 px as it scrolls in (`components/reveal.css`, also on "Undertexter" and "WCAG"; `animation-timeline: view()`, an experiment). The container's bottom padding, cancelled by a negative margin, keeps the last block inside it while it slides, for axe.
+
+Why it's built this way: [docs/decisions/0020-a11y-case.md](../docs/decisions/0020-a11y-case.md).
+
 ## Reading time and dates
 
 Every page (not the start page) shows reading time and word count above its content ("6–9 minuter · 1 438 ord") and the publish and update dates below it, from `template-parts/content/page-meta.php`. Use it in a new page template with `get_template_part( 'template-parts/content/page-meta', null, array( 'part' => 'reading' ) )`, or `'dates'`. The reading speeds are in `inc/page-meta.php`.

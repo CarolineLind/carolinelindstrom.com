@@ -1,0 +1,95 @@
+/* --------------------------------------------------
+ * ------------------- A11Y CASE --------------------
+ * -------------------------------------------------- */
+
+/*
+A section of the case on "Tillgänglighet" ("Askås standardmall" and those after
+it), as in the design: the heading beside the text (1 : 2 from 720 px), the
+heading staying in view while the text scrolls past.
+Block editor content in a group with the class a11y-case (Block → Advanced →
+Additional CSS class): an h2, then the text. The first paragraph is the lead,
+the rest are muted. The blocks slide in as they scroll in (reveal.css).
+*/
+
+/* -------------------- SECTION --------------------- */
+
+/*
+As wide as the page's column, with a line above it, as "Undertexter", and as
+much space below as above
+*/
+.entry-content > .a11y-case {
+  max-width: none;
+  margin-block: var(--section-space);
+  padding-top: var(--section-space);
+  border-top: var(--border-width) solid var(--color-border);
+  transition: border-color var(--dur-slow) var(--ease-out);
+}
+
+/* Right after the tinted "WCAG" band the band's edge is the divider, as in the design */
+.entry-content > .a11y-wcag + .a11y-case {
+  border-top-color: transparent;
+}
+
+/* Stacked on phones */
+.a11y-case > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-12);
+}
+
+.a11y-case > .wp-block-group__inner-container > * {
+  max-width: 68ch;
+  margin: 0;
+}
+
+/*
+From 720 px the heading has the first column and the text the second. The
+heading spans every row so it can stick while the text scrolls past: a sticky
+element only moves inside its own grid area. Rows without content are 0 high,
+so the row gap is 0 and the text is spaced with margins instead.
+It sticks below the sticky header (--header-height, CLAUDE.md), and only beside
+the text, so it never covers anything the visitor reads or focuses (2.4.11)
+*/
+@media (width >= 720px) {
+  .a11y-case > .wp-block-group__inner-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    row-gap: 0;
+  }
+
+  .a11y-case > .wp-block-group__inner-container > * {
+    grid-column: 2;
+  }
+
+  .a11y-case > .wp-block-group__inner-container > * + * {
+    margin-top: var(--space-5);
+  }
+
+  .a11y-case > .wp-block-group__inner-container > h2 {
+    position: sticky;
+    top: calc(var(--header-height) + var(--a11y-case-sticky-gap));
+    grid-row: 1 / span 99;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .a11y-case > .wp-block-group__inner-container > h2 + * {
+    margin-top: 0;
+  }
+}
+
+/* ---------------------- TEXT ---------------------- */
+
+/* The first paragraph is the lead, the rest muted, as in the design */
+.a11y-case h2 + p {
+  font-size: var(--fs-lead);
+}
+
+.a11y-case p + p {
+  color: var(--color-muted);
+}
+
+/* Links get the design's thick lilac underline; the text keeps its colour */
+.a11y-case a {
+  text-decoration-color: var(--color-a11y-case-link);
+  text-decoration-thickness: var(--a11y-case-link-line);
+}

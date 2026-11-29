@@ -149,6 +149,9 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [ ] "Ta till exempel undertexter" content in WordPress (Caroline): link all of "CC BY 4.0" in the image's caption to the licence (only "4.0" is linked now)
   - [x] "WCAG": the levels as rings beside a numbered list, in a tinted band (decision 0019)
   - [ ] "WCAG" content in WordPress (Caroline): remove the empty paragraph at the end of the `a11y-wcag` group
+  - [x] "Askås standardmall": the heading beside the text and sticking, a shared `a11y-case` class for the case sections (decision 0020)
+  - [ ] Review (Caroline): the reveal on "Undertexter", "WCAG" and "Askås standardmall" (blocks slide up as they scroll in, `reveal.css`): keep, change, or remove, then decide the "Discuss" item below
+  - [ ] Case sections after it ("HTML-semantik", "Navigera med tangenterna", "Zoomtestning", "Avslutningsvis"): the class `a11y-case` in WordPress, plus each one's own parts
   - [ ] Discuss: a fade-in for sections as they scroll in (the design's `reveal`)
 - [ ] Prestanda
 - [ ] Frontend lead
