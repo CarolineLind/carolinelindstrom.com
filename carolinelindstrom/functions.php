@@ -18,5 +18,6 @@ require get_template_directory() . '/inc/about-page.php';
 require get_template_directory() . '/inc/about-skills.php';
 require get_template_directory() . '/inc/about-irl.php';
 require get_template_directory() . '/inc/photo-zoom.php';
+require get_template_directory() . '/inc/accessibility-page.php';
 require get_template_directory() . '/inc/page-meta.php';
 require get_template_directory() . '/inc/code-editor.php';

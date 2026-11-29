@@ -1,0 +1,137 @@
+/* --------------------------------------------------
+ * ------------------- A11Y HERO --------------------
+ * -------------------------------------------------- */
+
+/*
+The top of "Tillgänglighet" (template-parts/accessibility/hero.php): the h1
+and two paragraphs beside a quote in a circle that people orbit. This file is
+the layout, the text and the entrance. The stage is a11y-orbit.css (its
+box, depth, tilt and rings), a11y-orbit-people.css (sparks, people,
+doodles) and a11y-quote.css (the circle and its marker stroke). Decision: docs/decisions/0017-a11y-hero.md.
+*/
+
+/*
+overflow-x: clip keeps the sparks and doodles that poke out of the stage
+from widening the page, without making a scroll container (CLAUDE.md,
+Gotchas): the marker stroke's scroll timeline needs the page to be its
+scroller
+*/
+.a11y-hero {
+  overflow-x: clip;
+}
+
+/* Side by side while both fit, the stage under the text when they don't */
+.a11y-hero__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10) var(--space-12);
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-15);
+}
+
+/* --------------------- TEXT ----------------------- */
+
+/*
+A container, so the title can size itself by the column it's in (--fs-a11y-title)
+and stay on one line, beside the stage or above it.
+Never wider than it is beside the stage (the container's inner width minus
+the stage and the gap: 680px). Above the stage (about 720 to 1200px wide) the
+leftover room is shared on both sides, so the text sits centred over the
+stage while its lines stay left aligned (Caroline's call). Beside the stage
+there is no leftover room, so the margins do nothing
+*/
+.a11y-hero__text {
+  flex: 999 1 600px;
+  max-width: calc(var(--container-max) - 2 * var(--gutter) - 480px - var(--space-12));
+  margin-inline: auto;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+.a11y-hero__title {
+  --enter-step: 3;
+
+  font-size: var(--fs-a11y-title);
+}
+
+.a11y-hero__lead,
+.a11y-hero__more {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.a11y-hero__lead {
+  --enter-step: 6;
+}
+
+.a11y-hero__more {
+  --enter-step: 8;
+}
+
+/* -------------------- THE STAGE ------------------- */
+
+/*
+The stage's box: the design's 480 px, or the column's width when that is less.
+Its children measure themselves in it (container units, a11y-orbit.css), and
+the perspective makes the tilt and the layers' depth look 3D. Alone on its row
+it is centred
+*/
+.a11y-hero__art {
+  --enter-step: 5;
+
+  position: relative;
+  flex: none;
+  width: min(480px, 100%);
+  margin-inline: auto;
+  container-type: inline-size;
+  perspective: 1000px;
+}
+
+/* -------------------- ENTRANCE -------------------- */
+
+/*
+The heading, the stage and the text rise in one after another when the page
+opens (enter: --ease-out), in the order of each part's --enter-step. Only with
+motion on; the start state lives in the keyframes, so with motion off
+everything is simply there
+*/
+.a11y-hero__title,
+.a11y-hero__lead,
+.a11y-hero__more,
+.a11y-hero__art {
+  animation: a11y-hero-up var(--dur-slide) var(--ease-out) both;
+  animation-delay: calc(var(--dur-stagger) * var(--enter-step, 0));
+
+  /* Held back while the first-visit intro covers the page (intro.css) */
+  animation-play-state: var(--entrance-play, running);
+}
+
+@keyframes a11y-hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* --------------------- PHONE ---------------------- */
+
+/* As the design's phone board: less room around, and a smaller stage */
+@media (width <= 720px) {
+  .a11y-hero__inner {
+    gap: var(--space-8);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-11);
+  }
+
+  .a11y-hero__art {
+    width: min(336px, 100%);
+  }
+
+  .a11y-hero__lead {
+    font-size: 18px;
+  }
+}

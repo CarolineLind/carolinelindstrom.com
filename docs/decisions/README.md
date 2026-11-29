@@ -22,3 +22,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0014](0014-about-skills.md) | "Om mig": "Färdigheter" with a 3D laptop (three.js) | 2026-11-28 |
 | [0015](0015-about-irl.md) | "Om mig": "Utanför skärmen" with the hobbies' doodles | 2026-11-29 |
 | [0016](0016-photo-zoom.md) | "Om mig": zoomed polaroids that move to the middle | 2026-11-29 |
+| [0017](0017-a11y-hero.md) | "Tillgänglighet" hero: the quote that people orbit | 2026-11-29 |

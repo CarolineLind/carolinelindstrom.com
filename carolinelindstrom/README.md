@@ -67,17 +67,19 @@ carolinelindstrom/
 │   ├── about-page.php        Om mig: Customizer fields for the hero
 │   ├── about-skills.php      Om mig: the stickers and the laptop in "Färdigheter"
 │   ├── photo-zoom.php        Om mig: the zoom button and dialog for the polaroids
+│   ├── accessibility-page.php Tillgänglighet: Customizer fields for the hero, the orbit's people
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
 │   └── template-tags.php     Small template helpers (logo, menu classes)
 ├── header.php · footer.php
-├── front-page.php · page.php · page-om-mig.php · single.php · index.php · 404.php
+├── front-page.php · page.php · page-om-mig.php · page-tillganglighet.php · single.php · index.php · 404.php
 ├── template-parts/
 │   ├── header/               Menu, menu button and toggles
 │   ├── footer/               Contact block and footer links
 │   ├── front/                Start page sections (hero, keyword banner, Läs vidare, code editor)
 │   ├── about/                The Om mig hero, its stickers, and the Färdigheter laptop
+│   ├── accessibility/        The Tillgänglighet hero
 │   ├── sky.php               Dots and twinkling stars behind a section
 │   └── content/              Page content and post lists
 └── assets/
@@ -85,10 +87,10 @@ carolinelindstrom/
     │   ├── base/             tokens, reset, typography, utilities
     │   ├── layout/           header, footer, content
     │   └── components/       One file per component
-    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only); vendor/three.min.js (trimmed three.js, MIT)
+    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only), a11y-hero.js (Tillgänglighet only); vendor/three.min.js (trimmed three.js, MIT)
     ├── images/skills/        The Färdigheter stickers (WebP)
     ├── fonts/                Self-hosted woff2 files and their licenses
-    └── icons/                favicon.svg (light/dark) and its PNG versions; social/ brand icons (MIT)
+    └── icons/                favicon.svg (light/dark) and its PNG versions; social/ brand icons (MIT); people/ the Tillgänglighet orbit's people (Material Symbols, Apache 2.0)
 ```
 
 Outside the theme folder, at the repo root:
@@ -182,6 +184,15 @@ Every polaroid with a photo (the hero's three and any `about-polaroid` group) ge
 - **How it's built:** `inc/photo-zoom.php` prints the button (a `<template>`) and a modal `<dialog>` on Om mig. `assets/js/photo-zoom.js` adds the button to each polaroid, fills the dialog with a copy (the largest file from the `srcset`, the caption, the tape colour) and runs the move as a view transition with motion on. `components/photo-zoom.css` styles the buttons, the zoomed polaroid and the transition; sizes are `--zoom-*` tokens.
 
 Why it's built this way: [docs/decisions/0016-photo-zoom.md](../docs/decisions/0016-photo-zoom.md).
+
+## "Tillgänglighet" hero
+
+The h1 and two paragraphs beside a quote in a lilac circle, with eight people orbiting it, rings, twinkling sparks and doodles. The stage tilts in layers toward the mouse, or toward a finger that drags sideways on it on touch screens (where it also tilts from facing up to facing down as the page scrolls), and the highlighted words in the quote get a yellow marker stroke: drawn on hover with a mouse, and as they scroll up into view on touch screens (whole about a third of the way up).
+
+- **Change the heading, the two paragraphs, the quote, its highlighted words or who said it** under **Appearance → Customize → "Tillgänglighet"**. The highlighted words must be written exactly as in the quote; if they aren't found, there's no stroke.
+- **How it's built:** `page-tillganglighet.php` (WordPress picks it by the slug `tillganglighet`) prints the hero from `template-parts/accessibility/hero.php`, then the page's editor content. The CSS is four files: `a11y-hero.css` (layout, text, entrance), `a11y-orbit.css` (the stage in the design's px times `--u`, one px on a 480 px stage; its depth, tilt and rings), `a11y-orbit-people.css` (sparks, people, doodles) and `a11y-quote.css` (the circle and the marker stroke, an inset `box-shadow` whose cover, `--mark-cover`, shrinks on hover or with `animation-timeline: view()` on touch). `a11y-hero.js` only reports where the mouse or the grabbing finger is (`--nx`, `--ny`); on touch screens a round, empty `.a11y-hero__grab` layer with `touch-action: pan-y` takes the finger. The people are Material Symbols SVGs in `assets/icons/people/`, inlined by `clind_a11y_person()`.
+
+Why it's built this way: [docs/decisions/0017-a11y-hero.md](../docs/decisions/0017-a11y-hero.md).
 
 ## Reading time and dates
 

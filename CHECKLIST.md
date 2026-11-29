@@ -139,6 +139,12 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] "Utanför skärmen" content in WordPress (Caroline): remove "SVG placeholder" and the line break from the four list items, so only the name is left (the doodles are matched by name); replace the polaroid's image (the logo today) and its caption "[Liten caroline]", and give the image alt text
 - [x] Reading time and word count above every page, publish and update dates below (decision 0012)
 - [ ] Tillgänglighet
+  - [x] Hero: the quote in a circle that people orbit, tilt and marker stroke (decision 0017)
+  - [ ] Hero content in WordPress (Caroline): remove the h1 and the two first paragraphs (and the empty paragraph after them) from Tillgänglighet's content; the theme draws them now, and until then the page has two h1s. Check Customize → "Tillgänglighet"
+  - [x] Hero: the stage tilts toward a grabbing finger on touch screens (decision 0017)
+  - [ ] Review (Caroline): the scroll tilt on a phone (an experiment: keep, change the amount, or remove)
+  - [ ] Review (Caroline): grabbing the stage on a real phone (a sideways drag tilts, an up or down drag scrolls), and that VoiceOver still reads the quote
+  - [ ] Review (Caroline): the marker stroke on a phone (drawn by the scroll, whole about a third of the way up the screen)
 - [ ] Prestanda
 - [ ] Frontend lead
 - [ ] Integritetspolicy

@@ -1,0 +1,190 @@
+/* --------------------------------------------------
+ * ------------------- A11Y ORBIT -------------------
+ * -------------------------------------------------- */
+
+/*
+The stage in the "Tillgänglighet" hero (template-parts/accessibility/hero.php):
+its box and scale, the tilt (toward the mouse, a grabbing finger, and the
+scroll on touch screens), the layers' depth and the rings. What lies on it:
+a11y-orbit-people.css (sparks, people, doodles) and a11y-quote.css (the
+circle). Everything but the quote is aria-hidden decoration.
+Decision: docs/decisions/0017-a11y-hero.md.
+*/
+
+/*
+Every place and size is the design's px on its 480 px stage, multiplied by
+--u: one of those px at the stage's real width, so it shrinks with the
+screen. The tilt follows the pointer slowly (--dur-follow, as the start
+page's paper) and settles back flat the same way
+*/
+.a11y-orbit {
+  --u: calc(100cqw / 480);
+
+  position: relative;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc((var(--ny, 0) + var(--sy)) * var(--a11y-tilt) * -1))
+    rotateY(calc(var(--nx, 0) * var(--a11y-tilt)));
+  transition: transform var(--dur-follow) var(--ease-out);
+}
+
+/* --------------------- TILT ----------------------- */
+
+/*
+Touch: while held, the stage follows the finger closely; let go, it springs
+back flat (a11y-hero__art--held, js/a11y-hero.js)
+*/
+@media not ((hover: hover) and (pointer: fine)) {
+  .a11y-orbit {
+    transition: transform var(--dur-slide) var(--ease-spring);
+  }
+
+  .a11y-hero__art--held .a11y-orbit {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+}
+
+/*
+Touch: the stage also tilts with the scroll (--sy, added to the finger's
+--ny). It enters at the bottom of the screen leaning back, facing up (-1),
+stands straight in the middle (0) and leans forward, facing down, as it
+leaves at the top (1). The art box is the timeline: the stage itself is
+transformed in 3D. An experiment (Caroline, 2026-11-29). Only with motion on
+and scroll-driven animations; elsewhere --sy stays 0
+*/
+@property --sy {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media not ((hover: hover) and (pointer: fine)) {
+    .a11y-hero__art {
+      view-timeline: --a11y-art;
+    }
+
+    html[data-motion="on"] .a11y-orbit {
+      animation: a11y-scroll-tilt linear both;
+      animation-timeline: --a11y-art;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes a11y-scroll-tilt {
+  from {
+    --sy: -1;
+  }
+
+  to {
+    --sy: 1;
+  }
+}
+
+/*
+Touch screens: a finger that drags sideways inside the outer ring grabs the
+stage, which then tilts toward it until it lets go (js/a11y-hero.js). A
+round layer over the stage catches it. touch-action: pan-y leaves an up or
+down drag to the browser, so the page always scrolls (Caroline's call,
+decision 0017). With a mouse it lets everything through, so the circle and
+the people keep their hover
+*/
+.a11y-hero__grab {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  html[data-motion="on"] .a11y-hero__grab {
+    pointer-events: auto;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* -------------------- LAYERS --------------------- */
+
+/* The sparkle shape's definition; takes no room */
+.a11y-hero__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.a11y-orbit__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Spark and doodle colours: yellow, lilac, sky */
+.a11y-c1 {
+  --c: var(--color-a11y-1);
+}
+
+.a11y-c2 {
+  --c: var(--color-a11y-2);
+}
+
+.a11y-c3 {
+  --c: var(--color-a11y-3);
+}
+
+/* --------------------- DEPTH ---------------------- */
+
+/*
+How far each layer lies from the screen, as in the design. Far layers are
+scaled up a little, so perspective doesn't shrink them, and the farthest is
+faint and soft. The people's ring lies just in front of the middle (PEOPLE)
+*/
+.a11y-orbit__rings {
+  transform: translateZ(calc(-45 * var(--u)));
+}
+
+.a11y-orbit__layer--far {
+  opacity: .75;
+  filter: blur(.5px);
+  transform: translateZ(calc(-145 * var(--u))) scale(1.12);
+}
+
+.a11y-orbit__layer--near {
+  transform: translateZ(calc(80 * var(--u)));
+}
+
+.a11y-orbit__layer--doodles {
+  transform: translateZ(calc(130 * var(--u))) scale(1.07);
+}
+
+/* --------------------- RINGS ---------------------- */
+
+/* Dashed, solid and dashed, around the centre */
+.a11y-orbit__rings i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--d) * var(--u));
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--color-a11y-ring);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.a11y-orbit__rings i:nth-child(1) {
+  --d: 310;
+}
+
+.a11y-orbit__rings i:nth-child(2) {
+  --d: 400;
+
+  border-style: solid;
+  border-color: var(--color-a11y-ring-quiet);
+}
+
+.a11y-orbit__rings i:nth-child(3) {
+  --d: 476;
+}

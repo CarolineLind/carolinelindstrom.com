@@ -1,0 +1,197 @@
+/* --------------------------------------------------
+ * --------------- A11Y ORBIT PEOPLE ----------------
+ * -------------------------------------------------- */
+
+/*
+What moves on the "Tillgänglighet" stage (a11y-orbit.css): twinkling sparks,
+eight people on a ring that turns once a minute, and doodles that draw
+themselves. Places and sizes in the stage's --u. All of it loops for more
+than 5 seconds, so it only runs with motion on and stops with "Pausa rörelse"
+(WCAG 2.2.2, utilities.css). Decision: docs/decisions/0017-a11y-hero.md.
+*/
+
+/* --------------------- SPARKS --------------------- */
+
+/* Each twinkles on its own beat (--d, how far into the loop it starts) */
+.a11y-orbit__star {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--sz) * var(--u));
+  max-width: none;
+  height: calc(var(--sz) * var(--u));
+  margin: calc(var(--sz) * var(--u) / -2) 0 0 calc(var(--sz) * var(--u) / -2);
+  color: var(--c);
+  animation: a11y-twinkle var(--dur-twinkle) ease-in-out infinite;
+  animation-delay: calc(var(--d) * -1);
+}
+
+@keyframes a11y-twinkle {
+  50% {
+    opacity: .35;
+    scale: .7;
+  }
+}
+
+/* --------------------- PEOPLE --------------------- */
+
+/*
+The ring turns once a minute; each person sits on it at their own angle
+(--a) and turns back the other way, so they stay upright
+*/
+.a11y-orbit__ring {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(5 * var(--u)));
+  animation: a11y-spin var(--dur-orbit) linear infinite;
+}
+
+.a11y-orbit__person {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  margin: calc(-27 * var(--u)) 0 0 calc(-27 * var(--u));
+  color: var(--color-a11y-person);
+  transform: rotate(var(--a)) translateY(calc(-200 * var(--u))) rotate(calc(-1 * var(--a)));
+  transition: color var(--dur-base) var(--ease-in-out);
+}
+
+.a11y-orbit__upright {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  animation: a11y-spin var(--dur-orbit) linear infinite reverse;
+  transition: scale var(--dur-base) var(--ease-spring);
+}
+
+.a11y-orbit__icon {
+  width: calc(46 * var(--u));
+  max-width: none;
+  height: calc(46 * var(--u));
+}
+
+@keyframes a11y-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/*
+With a mouse, a person grows and sparks pop around them on hover. Decoration
+only: the people can't be focused and tell nothing, so there is no keyboard
+version (decision 0017)
+*/
+.a11y-orbit__burst {
+  position: absolute;
+  top: var(--by);
+  left: var(--bx);
+  width: calc(var(--sz) * var(--u));
+  max-width: none;
+  height: calc(var(--sz) * var(--u));
+  margin: calc(var(--sz) * var(--u) / -2) 0 0 calc(var(--sz) * var(--u) / -2);
+  color: var(--c);
+  transform: scale(0);
+  pointer-events: none;
+}
+
+.a11y-orbit__burst--1 {
+  --sz: 14;
+  --bx: calc(-6 * var(--u));
+  --by: calc(-4 * var(--u));
+}
+
+.a11y-orbit__burst--2 {
+  --sz: 10;
+  --bx: 100%;
+  --by: 10%;
+  --delay: .15s;
+}
+
+.a11y-orbit__burst--3 {
+  --sz: 12;
+  --bx: 90%;
+  --by: 100%;
+  --delay: .3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .a11y-orbit__person {
+    pointer-events: auto;
+  }
+
+  .a11y-orbit__person:hover {
+    color: var(--color-a11y-person-hover);
+  }
+
+  .a11y-orbit__person:hover .a11y-orbit__upright {
+    scale: 1.22;
+  }
+
+  .a11y-orbit__person:hover .a11y-orbit__burst {
+    animation: a11y-burst var(--dur-burst) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+}
+
+@keyframes a11y-burst {
+  0%,
+  100% {
+    transform: scale(0) rotate(0deg);
+  }
+
+  40% {
+    transform: scale(1) rotate(45deg);
+  }
+
+  70% {
+    transform: scale(.2) rotate(90deg);
+  }
+}
+
+/* -------------------- DOODLES --------------------- */
+
+/*
+Each doodle draws itself, rests, and is wiped away, out of step with the
+others (--i). With motion off the stroke stands whole (dash offset 0)
+*/
+.a11y-orbit__doodle {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--w) * var(--u));
+  max-width: none;
+  height: calc(var(--h) * var(--u));
+  overflow: visible;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: var(--turn);
+}
+
+.a11y-orbit__doodle path {
+  stroke-dasharray: 1;
+  animation: a11y-draw var(--dur-a11y-doodle) var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i) * -1.2s);
+}
+
+@keyframes a11y-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  38%,
+  62% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -1;
+  }
+}

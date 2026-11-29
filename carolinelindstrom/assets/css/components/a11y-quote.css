@@ -1,0 +1,127 @@
+/* --------------------------------------------------
+ * ------------------- A11Y QUOTE -------------------
+ * -------------------------------------------------- */
+
+/*
+The quote in the middle of the "Tillgänglighet" stage (a11y-orbit.css) and
+the yellow marker stroke under its highlighted words.
+Decision: docs/decisions/0017-a11y-hero.md.
+*/
+
+/* --------------------- QUOTE ---------------------- */
+
+/*
+The circle nearest the screen. Its size follows the text (em), not only the
+stage: with 200 % text zoom it grows with the words instead of cutting them
+off, and if the words still need more room it grows taller (aspect-ratio
+gives way to content). The text shrinks with the stage down to a minimum
+*/
+.a11y-orbit__core {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: max(calc(270 * var(--u)), 11.75em);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 1.4em;
+  border-radius: 50%;
+  background: var(--color-a11y-core);
+  box-shadow: var(--a11y-core-shadow);
+  color: var(--color-a11y-core-text);
+  font-size: clamp(var(--fs-a11y-quote-min), calc(23 * var(--u)), var(--fs-a11y-quote));
+  text-align: center;
+  transform: translateZ(calc(70 * var(--u)));
+  translate: -50% -50%;
+}
+
+.a11y-orbit__quote {
+  margin: 0;
+}
+
+.a11y-orbit__quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  line-height: 1.12;
+  letter-spacing: var(--ls-tight);
+}
+
+.a11y-orbit__by {
+  margin-top: .45em;
+  font-size: .65em;
+  font-weight: var(--fw-medium);
+}
+
+/* ------------------ MARKER STROKE ----------------- */
+
+/*
+A yellow stroke under the lower part of the highlighted words. An inset
+box-shadow, not a gradient: axe can't measure contrast through a gradient
+(CLAUDE.md, Gotchas). A word that wraps gets the stroke on both lines; Safari
+only knows the prefixed name (WebKit bug 318129)
+*/
+.a11y-hero__mark {
+  box-shadow: inset 0 calc(-1 * var(--a11y-mark-height)) 0 var(--color-a11y-mark);
+
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/*
+With motion on, the stroke is drawn left to right: a second shadow in the
+circle's colour covers it from the right and shrinks away (--mark-cover).
+With a mouse it is drawn while the pointer is over the circle, as in the
+design, and wiped away the same way when it leaves (a state change: one curve
+both ways). On touch screens it follows the scroll instead and is whole when
+the words are about a third of the way up the screen (cover 30%; the
+middle, 50%, felt late, Caroline's call). Without scroll-driven
+animations, or with motion off, it is always whole
+*/
+@property --mark-cover {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+html[data-motion="on"] .a11y-hero__mark {
+  box-shadow:
+    inset calc(-1 * var(--mark-cover)) 0 0 var(--color-a11y-core),
+    inset 0 calc(-1 * var(--a11y-mark-height)) 0 var(--color-a11y-mark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion="on"] .a11y-hero__mark {
+    --mark-cover: 12em;
+
+    transition: --mark-cover var(--dur-a11y-mark) var(--ease-swipe);
+  }
+
+  html[data-motion="on"] .a11y-orbit__core:hover .a11y-hero__mark {
+    --mark-cover: 0px;
+  }
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .a11y-hero__mark {
+      animation: a11y-mark linear both;
+      animation-timeline: view();
+      animation-range: entry 50% cover 30%;
+    }
+  }
+}
+
+@keyframes a11y-mark {
+  from {
+    --mark-cover: 12em;
+  }
+
+  to {
+    --mark-cover: 0px;
+  }
+}
