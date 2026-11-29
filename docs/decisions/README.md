@@ -26,3 +26,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0018](0018-a11y-subtitles.md) | "Tillgänglighet": "Ta till exempel undertexter" | 2026-11-29 |
 | [0019](0019-a11y-wcag.md) | "Tillgänglighet": "WCAG" with the levels as rings | 2026-11-29 |
 | [0020](0020-a11y-case.md) | "Tillgänglighet": the case sections, starting with "Askås standardmall" | 2026-11-29 |
+| [0021](0021-a11y-code-and-keys.md) | "Tillgänglighet": "HTML-semantik" and "Navigera med tangenterna" | 2026-11-29 |

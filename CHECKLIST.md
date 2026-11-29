@@ -151,7 +151,12 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [ ] "WCAG" content in WordPress (Caroline): remove the empty paragraph at the end of the `a11y-wcag` group
   - [x] "Askås standardmall": the heading beside the text and sticking, a shared `a11y-case` class for the case sections (decision 0020)
   - [ ] Review (Caroline): the reveal on "Undertexter", "WCAG" and "Askås standardmall" (blocks slide up as they scroll in, `reveal.css`): keep, change, or remove, then decide the "Discuss" item below
-  - [ ] Case sections after it ("HTML-semantik", "Navigera med tangenterna", "Zoomtestning", "Avslutningsvis"): the class `a11y-case` in WordPress, plus each one's own parts
+  - [x] "HTML-semantik": code panels with syntax colours, before/after examples with a screen reader bubble (decision 0021)
+  - [ ] "HTML-semantik" content in WordPress (Caroline): each code example in a Group with the class `a11y-code` (head paragraph `formulär.html **Före**`, code block, `**Skärmläsare innan:**` with a line break between the words); the missing spaces in the code (`<inputtype`, `"Fornamn"size`); mark the new attributes with Highlight; the image caption says "punktskriftsskrivare" but it's a braille display ("punktskriftsdisplay" or "punktskriftsskärm", as the alt text)
+  - [x] "Navigera med tangenterna": keys as clickable keys that say "Klick!", ticks on the list (decision 0021)
+  - [ ] "Navigera med tangenterna" content in WordPress (Caroline): the class `a11y-crosses` on the list after "I Askås butiker …" (crosses instead of ticks, as in the design)
+  - [ ] Review (Caroline): the "Klick!" keys with VoiceOver (is "Klick!" read out?) and on a phone
+  - [ ] Case sections "Zoomtestning" and "Avslutningsvis": each one's own parts
   - [ ] Discuss: a fade-in for sections as they scroll in (the design's `reveal`)
 - [ ] Prestanda
 - [ ] Frontend lead

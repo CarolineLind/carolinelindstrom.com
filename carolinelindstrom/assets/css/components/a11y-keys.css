@@ -1,0 +1,220 @@
+/* --------------------------------------------------
+ * ------------------- A11Y KEYS --------------------
+ * -------------------------------------------------- */
+
+/*
+Lists in a case section on "Tillgänglighet" ("Navigera med tangenterna"), as
+in the design.
+A key list (a list whose items start with <kbd>, a line break, then what the
+keys do): the keys drawn as keys beside the text, stacked on phones. Each
+key is a cap with a symbol (⇥, ⇧, ↵), "esc" or nothing (the wide space bar),
+and its name written small below it. inc/accessibility-case.php builds
+them; assets/js/a11y-keys.js turns the keys into buttons that press down and
+say "Klick!" in a bubble. Without JavaScript they are keys to look at, not
+buttons.
+Other lists in the section get a lilac tick in a circle, or a cross with the
+class a11y-crosses on the list (Block → Advanced → Additional CSS class), for
+a list of problems.
+Decision: docs/decisions/0021-a11y-code-and-keys.md.
+*/
+
+/* --- KEY LIST --- */
+
+.a11y-case .a11y-keys {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--a11y-keys-max);
+  padding: 0;
+  list-style: none;
+}
+
+.a11y-keys > li {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.a11y-keys__keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-muted);
+}
+
+/* As tall as a cap, so it sits beside the caps, not beside their names */
+.a11y-keys__plus {
+  display: flex;
+  align-items: center;
+  height: var(--key-height);
+}
+
+.a11y-keys__text {
+  font-size: var(--fs-a11y-keys-text);
+  line-height: 1.5;
+}
+
+@media (width >= 600px) {
+  .a11y-case .a11y-keys {
+    gap: var(--space-4);
+  }
+
+  .a11y-keys > li {
+    grid-template-columns: var(--a11y-keys-label) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+  }
+}
+
+/* --- KEY --- */
+
+/* The cap and its name below it; a button from a11y-keys.js, where only these show */
+.a11y-keys__key {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--key-name-gap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button.a11y-keys__key {
+  cursor: pointer;
+}
+
+/* A cap with depth: dark in both modes, as in the design */
+.a11y-keys__cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--key-min-width);
+  min-height: var(--key-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-key-border);
+  border-radius: var(--radius-md);
+  background: var(--color-key);
+  box-shadow: var(--key-shadow);
+  color: var(--color-key-text);
+  font-size: var(--fs-key);
+  font-weight: 600;
+  transition: translate var(--dur-fast) var(--ease-in-out), box-shadow var(--dur-fast) var(--ease-in-out);
+}
+
+.a11y-keys__cap--txt {
+  font-size: var(--fs-key-txt);
+}
+
+.a11y-keys__cap--space {
+  min-width: var(--key-space-width);
+}
+
+.a11y-keys__icon {
+  width: var(--key-icon);
+  height: var(--key-icon);
+}
+
+/* The name below the cap: for the eye only, screen readers hear the cap's */
+.a11y-keys__name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-key-name);
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+/* Pressed down while pointed at, focused or clicked */
+button.a11y-keys__key:is(:hover, :focus-visible, :active, .is-clicked) .a11y-keys__cap {
+  translate: 0 var(--key-press);
+  box-shadow: var(--key-shadow-pressed);
+}
+
+/* --- KLICK! --- */
+
+/*
+The bubble above a clicked key. Coming in it slows down, going it speeds up
+and is quicker (decision 0004); with motion off it just shows and hides.
+Screen readers hear "Klick!" from a live region instead (a11y-keys.js)
+*/
+.a11y-keys__click {
+  position: absolute;
+  bottom: calc(100% + var(--space-3));
+  left: 50%;
+  z-index: var(--z-base);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-a11y-click);
+  color: var(--color-ink-on-accent);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% var(--space-2);
+  scale: .8;
+  transition: opacity var(--dur-fast) var(--ease-in), translate var(--dur-fast) var(--ease-in), scale var(--dur-fast) var(--ease-in);
+}
+
+/* The bubble's point, below it toward the key */
+.a11y-keys__click::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: var(--space-1) solid transparent;
+  border-top-color: var(--color-a11y-click);
+  translate: -50% 0;
+}
+
+.a11y-keys__key.is-clicked .a11y-keys__click {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+/* --- TICKS --- */
+
+/* Every other list in a case: a tick in a lilac circle, a line between the items */
+.a11y-case ul:not(.a11y-keys) {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.a11y-case ul:not(.a11y-keys) > li {
+  display: grid;
+  grid-template-columns: var(--a11y-check) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+  margin: 0;
+  padding-block: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+  transition: border-color var(--dur-slow) var(--ease-out);
+}
+
+.a11y-case ul:not(.a11y-keys) > li:last-child {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* A list of problems ("I Askås butiker …"): crosses instead of ticks, as in the design */
+.a11y-case ul.a11y-crosses {
+  --a11y-check-icon: var(--a11y-cross-icon);
+}
+
+/* In the flow, in the first column, so axe never finds it behind the text (CLAUDE.md, Gotchas) */
+.a11y-case ul:not(.a11y-keys) > li::before {
+  content: "";
+  width: var(--a11y-check);
+  height: var(--a11y-check);
+  border-radius: 50%;
+  background:
+    var(--a11y-check-icon) center / 50% no-repeat,
+    var(--color-a11y-check);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}

@@ -1,0 +1,204 @@
+/* --------------------------------------------------
+ * ------------------- A11Y CODE --------------------
+ * -------------------------------------------------- */
+
+/*
+Code in a case section on "Tillgänglighet" ("HTML-semantik"), as in the
+design. Every code block in an a11y-case group is a dark panel in both modes
+with syntax colours (inc/accessibility-case.php adds the spans). A code
+example is a group with the class a11y-code: a paragraph with the file name
+and a bold label ("formulär.html **Före**"), the code block, and a paragraph
+with what a screen reader says ("**Skärmläsare innan:** Caroline", a line
+break between the words read out). The theme marks the two paragraphs
+data-a11y-code="head" and "reader". The group is the panel; the screen reader
+line is a speech bubble below the code, beside it from 720 px. The first
+example is lilac, the ones after it yellow.
+Decision: docs/decisions/0021-a11y-code-and-keys.md.
+*/
+
+/* --- PANEL --- */
+
+/*
+Dark in both modes, so the syntax colours keep their contrast. The code wraps
+instead of scrolling sideways: nothing to reach with the keyboard, and
+readable at 320 px and 400 % zoom (WCAG 1.4.10)
+*/
+.a11y-case .wp-block-code,
+.a11y-code > .wp-block-group__inner-container {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-a11y-code-bg);
+  color: var(--color-a11y-code-text);
+  transition: border-color var(--dur-slow) var(--ease-out);
+}
+
+.a11y-case .wp-block-code {
+  padding: var(--space-5);
+  overflow-x: visible;
+  font-size: var(--fs-a11y-code);
+  line-height: var(--lh-a11y-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --- SYNTAX --- */
+
+.a11y-code__t {
+  color: var(--color-a11y-code-tag);
+}
+
+.a11y-code__a {
+  color: var(--color-a11y-code-attr);
+}
+
+.a11y-code__v {
+  color: var(--color-a11y-code-value);
+}
+
+/* Code the "after" example added: marked with the editor's highlight format */
+.a11y-code__new {
+  border-radius: var(--radius-xs);
+  background: var(--color-a11y-code-new);
+  box-shadow: 0 0 0 2px var(--color-a11y-code-new);
+  color: inherit;
+}
+
+/* --- EXAMPLE --- */
+
+.a11y-code {
+  --a11y-code-accent: var(--color-a11y-code-before);
+}
+
+.a11y-code ~ .a11y-code {
+  --a11y-code-accent: var(--color-a11y-code-after);
+}
+
+.a11y-code > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.a11y-code > .wp-block-group__inner-container > * {
+  max-width: none;
+  margin: 0;
+}
+
+/* The code block lies on the group's panel */
+.a11y-code .wp-block-code {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* --- HEAD --- */
+
+/* The file name, and the bold label as a pill */
+.a11y-code [data-a11y-code="head"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-a11y-code-rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-a11y-code-muted);
+}
+
+.a11y-code [data-a11y-code="head"] strong {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--a11y-code-accent);
+  color: var(--color-ink-on-accent);
+  font-size: var(--fs-a11y-code-pill);
+  font-weight: 400;
+}
+
+/* --- SCREEN READER --- */
+
+/*
+What a screen reader says, as a speech bubble pointing up at the code. Each
+line break is a word read out. The arrow is in the flow, so axe finds the
+bubble's own background behind the text (CLAUDE.md, Gotchas): the top margin
+lifts it until its middle is --a11y-code-arrow-dip below the bubble's top
+edge, and the bottom margin brings the text back to the padding's edge
+*/
+.a11y-code [data-a11y-code="reader"] {
+  justify-self: start;
+  margin: 0 var(--space-5) var(--space-6);
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--a11y-code-accent);
+  color: var(--color-ink-on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-a11y-code-bubble);
+  line-height: var(--lh-a11y-code-bubble);
+}
+
+.a11y-code [data-a11y-code="reader"]::before {
+  content: "";
+  display: block;
+  width: var(--a11y-code-arrow);
+  height: var(--a11y-code-arrow);
+  margin:
+    calc(var(--a11y-code-arrow-dip) - var(--space-3) - var(--a11y-code-arrow) / 2)
+    0
+    calc(var(--space-3) - var(--a11y-code-arrow-dip) - var(--a11y-code-arrow) / 2)
+    var(--space-2);
+  border-radius: var(--a11y-code-arrow-radius);
+  background: inherit;
+  rotate: 45deg;
+}
+
+/* The label: the body font, small and bold, with the speaker, on a line of its own */
+.a11y-code [data-a11y-code="reader"] > strong:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+/* The label is a line already, so a line break right after it would leave a gap */
+.a11y-code [data-a11y-code="reader"] > strong:first-child + br {
+  display: none;
+}
+
+.a11y-code__speaker {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+/*
+From 720 px the bubble sits beside the code, pointing left at it, as in the
+design
+*/
+@media (width >= 720px) {
+  .a11y-code > .wp-block-group__inner-container {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .a11y-code [data-a11y-code="head"] {
+    grid-column: 1 / -1;
+  }
+
+  .a11y-code [data-a11y-code="reader"] {
+    position: relative;
+    justify-self: end;
+    min-width: var(--a11y-code-bubble-min);
+    margin: var(--space-5) var(--space-7) var(--space-5) var(--space-2);
+  }
+
+  /* The arrow on the left edge: out of the flow here, but beside the text, never under it */
+  .a11y-code [data-a11y-code="reader"]::before {
+    position: absolute;
+    top: var(--a11y-code-arrow-top);
+    left: calc(-1 * var(--a11y-code-arrow) / 2);
+    margin: 0;
+  }
+}

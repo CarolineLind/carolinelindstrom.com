@@ -79,12 +79,15 @@ the text, so it never covers anything the visitor reads or focuses (2.4.11)
 
 /* ---------------------- TEXT ---------------------- */
 
-/* The first paragraph is the lead, the rest muted, as in the design */
+/*
+The first paragraph is the lead, the rest muted, as in the design. A
+paragraph that leads into a list ("I Askås butiker …") keeps the text colour
+*/
 .a11y-case h2 + p {
   font-size: var(--fs-lead);
 }
 
-.a11y-case p + p {
+.a11y-case > .wp-block-group__inner-container > p:not(h2 + p, :has(+ ul)) {
   color: var(--color-muted);
 }
 

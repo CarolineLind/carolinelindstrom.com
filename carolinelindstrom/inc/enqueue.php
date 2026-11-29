@@ -57,6 +57,8 @@ function clind_enqueue_styles() {
 		'cl-a11y-subs'   => 'assets/css/components/a11y-subtitles.css',
 		'cl-a11y-wcag'   => 'assets/css/components/a11y-wcag.css',
 		'cl-a11y-case'   => 'assets/css/components/a11y-case.css',
+		'cl-a11y-code'   => 'assets/css/components/a11y-code.css',
+		'cl-a11y-keys'   => 'assets/css/components/a11y-keys.css',
 		'cl-reveal'      => 'assets/css/components/reveal.css',
 	);
 
@@ -73,7 +75,7 @@ The header (toggles, mobile menu) and the footer (animations on scroll): on ever
 page, since both are. The hero's tilt and scroll fallback, the "Läs vidare" carousel and the code
 editor only on the start page; the polaroids' drag, shuffle and zoom and the laptop
 (which loads three.js itself, when it comes near the screen) only on Om mig; the
-orbit's tilt only on Tillgänglighet.
+orbit's tilt and the clickable keys only on Tillgänglighet.
 */
 function clind_enqueue_scripts() {
 	$scripts = array(
@@ -95,6 +97,7 @@ function clind_enqueue_scripts() {
 
 	if ( is_page( 'tillganglighet' ) ) {
 		$scripts['clind-a11y-hero'] = 'assets/js/a11y-hero.js';
+		$scripts['clind-a11y-keys'] = 'assets/js/a11y-keys.js';
 	}
 
 	foreach ( $scripts as $handle => $path ) {

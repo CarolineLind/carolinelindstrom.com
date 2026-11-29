@@ -219,10 +219,14 @@ Why it's built this way: [docs/decisions/0019-a11y-wcag.md](../docs/decisions/00
 
 "Askås standardmall" and the sections after it: the heading beside the text, the heading staying in view while the text scrolls past. Block editor content, styled by one shared class:
 
-- **Structure in the editor:** a Group with the class `a11y-case` holding the h2, then the text. The first paragraph is the lead (larger); the rest are muted. Links get a thick lilac underline.
+- **Structure in the editor:** a Group with the class `a11y-case` holding the h2, then the text. The first paragraph is the lead (larger). Links get a thick lilac underline.
 - **How it's built:** `components/a11y-case.css`. From 720 px a grid puts the heading in the first column and everything else in the second (1 : 2). The heading spans every row and is `position: sticky` below the header; the empty rows are 0 high because `row-gap` is 0 and the blocks are spaced with margins. A line above the section, hidden right after the "WCAG" band. With motion on, each block slides up 32 px as it scrolls in (`components/reveal.css`, also on "Undertexter" and "WCAG"; `animation-timeline: view()`, an experiment). The container's bottom padding, cancelled by a negative margin, keeps the last block inside it while it slides, for axe.
 
-Why it's built this way: [docs/decisions/0020-a11y-case.md](../docs/decisions/0020-a11y-case.md).
+- **Code** ("HTML-semantik"): every code block in a case section is a dark panel, and `inc/accessibility-case.php` colours the HTML in it (tags, attributes, values). Mark new code with the editor's **Highlight** format. For a code example with a head and a screen reader bubble, make a Group with the class `a11y-code` holding three blocks: a paragraph `formulär.html **Före**` (the bold word becomes the pill), the code block, and a paragraph `**Skärmläsare innan:**` followed by the words read out, a line break (Shift+Enter) between each. The first example is lilac, the ones after it yellow. Styles: `components/a11y-code.css`.
+- **Keys** ("Navigera med tangenterna"): a list whose items are `<kbd>` keys, a line break, then what they do (write the keys with the editor's Keyboard input format, or as HTML). The theme splits each item into a key column and a text column, and draws each key as in the design: a symbol on the cap for Tab, Shift and Enter, "esc" for Esc, a wide empty cap for the space bar (write `␣` or `Mellanslag`), and the key's name small below it. Add more symbols in `clind_case_key_looks()`. `assets/js/a11y-keys.js` (Tillgänglighet only) turns the keys into buttons that press down and say "Klick!". Every other list in a case section gets lilac ticks; give a list of problems the class `a11y-crosses` for crosses instead. Styles: `components/a11y-keys.css`.
+- **Muted text:** every paragraph after the lead is muted, except one that leads into a list.
+
+Why it's built this way: [docs/decisions/0020-a11y-case.md](../docs/decisions/0020-a11y-case.md), [0021-a11y-code-and-keys.md](../docs/decisions/0021-a11y-code-and-keys.md).
 
 ## Reading time and dates
 

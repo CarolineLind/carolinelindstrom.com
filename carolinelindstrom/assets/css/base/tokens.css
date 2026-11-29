@@ -602,6 +602,65 @@ Breakpoints (media queries can't read variables):
   --a11y-case-link-line: 3px;
   --a11y-case-sticky-gap: var(--space-7);
 
+  /*
+  Code in a case (components/a11y-code.css): a dark panel in both modes, as
+  in the design, so the syntax colours keep their contrast (all above 9:1 on
+  the panel). The head's line, the pills and bubbles (lilac before, yellow
+  after), the tint on new code, and the bubble's arrow
+  */
+  --color-a11y-code-bg: #0E0D16;
+  --color-a11y-code-text: #F4F2FB;
+  --color-a11y-code-muted: #ADAAC4;
+  --color-a11y-code-rule: #35324A;
+  --color-a11y-code-tag: #CDCCF9;
+  --color-a11y-code-attr: #B7DCFF;
+  --color-a11y-code-value: #FFE486;
+  --color-a11y-code-new: rgb(255 228 134 / 12%);
+  --color-a11y-code-before: #CDCCF9;
+  --color-a11y-code-after: #FFE486;
+  --fs-a11y-code: 14px;
+  --fs-a11y-code-pill: 12px;
+  --fs-a11y-code-bubble: 15px;
+  --lh-a11y-code: 1.8;
+  --lh-a11y-code-bubble: 1.65;
+  --a11y-code-bubble-min: 230px;
+  --a11y-code-arrow: 18px;
+  --a11y-code-arrow-radius: 3px;
+  --a11y-code-arrow-top: 26px;
+  --a11y-code-arrow-dip: 4px;
+
+  /*
+  Keys in a case (components/a11y-keys.css): dark keys with depth in both
+  modes (a solid colour shaded with inset shadows: axe can't measure text on
+  the design's gradient, CLAUDE.md, Gotchas), how far one presses down, the key column's width, the "Klick!"
+  bubble and how long it shows (read by assets/js/a11y-keys.js), and the
+  ticks (or crosses) on other lists
+  */
+  --color-key: #262338;
+  --color-key-border: #3B3753;
+  --color-key-text: #F4F2FB;
+  --key-shade: inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 -14px 18px -12px rgb(0 0 0 / 30%);
+  --key-shadow: 0 5px 0 #0A0911, 0 9px 16px -6px rgb(0 0 0 / 70%), var(--key-shade);
+  --key-shadow-pressed: 0 1px 0 #0A0911, 0 2px 4px -2px rgb(0 0 0 / 60%), var(--key-shade);
+  --key-press: 4px;
+  --key-min-width: 64px;
+  --key-height: 56px;
+  --fs-key: 15px;
+  --fs-key-txt: 14px;
+  --fs-key-name: 12px;
+  --key-icon: 22px;
+  --key-space-width: 156px;
+  --key-name-gap: 10px;
+  --fs-a11y-keys-text: 17px;
+  --a11y-keys-label: 190px;
+  --a11y-keys-max: 640px;
+  --color-a11y-click: var(--color-yellow);
+  --dur-a11y-click: 900ms;
+  --color-a11y-check: var(--color-ring-lilac);
+  --a11y-check: 28px;
+  --a11y-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315131F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+  --a11y-cross-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315131F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
   --reveal-distance: 32px;
 
@@ -619,6 +678,14 @@ Breakpoints (media queries can't read variables):
 @media (width <= 720px) {
   :root {
     --section-space: var(--space-12);
+  }
+}
+
+/* The screen reader bubble under the code on phones: more compact (Caroline's call) */
+@media (width < 720px) {
+  :root {
+    --fs-a11y-code-bubble: 13px;
+    --lh-a11y-code-bubble: 1.45;
   }
 }
 
@@ -745,6 +812,10 @@ selectors that name it untouched, so it doesn't affect the site.
   /* "Ta till exempel undertexter": the bold word in the text colour on the design's pastel marker */
   --color-a11y-sub-word: var(--color-text);
   --color-a11y-sub-mark: #FFE486;
+
+  /* Ticks and crosses in a case: white on the darker lilac, as in the design */
+  --a11y-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+  --a11y-cross-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);
