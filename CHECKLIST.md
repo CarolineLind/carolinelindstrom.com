@@ -134,7 +134,7 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] "Färdigheter" content in WordPress (Caroline): rename the group's class `about-programming` to `about-skills`, the heading to "Färdigheter", the intro and level texts as in the design ("verktyg"), and add the missing names to the lists: Expert React, GitLab, Claude; Skicklig Redis; Kunnig Figma, Photoshop, GitHub
   - [x] Review (Caroline): the laptop on a real phone (dragging vs. scrolling, speed, battery), and its size at 320 px, where the joystick covers part of it
   - [x] "Utanför skärmen": the polaroid beside the text, the hobbies in four columns with doodles drawn in on scroll (decision 0015)
-  - [ ] "Utanför skärmen" content in WordPress (Caroline): remove "SVG placeholder" and the line break from the four list items, so only the name is left (the doodles are matched by name); replace the polaroid's image (the logo today) and its caption "[Liten caroline]", and give the image alt text
+  - [x] "Utanför skärmen" content in WordPress (Caroline): remove "SVG placeholder" and the line break from the four list items, so only the name is left (the doodles are matched by name); replace the polaroid's image (the logo today) and its caption "[Liten caroline]", and give the image alt text
 - [x] Reading time and word count above every page, publish and update dates below (decision 0012)
 - [ ] Tillgänglighet
 - [ ] Prestanda
