@@ -1,0 +1,231 @@
+/* --------------------------------------------------
+ * ----------------- A11Y SUBTITLES -----------------
+ * -------------------------------------------------- */
+
+/*
+"Ta till exempel undertexter" on "Tillgänglighet", as in the design: the
+text beside an image on a turned lilac plate, with the image's caption as a
+label on its lower edge (like the Askås film on "Om mig", about-story.css).
+Block editor content in a group with the class a11y-subtitles (Block →
+Advanced → Additional CSS class) holding two blocks: a group with the heading
+and the paragraphs, then an image block with a caption.
+The heading's bold words are highlighted; the second paragraph is muted.
+Decision: docs/decisions/0018-a11y-subtitles.md.
+*/
+
+/* -------------------- SECTION --------------------- */
+
+/* As wide as the page's column, with a line above it */
+.entry-content > .a11y-subtitles {
+  max-width: none;
+  margin-top: var(--section-space);
+  padding-top: var(--section-space);
+  border-top: var(--border-width) solid var(--color-border);
+  transition: border-color var(--dur-slow) var(--ease-out);
+}
+
+/*
+Stacked on phones; the text beside the image from 720 px, as in the design
+(1 : 2). Only with the text in a group of its own: loose blocks stay stacked
+rather than spill into the image's column
+*/
+.a11y-subtitles > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-12);
+  align-items: center;
+}
+
+.a11y-subtitles > .wp-block-group__inner-container > * {
+  margin: 0;
+}
+
+@media (width >= 720px) {
+  .a11y-subtitles > .wp-block-group__inner-container:has(> .wp-block-group) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* --------------------- TEXT ----------------------- */
+
+/* The heading and the paragraphs, in a group of their own */
+.a11y-subtitles .wp-block-group .wp-block-group__inner-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.a11y-subtitles .wp-block-group .wp-block-group__inner-container > * {
+  max-width: 68ch;
+  margin: 0;
+}
+
+/* The design's big heading: a little tighter than the page's h2 */
+.a11y-subtitles h2 {
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+
+/*
+The bold word: yellow in dark mode, the text colour on a marker stroke in
+light. A word that wraps gets the stroke on both lines; Safari only knows the
+prefixed name (WebKit bug 318129)
+*/
+.a11y-subtitles h2 :is(strong, b) {
+  color: var(--color-a11y-sub-word);
+  font-weight: inherit;
+  box-shadow: inset 0 calc(-1 * var(--a11y-sub-mark-height)) 0 var(--color-a11y-sub-mark);
+
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The second paragraph and the ones after it are muted, as in the design */
+.a11y-subtitles p ~ p {
+  color: var(--color-muted);
+}
+
+/* --------------------- IMAGE ---------------------- */
+
+/*
+The image on a lilac plate that sticks out at the bottom right, turned a
+little. The plate and the image share the grid's first cell, and the negative
+margins stretch the plate past it; not position: absolute, which axe reads as
+an unknown background behind the caption (CLAUDE.md, Gotchas). The margin
+below and to the right keeps the plate's corner inside the page
+*/
+.a11y-subtitles .wp-block-image {
+  display: grid;
+  width: calc(100% - var(--a11y-sub-plate));
+  margin-bottom: var(--a11y-sub-plate);
+}
+
+.a11y-subtitles .wp-block-image > :not(figcaption) {
+  grid-area: 1 / 1;
+}
+
+.a11y-subtitles .wp-block-image::before {
+  grid-area: 1 / 1;
+  margin: var(--a11y-sub-plate) calc(-1 * var(--a11y-sub-plate)) calc(-1 * var(--a11y-sub-plate)) var(--a11y-sub-plate);
+  border-radius: var(--radius-lg);
+  background: var(--color-a11y-sub-plate);
+
+  /* Turned around its left edge, as the Askås film's plate: around its middle, the top left corner peeks out above the image */
+  transform: rotate(var(--a11y-sub-plate-turn));
+  transform-origin: left center;
+  content: "";
+  transition: transform var(--dur-slide) var(--ease-spring);
+}
+
+/*
+With motion on, the plate slides out from behind the image as it scrolls in,
+as the Askås film's on "Om mig" (about-story.css): it starts straight and
+hidden right behind the image, and reaches its resting place when the image's
+middle is halfway up the screen. translate and rotate, so the resting
+transform stays. Browsers without scroll-driven animations show it at rest
+*/
+@supports (animation-timeline: view()) {
+  .a11y-subtitles .wp-block-image {
+    view-timeline: --a11y-sub-image;
+  }
+
+  html[data-motion="on"] .a11y-subtitles .wp-block-image::before {
+    animation: a11y-sub-plate linear both;
+    animation-timeline: --a11y-sub-image;
+    animation-range: entry 25% cover 50%;
+  }
+}
+
+@keyframes a11y-sub-plate {
+  from {
+    translate: calc(-1 * var(--a11y-sub-plate)) calc(-1 * var(--a11y-sub-plate));
+    rotate: calc(-1 * var(--a11y-sub-plate-turn));
+  }
+
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+/*
+On hover, and while focus is in the image (a link in its caption), the plate
+straightens up with a little spring, as the Askås film's. A state change, so
+one curve both ways (0004). It turns transform, not the translate and rotate
+that the scroll animates, so the two never fight
+*/
+.a11y-subtitles .wp-block-image:is(:hover, :focus-within)::before {
+  transform: rotate(calc(var(--a11y-sub-plate-turn) / 4));
+}
+
+.a11y-subtitles .wp-block-image img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Rounder squircle corners where supported; others keep the plain rounding */
+@supports (corner-shape: squircle) {
+  .a11y-subtitles .wp-block-image::before,
+  .a11y-subtitles .wp-block-image img {
+    border-radius: var(--radius-a11y-sub-squircle);
+    corner-shape: squircle;
+  }
+}
+
+/*
+The caption as a label across the image's lower edge, like the Askås film's:
+on the page's own colour, so its contrast doesn't depend on the photo. Plain
+running text, not flex: with links in it (the image's credit), flex made each
+word run and link a column of its own. The dot sits inline before the text.
+Rounded, not a pill, since a credit can wrap it onto several lines. At most
+450 px wide, so a long caption wraps into a label rather than a band
+*/
+.a11y-subtitles .wp-block-image figcaption {
+  position: relative;
+  justify-self: start;
+  max-width: min(var(--a11y-sub-caption-max), calc(100% - 2 * var(--space-4)));
+  margin: calc(-1 * var(--space-4)) 0 0 var(--space-4);
+  padding: 7px 14px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  text-align: left;
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    border-color var(--dur-slow) var(--ease-out);
+}
+
+.a11y-subtitles .wp-block-image figcaption::before {
+  display: inline-block;
+  margin-right: var(--space-2);
+  vertical-align: .05em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-a11y-sub-plate);
+  content: "";
+}
+
+.a11y-subtitles .wp-block-image figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* --------------------- PHONE ---------------------- */
+
+/* A smaller plate on phones, as the Askås film's */
+@media (width < 720px) {
+  .a11y-subtitles {
+    --a11y-sub-plate: 10px;
+  }
+}

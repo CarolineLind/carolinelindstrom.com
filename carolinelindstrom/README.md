@@ -194,6 +194,16 @@ The h1 and two paragraphs beside a quote in a lilac circle, with eight people or
 
 Why it's built this way: [docs/decisions/0017-a11y-hero.md](../docs/decisions/0017-a11y-hero.md).
 
+## "Ta till exempel undertexter" (Tillgänglighet)
+
+The text beside an image on a turned lilac plate, with the image's caption as a label on its lower edge. Block editor content, styled by a class:
+
+- **Structure in the editor:** a Group with the class `a11y-subtitles` (Block → Advanced → Additional CSS class) holding a Group with the heading and the paragraphs, then an Image block with a caption. Bold words in the heading are highlighted; the second paragraph and those after it are muted. Without the inner group, everything stays stacked.
+- **How it's built:** `components/a11y-subtitles.css`. From 720 px a grid puts the text and the image side by side (1 : 2). The plate is the figure's `::before` in the same grid cell as the image (not absolutely placed, for axe); with motion on it slides out from behind the image with `animation-timeline: view()` and straightens up on hover or focus in the caption, like the Askås film on "Om mig". The caption is running text on the page's own colour, at most `--a11y-sub-caption-max` (450 px) wide. `inc/accessibility-page.php` takes `fetchpriority="high"` off content images on this page and lazy-loads them, since the hero is the LCP.
+- **The image's credit** (ESO, CC BY 4.0) goes in the caption, with links.
+
+Why it's built this way: [docs/decisions/0018-a11y-subtitles.md](../docs/decisions/0018-a11y-subtitles.md).
+
 ## Reading time and dates
 
 Every page (not the start page) shows reading time and word count above its content ("6–9 minuter · 1 438 ord") and the publish and update dates below it, from `template-parts/content/page-meta.php`. Use it in a new page template with `get_template_part( 'template-parts/content/page-meta', null, array( 'part' => 'reading' ) )`, or `'dates'`. The reading speeds are in `inc/page-meta.php`.

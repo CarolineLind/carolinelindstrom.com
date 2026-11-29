@@ -556,6 +556,21 @@ Breakpoints (media queries can't read variables):
   --dur-burst: 1.1s;
   --dur-a11y-mark: .7s;
 
+  /*
+  "Ta till exempel undertexter" on "Tillgänglighet" (components/a11y-subtitles.css):
+  the heading's bold word (yellow in dark mode, a marker stroke in light), the
+  lilac plate behind the image, how far it sticks out and turns, the rounder
+  corners where squircles work, and the caption label's widest
+  */
+  --color-a11y-sub-word: var(--color-yellow);
+  --color-a11y-sub-mark: transparent;
+  --a11y-sub-mark-height: .32em;
+  --color-a11y-sub-plate: var(--color-lilac);
+  --a11y-sub-plate: var(--space-4);
+  --a11y-sub-plate-turn: 2deg;
+  --radius-a11y-sub-squircle: 38px;
+  --a11y-sub-caption-max: 450px;
+
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
 
@@ -692,6 +707,10 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-a11y-1: #E5B800;
   --color-a11y-2: #8E86E8;
   --color-a11y-3: #4F9BE0;
+
+  /* "Ta till exempel undertexter": the bold word in the text colour on the design's pastel marker */
+  --color-a11y-sub-word: var(--color-text);
+  --color-a11y-sub-mark: #FFE486;
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);

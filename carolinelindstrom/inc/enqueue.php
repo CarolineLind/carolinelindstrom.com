@@ -54,6 +54,7 @@ function clind_enqueue_styles() {
 		'cl-a11y-orbit'  => 'assets/css/components/a11y-orbit.css',
 		'cl-a11y-people' => 'assets/css/components/a11y-orbit-people.css',
 		'cl-a11y-quote'  => 'assets/css/components/a11y-quote.css',
+		'cl-a11y-subs'   => 'assets/css/components/a11y-subtitles.css',
 	);
 
 	$previous = array();

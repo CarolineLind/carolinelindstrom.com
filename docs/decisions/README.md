@@ -23,3 +23,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0015](0015-about-irl.md) | "Om mig": "Utanför skärmen" with the hobbies' doodles | 2026-11-29 |
 | [0016](0016-photo-zoom.md) | "Om mig": zoomed polaroids that move to the middle | 2026-11-29 |
 | [0017](0017-a11y-hero.md) | "Tillgänglighet" hero: the quote that people orbit | 2026-11-29 |
+| [0018](0018-a11y-subtitles.md) | "Tillgänglighet": "Ta till exempel undertexter" | 2026-11-29 |

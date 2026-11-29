@@ -112,3 +112,22 @@ function clind_a11y_person( $name ) {
 		esc_attr( (string) $tags->get_attribute( 'd' ) )
 	);
 }
+
+/*
+On "Tillgänglighet" the hero (text and SVG) is the largest thing on first
+paint, so no content image is the LCP. WordPress doesn't know that and gives
+the first image in the content fetchpriority="high" and no lazy loading,
+which takes bandwidth from the hero. Here, every content image waits until
+it comes near the screen instead
+*/
+function clind_a11y_image_loading( $loading_attrs, $tag_name, $attr, $context ) {
+	if ( 'img' !== $tag_name || 'the_content' !== $context || ! is_page( 'tillganglighet' ) ) {
+		return $loading_attrs;
+	}
+
+	unset( $loading_attrs['fetchpriority'] );
+	$loading_attrs['loading'] = 'lazy';
+
+	return $loading_attrs;
+}
+add_filter( 'wp_get_loading_optimization_attributes', 'clind_a11y_image_loading', 10, 4 );
