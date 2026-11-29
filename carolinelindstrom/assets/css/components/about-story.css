@@ -309,6 +309,7 @@ an unknown background behind the small caption and report (CLAUDE.md, Gotchas)
   font-size: var(--fs-label);
   line-height: 1.4;
   text-align: center;
+  text-wrap: balance;
 }
 
 .about-road-here .about-polaroid {

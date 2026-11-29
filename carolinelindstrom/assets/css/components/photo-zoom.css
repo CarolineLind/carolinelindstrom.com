@@ -1,0 +1,232 @@
+/* --------------------------------------------------
+ * ------------------- PHOTO ZOOM -------------------
+ * -------------------------------------------------- */
+
+/*
+Zoomed polaroids on "Om mig" (inc/photo-zoom.php, js/photo-zoom.js): a round
+magnifier on each polaroid's lower right corner moves the polaroid to the
+middle of the window at the photo's full size, uncropped, with the page dimmed
+a little behind it. The move is a view transition: the browser animates the
+polaroid from its place to the dialog, so it looks like the photo itself moves.
+Decision: docs/decisions/0016-photo-zoom.md.
+*/
+
+/* -------------------- BUTTONS --------------------- */
+
+/*
+The magnifier, and the close button in the same place on the zoomed polaroid:
+a small disc in the tape's colour, in the white frame's lower right corner,
+beside the caption. The dark icon is what identifies it (3:1 and more against
+the disc and the white, WCAG 1.4.11), so the pale disc can stay discreet.
+The visible disc is --zoom-button; the ::after reaches the 44 px target
+(--tap-min) around it
+*/
+.photo-zoom__button {
+  position: absolute;
+  z-index: 1;
+  right: var(--zoom-button-inset);
+  bottom: var(--zoom-button-inset);
+  display: grid;
+  place-items: center;
+  width: var(--zoom-button);
+  height: var(--zoom-button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--tape, var(--color-sky));
+  color: var(--color-polaroid-text);
+  cursor: zoom-in;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.photo-zoom__button::after {
+  position: absolute;
+  inset: calc((var(--zoom-button) - var(--tap-min)) / 2);
+  border-radius: var(--radius-pill);
+  content: "";
+}
+
+.photo-zoom__button:is(:hover, :focus-visible) {
+  transform: scale(var(--zoom-hover-scale));
+}
+
+.photo-zoom__button--close {
+  cursor: zoom-out;
+}
+
+/* The hero's polaroids can be dragged (about-hero.css): the button is not a handle */
+.about-hero__photo .photo-zoom__button {
+  touch-action: manipulation;
+}
+
+/*
+Room for the button: the caption keeps the same space on both sides, so it
+stays centred and a long one wraps before it reaches the button. Without a
+caption, the frame's lower edge grows to hold the button
+*/
+:is(.about-hero__photo, .about-polaroid):has(> .photo-zoom__button) :is(figcaption, p),
+.photo-zoom__caption {
+  padding-inline: var(--zoom-caption-room);
+}
+
+:is(.about-hero__photo, .about-polaroid):has(> .photo-zoom__button):not(:has(figcaption, p:not(:empty))) {
+  padding-bottom: calc(var(--zoom-button) + 2 * var(--zoom-button-inset));
+}
+
+/* While zoomed, the polaroid has moved: its place stays, empty */
+[data-zoomed] {
+  visibility: hidden;
+}
+
+/* --------------------- DIALOG --------------------- */
+
+/*
+The whole window, see-through, with the polaroid in the middle: a click
+beside it lands on the dialog and closes it (js/photo-zoom.js). The dialog
+is in the browser's top layer; the z-index is for axe (CLAUDE.md, Gotchas)
+*/
+.photo-zoom {
+  z-index: var(--z-dialog);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--gutter);
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.photo-zoom[open] {
+  display: grid;
+  place-items: center;
+}
+
+.photo-zoom::backdrop {
+  background: var(--color-zoom-backdrop);
+}
+
+/* ------------------- POLAROID --------------------- */
+
+/* The same white frame, tape and caption as the polaroids on the page (about-story.css) */
+.photo-zoom__polaroid {
+  position: relative;
+  margin: 0;
+  padding: 12px 12px 16px;
+  border-radius: var(--radius-xs);
+  outline: 1px solid var(--color-polaroid-outline);
+  background: var(--color-polaroid);
+  box-shadow: 0 22px 40px -18px var(--color-polaroid-shadow);
+  cursor: auto;
+}
+
+/* Without a caption, room for the close button, as on the page */
+.photo-zoom__polaroid:has(.photo-zoom__caption[hidden]) {
+  padding-bottom: calc(var(--zoom-button) + 2 * var(--zoom-button-inset));
+}
+
+/* The tape in the flow, as in about-story.css (axe and small captions, CLAUDE.md, Gotchas) */
+.photo-zoom__polaroid::before {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 74px;
+  height: 22px;
+  margin: -23px auto -1px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tape, var(--color-sky)) var(--polaroid-tape-mix), transparent);
+  transform: rotate(-4deg);
+  content: "";
+}
+
+/*
+At most the photo's own width (--zoom-w, from its largest file), and never
+wider or taller than the window leaves room for, frame and caption included.
+--zoom-ratio is its width divided by its height
+*/
+.photo-zoom__img {
+  display: block;
+  width: min(
+    var(--zoom-w, 100vw),
+    100vw - 2 * var(--gutter) - var(--zoom-frame-x),
+    (100dvh - 2 * var(--gutter) - var(--zoom-frame-y)) * var(--zoom-ratio, 1)
+  );
+  height: auto;
+  aspect-ratio: var(--zoom-ratio, 1);
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.photo-zoom__caption {
+  max-width: 100%;
+  margin-top: 12px;
+  color: var(--color-polaroid-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ------------------- THE MOVE --------------------- */
+
+/*
+The view transition (js/photo-zoom.js, only with motion on). The polaroid
+moves between two places on screen, so one curve both ways, and a large
+move's duration (docs/decisions/0004-motion.md). The page and the dimming
+crossfade in step (only during this move: data-photo-zoom on <html>).
+Where the browser can nest the parts (view-transition-group, Chrome and
+Edge 140), the frame, photo, caption and button move as separate parts inside
+the frame, which clips them: the white frame stretches to the new shape while
+the photo keeps its proportions and never shows outside the frame. Elsewhere
+the polaroid moves as one snapshot (js/photo-zoom.js)
+*/
+html[data-photo-zoom]::view-transition-group(*),
+html[data-photo-zoom]::view-transition-old(*),
+html[data-photo-zoom]::view-transition-new(*) {
+  animation-duration: var(--dur-slide);
+  animation-timing-function: var(--ease-in-out);
+}
+
+/*
+The parts inside the frame are clipped by it, like the photo in a real
+polaroid. Browsers without nested groups drop the rule (an unknown
+pseudo-element), and the script never nests there
+*/
+/* stylelint-disable-next-line selector-pseudo-element-no-unknown -- new in CSS View Transitions 2 (Chrome 140); Stylelint doesn't know it yet */
+::view-transition-group-children(photo-zoom-frame) {
+  overflow: clip;
+}
+
+/* The frame: stretched to the moving box */
+::view-transition-old(photo-zoom-frame),
+::view-transition-new(photo-zoom-frame) {
+  height: 100%;
+}
+
+/*
+The photo: only the larger, uncropped snapshot, cropped to the moving box
+(object-fit: cover). At the small end that crop is exactly the square on
+the page, so the crop widens or narrows as it moves, without a crossfade.
+The group is the photo's own box and clips it, so a wide photo never
+reaches over the frame's white edge (the frame only clips at its outside)
+*/
+::view-transition-group(photo-zoom-img) {
+  overflow: clip;
+  border-radius: 3px;
+}
+
+::view-transition-old(photo-zoom-img),
+::view-transition-new(photo-zoom-img) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: none;
+  object-fit: cover;
+}
+
+html[data-photo-zoom="opening"]::view-transition-old(photo-zoom-img),
+html[data-photo-zoom="closing"]::view-transition-new(photo-zoom-img) {
+  opacity: 0;
+}

@@ -217,7 +217,8 @@ anywhere else still scrolls the page (Caroline's call)
   --tape: var(--color-lilac);
 }
 
-.about-hero__pile:is(:hover, :focus-within) .about-hero__photo {
+/* Also while one is zoomed (photo-zoom.css), so the pile doesn't move under the zoom */
+.about-hero__pile:is(:hover, :focus-within, :has([data-zoomed])) .about-hero__photo {
   transform: rotate(var(--spread-tilt)) translate(var(--spread));
 }
 
@@ -241,6 +242,7 @@ anywhere else still scrolls the page (Caroline's call)
   font-size: var(--fs-xs);
   line-height: 1.4;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* -------------------- SHUFFLE --------------------- */

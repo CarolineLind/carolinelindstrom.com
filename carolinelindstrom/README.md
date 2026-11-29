@@ -66,6 +66,7 @@ carolinelindstrom/
 │   ├── start-page.php        Start page: Customizer fields, hero content, banner words, Läs vidare cards
 │   ├── about-page.php        Om mig: Customizer fields for the hero
 │   ├── about-skills.php      Om mig: the stickers and the laptop in "Färdigheter"
+│   ├── photo-zoom.php        Om mig: the zoom button and dialog for the polaroids
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
@@ -84,7 +85,7 @@ carolinelindstrom/
     │   ├── base/             tokens, reset, typography, utilities
     │   ├── layout/           header, footer, content
     │   └── components/       One file per component
-    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js and about-skills.js (Om mig only); vendor/three.min.js (trimmed three.js, MIT)
+    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only); vendor/three.min.js (trimmed three.js, MIT)
     ├── images/skills/        The Färdigheter stickers (WebP)
     ├── fonts/                Self-hosted woff2 files and their licenses
     └── icons/                favicon.svg (light/dark) and its PNG versions; social/ brand icons (MIT)
@@ -172,6 +173,15 @@ Choosing a level (its name is a button) turns the laptop to its lid and greys ou
 **How it's built:** `inc/about-skills.php` adds the stars to each h3 and the laptop (`template-parts/about/skills-laptop.php`) before the first level. `assets/js/about-skills.js` makes the levels buttons and loads three.js (`assets/js/vendor/three.min.js`) when the section comes near the screen. CSS: `about-skills.css` (layout and levels) and `about-skills-laptop.css` (stage, tooltip, joystick). three.js is trimmed to the parts used by `tools/three/` (`npm run build:three`).
 
 Why it's built this way: [docs/decisions/0014-about-skills.md](../docs/decisions/0014-about-skills.md).
+
+## "Om mig": zoomed polaroids
+
+Every polaroid with a photo (the hero's three and any `about-polaroid` group) gets a magnifier in its frame's lower right corner. It moves the polaroid to the middle of the window at the photo's full size, uncropped; Escape, the close button or a click beside it moves it back.
+
+- **Nothing to do in the editor:** a polaroid gets the button as soon as it has an image. The caption is its figcaption, or the paragraph under the image in an `about-polaroid` group.
+- **How it's built:** `inc/photo-zoom.php` prints the button (a `<template>`) and a modal `<dialog>` on Om mig. `assets/js/photo-zoom.js` adds the button to each polaroid, fills the dialog with a copy (the largest file from the `srcset`, the caption, the tape colour) and runs the move as a view transition with motion on. `components/photo-zoom.css` styles the buttons, the zoomed polaroid and the transition; sizes are `--zoom-*` tokens.
+
+Why it's built this way: [docs/decisions/0016-photo-zoom.md](../docs/decisions/0016-photo-zoom.md).
 
 ## Reading time and dates
 

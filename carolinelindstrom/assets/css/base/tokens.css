@@ -506,6 +506,21 @@ Breakpoints (media queries can't read variables):
   --color-irl-2: var(--color-lilac);
   --color-irl-3: var(--color-sky);
 
+  /*
+  Zoomed polaroids on "Om mig" (components/photo-zoom.css): the small
+  magnifier and close discs in the frame's lower right corner (inside a 44 px
+  target) and the caption's room for them, the light dimming behind a zoomed
+  photo, and the room the frame and caption take beside the photo, so the
+  whole polaroid fits the window
+  */
+  --zoom-button: 24px;
+  --zoom-button-inset: 6px;
+  --zoom-caption-room: 22px;
+  --zoom-hover-scale: 1.08;
+  --zoom-frame-x: 32px;
+  --zoom-frame-y: 104px;
+  --color-zoom-backdrop: rgb(0 0 0 / 45%);
+
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
 
@@ -605,6 +620,9 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-polaroid-empty: #E3E1F0;
   --color-polaroid-shadow: rgb(40 30 80 / 28%);
   --color-polaroid-outline: #00000024;
+
+  /* Behind a zoomed polaroid: a lighter, tinted dimming */
+  --color-zoom-backdrop: rgb(30 25 60 / 30%);
 
   /* "Om mig" stickers: a softer, tinted shadow */
   --sticker-shadow: rgb(40 30 90 / 22%);

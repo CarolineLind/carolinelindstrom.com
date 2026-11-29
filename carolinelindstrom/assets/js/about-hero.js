@@ -88,7 +88,8 @@ Loaded on Om mig only (inc/enqueue.php).
 	};
 
 	var onDown = function (event) {
-		if (event.button !== 0) {
+		/* A press on the magnifier (js/photo-zoom.js) is a click, not a drag */
+		if (event.button !== 0 || event.target.closest('button')) {
 			return;
 		}
 
