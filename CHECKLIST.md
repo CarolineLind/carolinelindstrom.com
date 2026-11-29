@@ -130,7 +130,10 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] "Vägen hit": the timeline beside the story, a lilac band in light mode (decision 0013)
   - [ ] "Vägen hit" content in WordPress (Caroline): remove the "Mer nyfiken på Askås?" paragraph before the `about-askas` group (it's also the film's label inside the group) and the empty paragraph in the polaroid group
   - [ ] Discuss: the design's scroll reveal on the story's paragraphs (left out, decision 0013)
-  - [ ] Verktyg, Utanför skärmen
+  - [x] "Färdigheter": a 3D laptop with stickers beside the levels, three.js (decision 0014)
+  - [x] "Färdigheter" content in WordPress (Caroline): rename the group's class `about-programming` to `about-skills`, the heading to "Färdigheter", the intro and level texts as in the design ("verktyg"), and add the missing names to the lists: Expert React, GitLab, Claude; Skicklig Redis; Kunnig Figma, Photoshop, GitHub
+  - [x] Review (Caroline): the laptop on a real phone (dragging vs. scrolling, speed, battery), and its size at 320 px, where the joystick covers part of it
+  - [ ] Utanför skärmen
 - [x] Reading time and word count above every page, publish and update dates below (decision 0012)
 - [ ] Tillgänglighet
 - [ ] Prestanda

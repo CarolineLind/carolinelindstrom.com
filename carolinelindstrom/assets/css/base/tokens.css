@@ -458,6 +458,34 @@ Breakpoints (media queries can't read variables):
   --sticker-shadow: rgb(0 0 0 / 45%);
   --sticker-float: 6px;
 
+  /*
+  "Färdigheter" on "Om mig" (components/about-skills.css): the laptop's stage
+  (a soft lilac glow, its height), the levels' names (smaller when stacked),
+  the aluminium (read by js/about-skills.js),
+  the tooltip, and each level's colour, best first (the diamond, the stars,
+  the dots before the names). The chosen level's diamond is filled and gets
+  a ring in the text colour, so the light colours need no 3:1 of their own
+  (WCAG 1.4.11)
+  */
+  --skills-stage-height: 440px;
+  --skills-stage-height-wide: 680px;
+  --skills-side-width: 380px;
+  --fs-skills-level: 24px;
+  --fs-skills-level-wide: 30px;
+  --color-skills-stage: var(--color-bg);
+  --color-skills-glow: rgb(205 204 249 / 12%);
+  --skills-aluminium: #6A6782;
+  --color-skills-tip: var(--color-bg);
+  --color-skills-tip-border: rgb(255 255 255 / 12%);
+  --skills-tip-shadow: 0 18px 36px -16px rgb(0 0 0 / 80%);
+  --color-skills-joystick: #2A2740;
+  --color-skills-joystick-edge: var(--color-surface);
+  --color-skills-joystick-press: #B38B00;
+  --color-skills-1: var(--color-yellow);
+  --color-skills-2: var(--color-lilac);
+  --color-skills-3: var(--color-sky);
+  --color-skills-ring: var(--color-text);
+
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
 
@@ -560,6 +588,23 @@ selectors that name it untouched, so it doesn't affect the site.
 
   /* "Om mig" stickers: a softer, tinted shadow */
   --sticker-shadow: rgb(40 30 90 / 22%);
+
+  /*
+  "Färdigheter": a light stage and aluminium, and the design's light level
+  colours
+  */
+  --color-skills-stage: var(--color-bg-tint);
+  --color-skills-glow: rgb(205 204 249 / 45%);
+  --skills-aluminium: #C9C7D8;
+  --color-skills-tip: #FFF;
+  --color-skills-tip-border: var(--color-border);
+  --skills-tip-shadow: 0 18px 36px -16px rgb(40 30 90 / 35%);
+  --color-skills-joystick: #FFF;
+  --color-skills-joystick-edge: #F2F1FC;
+  --color-skills-joystick-press: #E5B800;
+  --color-skills-1: #E5B800;
+  --color-skills-2: #8E86E8;
+  --color-skills-3: #4F9BE0;
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);

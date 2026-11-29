@@ -46,6 +46,8 @@ function clind_enqueue_styles() {
 		'cl-about-hero'  => 'assets/css/components/about-hero.css',
 		'cl-about-stk'   => 'assets/css/components/about-stickers.css',
 		'cl-about-story' => 'assets/css/components/about-story.css',
+		'cl-about-skill' => 'assets/css/components/about-skills.css',
+		'cl-about-lapt'  => 'assets/css/components/about-skills-laptop.css',
 	);
 
 	$previous = array();
@@ -59,7 +61,8 @@ add_action( 'wp_enqueue_scripts', 'clind_enqueue_styles' );
 /*
 The header (toggles, mobile menu) and the footer (animations on scroll): on every
 page, since both are. The hero's tilt and scroll fallback, the "Läs vidare" carousel and the code
-editor only on the start page; the polaroids' drag and shuffle only on Om mig.
+editor only on the start page; the polaroids' drag and shuffle and the laptop
+(which loads three.js itself, when it comes near the screen) only on Om mig.
 */
 function clind_enqueue_scripts() {
 	$scripts = array(
@@ -74,7 +77,8 @@ function clind_enqueue_scripts() {
 	}
 
 	if ( is_page( 'om-mig' ) ) {
-		$scripts['clind-about-hero'] = 'assets/js/about-hero.js';
+		$scripts['clind-about-hero']   = 'assets/js/about-hero.js';
+		$scripts['clind-about-skills'] = 'assets/js/about-skills.js';
 	}
 
 	foreach ( $scripts as $handle => $path ) {

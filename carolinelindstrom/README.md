@@ -65,6 +65,7 @@ carolinelindstrom/
 │   ├── contact.php           Footer contact: Customizer fields, Spotify player, brand icons
 │   ├── start-page.php        Start page: Customizer fields, hero content, banner words, Läs vidare cards
 │   ├── about-page.php        Om mig: Customizer fields for the hero
+│   ├── about-skills.php      Om mig: the stickers and the laptop in "Färdigheter"
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
@@ -75,7 +76,7 @@ carolinelindstrom/
 │   ├── header/               Menu, menu button and toggles
 │   ├── footer/               Contact block and footer links
 │   ├── front/                Start page sections (hero, keyword banner, Läs vidare, code editor)
-│   ├── about/                The Om mig hero and its stickers
+│   ├── about/                The Om mig hero, its stickers, and the Färdigheter laptop
 │   ├── sky.php               Dots and twinkling stars behind a section
 │   └── content/              Page content and post lists
 └── assets/
@@ -83,7 +84,8 @@ carolinelindstrom/
     │   ├── base/             tokens, reset, typography, utilities
     │   ├── layout/           header, footer, content
     │   └── components/       One file per component
-    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only)
+    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js and about-skills.js (Om mig only); vendor/three.min.js (trimmed three.js, MIT)
+    ├── images/skills/        The Färdigheter stickers (WebP)
     ├── fonts/                Self-hosted woff2 files and their licenses
     └── icons/                favicon.svg (light/dark) and its PNG versions; social/ brand icons (MIT)
 ```
@@ -95,6 +97,7 @@ docs/decisions/               Why things are the way they are, one file per deci
 tools/fonts/                  Source fonts and the scripts that trim them
 tools/a11y-summary.mjs        Sorts pa11y results into theme and content errors
 tools/icons/                  Renders the favicon PNGs from favicon.svg
+tools/three/                  Trims three.js to the parts the Om mig laptop uses
 .claude/skills/component/     The routine for building a component (/component in Claude Code)
 ```
 
@@ -152,6 +155,23 @@ The story under the hero: a tinted band with the timeline beside the text. It's 
 - **`about-road-here`**: the h2, then the opening line (the first paragraph, larger), then the story. Make a word **bold** (Ctrl/Cmd+B), or use Highlight (the toolbar's ⌄ menu, any colour), for the marker stroke. An `about-polaroid` group (an image and its caption) floats right beside the paragraphs after it, so place it where the text should wrap around it. Last, an `about-askas` group: the film, a quote block, and a paragraph with the link. The film can be a video block or an embed block (its caption becomes the label), or an iframe in a Custom HTML block followed by a paragraph, which becomes the label.
 
 Why it's built this way: [docs/decisions/0013-about-story.md](../docs/decisions/0013-about-story.md).
+
+## "Om mig": "Färdigheter"
+
+A laptop in 3D with a sticker for each language, framework and tool, beside the levels. The words are block editor content, in a group with the class **`about-skills`**:
+
+- an h2 and an intro paragraph,
+- then one group per level, best first: an h3 (the level's name), a paragraph (what it means) and a list of names. The first level gets three stars, the next two, the last one.
+
+Choosing a level (its name is a button) turns the laptop to its lid and greys out the other stickers; "Visa alla" under the levels, or the chosen level again, shows all. Below 1000 px the levels are an accordion: only the names show, and the chosen level opens.
+
+**Which level a sticker belongs to comes from the lists:** a sticker named "React" belongs to the level whose list has "react" (case doesn't matter). Move a name to another list to move the sticker.
+
+**The stickers themselves** (image, place on the lid, size, tilt) are in `inc/about-skills.php`, `clind_skills_stickers()`; the images are WebP files in `assets/images/skills/`. To add one: add the image and a line there, then the name to a list in the editor.
+
+**How it's built:** `inc/about-skills.php` adds the stars to each h3 and the laptop (`template-parts/about/skills-laptop.php`) before the first level. `assets/js/about-skills.js` makes the levels buttons and loads three.js (`assets/js/vendor/three.min.js`) when the section comes near the screen. CSS: `about-skills.css` (layout and levels) and `about-skills-laptop.css` (stage, tooltip, joystick). three.js is trimmed to the parts used by `tools/three/` (`npm run build:three`).
+
+Why it's built this way: [docs/decisions/0014-about-skills.md](../docs/decisions/0014-about-skills.md).
 
 ## Reading time and dates
 

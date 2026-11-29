@@ -19,3 +19,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0011](0011-read-more-pinned-scroll.md) | "Läs vidare": scrolling down moves the carousel sideways | 2026-11-08 |
 | [0012](0012-about-hero.md) | "Om mig" hero: draggable polaroids, and reading time on every page | 2026-11-17 |
 | [0013](0013-about-story.md) | "Om mig": "Vägen hit" with the timeline | 2026-11-20 |
+| [0014](0014-about-skills.md) | "Om mig": "Färdigheter" with a 3D laptop (three.js) | 2026-11-28 |

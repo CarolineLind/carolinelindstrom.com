@@ -1,0 +1,415 @@
+/* --------------------------------------------------
+ * ------------------ ABOUT SKILLS ------------------
+ * -------------------------------------------------- */
+
+/*
+"Färdigheter" on "Om mig", as in the design (OmMigB, Laptop3D): the heading
+and intro, then the laptop with its stickers beside the levels (stacked below
+1000 px). The words are block editor content in a group with the class
+about-skills: an h2, a paragraph, then a group per level (an h3, a paragraph
+and a list of names), best first. inc/about-skills.php adds the stars and the
+laptop; js/about-skills.js turns the levels' names into buttons.
+The laptop itself: about-skills-laptop.css.
+Decision: docs/decisions/0014-about-skills.md.
+*/
+
+/* --------------------- LAYOUT --------------------- */
+
+.entry-content > .about-skills {
+  max-width: none;
+}
+
+.about-skills > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-6);
+}
+
+/* The editor's spacing between blocks doesn't apply inside the grid */
+.about-skills > .wp-block-group__inner-container > * {
+  max-width: var(--measure-wide);
+  margin: 0;
+}
+
+.about-skills > .wp-block-group__inner-container > p:first-of-type {
+  margin-top: var(--space-5);
+}
+
+.about-skills > .wp-block-group__inner-container > .skills-laptop {
+  max-width: none;
+  margin-top: var(--space-6);
+}
+
+@media (width >= 1000px) {
+  .about-skills > .wp-block-group__inner-container > .skills-laptop {
+    margin-top: var(--space-10);
+  }
+}
+
+/* "Välj en nivå …": only with JavaScript, which makes the levels buttons */
+.about-skills > .wp-block-group__inner-container > .about-skills__filter-intro {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+html:not(.js) .about-skills > .wp-block-group__inner-container > .about-skills__filter-intro {
+  display: none;
+}
+
+/*
+From 1000 px: the laptop on the left, the levels on the right, the heading
+and intro above both
+*/
+@media (width >= 1000px) {
+  .about-skills > .wp-block-group__inner-container {
+    grid-template-columns: minmax(0, 1fr) var(--skills-side-width);
+    grid-template-rows: auto auto auto repeat(3, auto) 1fr;
+  }
+
+  .about-skills > .wp-block-group__inner-container > :is(h2, p:first-of-type) {
+    grid-column: 1 / -1;
+  }
+
+  .about-skills > .wp-block-group__inner-container > .skills-laptop {
+    grid-column: 1;
+    grid-row: 3 / span 5;
+  }
+
+  .about-skills > .wp-block-group__inner-container > :not(h2, p:first-of-type, .skills-laptop) {
+    grid-column: 2;
+  }
+
+  .about-skills > .wp-block-group__inner-container > .about-skills__filter-intro {
+    margin-top: var(--space-10);
+  }
+}
+
+/* --------------------- LEVELS --------------------- */
+
+/*
+Each level: its colour (by order, best first), a line above it, and a line
+below the last
+*/
+.about-skills .wp-block-group {
+  --level-mark: var(--color-skills-1);
+  --level-dot: var(--color-skills-1);
+
+  position: relative;
+  padding: var(--space-5) var(--space-1) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.about-skills .wp-block-group:nth-child(2 of .wp-block-group) {
+  --level-mark: var(--color-skills-2);
+  --level-dot: var(--color-skills-2);
+}
+
+.about-skills .wp-block-group:nth-child(3 of .wp-block-group) {
+  --level-mark: var(--color-skills-3);
+  --level-dot: var(--color-skills-3);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Without JavaScript there's no "Välj en nivå" above the first level */
+html:not(.js) .about-skills .wp-block-group:nth-child(1 of .wp-block-group) {
+  margin-top: var(--space-8);
+}
+
+.about-skills .wp-block-group > .wp-block-group__inner-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.about-skills .wp-block-group > .wp-block-group__inner-container > * {
+  margin: 0;
+}
+
+/*
+The level's name, the stars on the right. Smaller when stacked, so
+"Färdigheter" above stands out more
+*/
+.about-skills h3 {
+  font-size: var(--fs-skills-level);
+  line-height: 1.1;
+}
+
+@media (width >= 1000px) {
+  .about-skills h3 {
+    font-size: var(--fs-skills-level-wide);
+  }
+}
+
+.about-skills h3,
+.about-skills__level-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/*
+With JavaScript the name is a button. It fills the heading, and its ::after
+covers the whole level, so a click anywhere on it chooses it. The focus ring
+goes round the whole level (:has), or round the button where :has is missing
+*/
+.about-skills__level-button {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.about-skills__level-button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+@supports selector(:has(a)) {
+  .about-skills__level-button:focus-visible {
+    outline: none;
+  }
+
+  .about-skills__level:has(.about-skills__level-button:focus-visible) {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--space-1);
+  }
+}
+
+/*
+A diamond before the name: an outline, half filled on hover. The chosen
+level's (is-chosen, set by the script) is filled and gets a ring in the text colour outside
+it, so it stands out from the page whatever the level's colour. The ring is
+a diamond of its own (::after), so its corners stay as round as the
+diamond's (an outline's corners grow rounder with its offset and looked cut
+off). Only on buttons: without JavaScript nothing can be chosen
+*/
+.about-skills__level-button .about-skills__level-name {
+  --diamond: 12px;
+  --diamond-ring-gap: 2px;
+  --diamond-ring: 1.5px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.about-skills__level-button .about-skills__level-name::before {
+  flex: none;
+  width: var(--diamond);
+  height: var(--diamond);
+  border: 2px solid var(--level-mark);
+  border-radius: 2px;
+  background-color: transparent;
+  content: "";
+  rotate: 45deg;
+  transition: background-color var(--dur-fast) var(--ease-in-out);
+}
+
+/* The ring, centred on the diamond; it takes no room */
+.about-skills__level-button .about-skills__level-name::after {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--diamond) / 2);
+  width: calc(var(--diamond) + 2 * (var(--diamond-ring-gap) + var(--diamond-ring)));
+  height: calc(var(--diamond) + 2 * (var(--diamond-ring-gap) + var(--diamond-ring)));
+  border: var(--diamond-ring) solid transparent;
+  border-radius: 3px;
+  content: "";
+  rotate: 45deg;
+  translate: -50% -50%;
+  transition: border-color var(--dur-fast) var(--ease-in-out);
+}
+
+.about-skills__level-button:hover .about-skills__level-name::before {
+  background-color: color-mix(in srgb, var(--level-mark) 35%, transparent);
+}
+
+.about-skills__level.is-chosen .about-skills__level-name::before {
+  background-color: var(--level-mark);
+}
+
+.about-skills__level.is-chosen .about-skills__level-name::after {
+  border-color: var(--color-skills-ring);
+}
+
+/* The stars: decoration, the name says the level */
+.about-skills__meter {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+
+.about-skills__star {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--level-dim, var(--level-dot));
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.about-skills__star--on {
+  fill: var(--level-dim, var(--level-dot));
+}
+
+/* What the level means (inside the panel, with the script) */
+.about-skills .wp-block-group :is(.wp-block-group__inner-container, .about-skills__panel-inner) > p {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* The names: in a row, mono, each after a dot in the level's colour */
+.about-skills .wp-block-group :is(ul, ol) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.about-skills .wp-block-group li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.about-skills .wp-block-group li::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--level-dim, var(--level-dot));
+  content: "";
+}
+
+/* --------------------- PANEL ---------------------- */
+
+/*
+With the script, a level's text and list sit in a panel under its name
+(js/about-skills.js). Beside the laptop it's always open. Below 1000 px the
+levels are an accordion: the chosen level's panel slides open, a one-row
+grid whose row grows from 0fr to 1fr, as the mobile menu does (0003). That
+animates the height, not just transform and opacity: the levels below must
+move down with it (decision 0014). Opening is something entering, closing
+something leaving (0004): --ease-out over --dur-slow, --ease-in over the
+shorter --dur-base. The text fades with it. Closed, it's hidden
+(visibility), once it has slid shut. Without JavaScript there's no panel,
+and everything shows
+*/
+.about-skills .about-skills__level > .wp-block-group__inner-container {
+  gap: 0;
+}
+
+.about-skills__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.about-skills__panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.about-skills .about-skills__panel > .about-skills__panel-inner > * {
+  margin: 0;
+}
+
+/*
+The space under the name is the first item's margin, not the panel's
+padding: inside the clipped box it shuts with the panel, padding wouldn't
+*/
+.about-skills .about-skills__panel > .about-skills__panel-inner > :first-child {
+  margin-top: var(--space-3);
+}
+
+@media (width < 1000px) {
+  .about-skills__panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--dur-base) var(--ease-in),
+      visibility 0s var(--dur-base);
+  }
+
+  .about-skills__panel-inner {
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-in);
+  }
+
+  .about-skills__level.is-chosen .about-skills__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--dur-slow) var(--ease-out),
+      visibility 0s;
+  }
+
+  .about-skills__level.is-chosen .about-skills__panel-inner {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-out);
+  }
+}
+
+/*
+The levels not chosen lose their colour (the laptop greys their stickers):
+their stars and dots take the paragraphs' muted text colour, so they still
+show clearly against the page. The diamond keeps its colour. A variable of
+its own (--level-dim, read before --level-dot), so it needn't outweigh the
+levels' colours, whose :nth-child(… of …) selectors weigh more
+*/
+.about-skills__level.is-dimmed {
+  --level-dim: var(--color-muted);
+}
+
+/* --------------------- RESET ---------------------- */
+
+/*
+"Visa alla": a plain text button under the levels, shown only while a level
+is chosen (js/about-skills.js toggles hidden). 44 px tall (--tap-min)
+*/
+.about-skills > .wp-block-group__inner-container > .about-skills__reset {
+  place-self: start;
+  min-height: var(--tap-min);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-in-out),
+    text-decoration-color var(--dur-fast) var(--ease-in-out);
+}
+
+.about-skills > .wp-block-group__inner-container > .about-skills__reset:hover {
+  color: var(--color-text);
+  text-decoration-color: var(--color-line);
+}
+
+.about-skills > .wp-block-group__inner-container > .about-skills__reset[hidden] {
+  display: none;
+}

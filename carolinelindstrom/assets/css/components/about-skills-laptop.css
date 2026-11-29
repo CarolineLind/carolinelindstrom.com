@@ -1,0 +1,320 @@
+/* --------------------------------------------------
+ * --------------- ABOUT SKILLS LAPTOP --------------
+ * -------------------------------------------------- */
+
+/*
+The laptop in "Färdigheter" (template-parts/about/skills-laptop.php,
+js/about-skills.js): a rounded stage with a soft glow, the three.js canvas,
+a tooltip for the sticker under the pointer, a hint, and a joystick in the
+corner. Hidden without JavaScript, and if WebGL or three.js fails: the
+levels' lists say the same.
+*/
+
+/* --------------------- STAGE ---------------------- */
+
+/*
+A finger turns the laptop sideways; up and down still scroll the page
+(touch-action: pan-y, the design had none, which trapped the scroll)
+*/
+.skills-laptop {
+  position: relative;
+  height: var(--skills-stage-height);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 50% 80%, var(--color-skills-glow), transparent 60%),
+    var(--color-skills-stage);
+  cursor: grab;
+  touch-action: pan-y;
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    border-color var(--dur-slow) var(--ease-out);
+}
+
+.skills-laptop:active {
+  cursor: grabbing;
+}
+
+@media (width >= 1000px) {
+  .skills-laptop {
+    height: var(--skills-stage-height-wide);
+  }
+}
+
+html:not(.js) .skills-laptop,
+.skills-laptop.is-failed {
+  display: none;
+}
+
+/* The canvas fades in once three.js has drawn the laptop */
+.skills-laptop__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.skills-laptop.is-ready .skills-laptop__canvas {
+  opacity: 1;
+}
+
+/*
+"Dra för att snurra": bottom left, on its own background, so its contrast
+doesn't depend on the glow (axe can't measure text on a gradient)
+*/
+.skills-laptop__hint {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-5);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-skills-stage);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.skills-laptop__hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .skills-laptop__hint-mouse {
+    display: none;
+  }
+
+  .skills-laptop__hint-touch {
+    display: inline;
+  }
+}
+
+/* Below 1000 px the joystick needs the corner */
+@media (width < 1000px) {
+  .skills-laptop__hint {
+    display: none;
+  }
+}
+
+/* -------------------- TOOLTIP --------------------- */
+
+/* Above the point, with a small arrow down. Enters from a little below */
+.skills-laptop__tip {
+  --level-dot: var(--color-muted);
+
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+  padding: var(--space-3) var(--space-4) var(--space-3) 14px;
+  border: 1px solid var(--color-skills-tip-border);
+  border-radius: 14px;
+  background-color: var(--color-skills-tip);
+  box-shadow: var(--skills-tip-shadow);
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 18px));
+}
+
+html[data-motion="on"] .skills-laptop__tip:not([hidden]) {
+  animation: skills-tip-in var(--dur-fast) var(--ease-out);
+}
+
+@keyframes skills-tip-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.skills-laptop__tip[hidden] {
+  display: none;
+}
+
+.skills-laptop__tip::after {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-right: 1px solid var(--color-skills-tip-border);
+  border-bottom: 1px solid var(--color-skills-tip-border);
+  background-color: var(--color-skills-tip);
+  content: "";
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.skills-laptop__tip[data-level="0"] {
+  --level-dot: var(--color-skills-1);
+}
+
+.skills-laptop__tip[data-level="1"] {
+  --level-dot: var(--color-skills-2);
+}
+
+.skills-laptop__tip[data-level="2"] {
+  --level-dot: var(--color-skills-3);
+}
+
+.skills-laptop__tip-name {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: var(--fw-display);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.skills-laptop__tip-level,
+.skills-laptop__tip-stars {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.skills-laptop__tip-level {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.skills-laptop__tip .about-skills__meter {
+  gap: 3px;
+}
+
+.skills-laptop__tip .about-skills__star {
+  width: 12px;
+  height: 12px;
+}
+
+/* -------------------- JOYSTICK -------------------- */
+
+/*
+A round pad in the bottom right corner: four arrows round a yellow button
+that pauses the turning. Each arrow is 44 px (--tap-min)
+*/
+.skills-joystick {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  width: 132px;
+  height: 132px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, var(--color-skills-joystick), var(--color-skills-joystick-edge) 70%);
+  box-shadow: var(--skills-tip-shadow);
+  cursor: default;
+}
+
+@media (width >= 1000px) {
+  .skills-joystick {
+    right: var(--space-5);
+    bottom: var(--space-5);
+    width: 156px;
+    height: 156px;
+  }
+}
+
+.skills-joystick__button {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-in-out),
+    background-color var(--dur-fast) var(--ease-in-out);
+}
+
+.skills-joystick__button:hover {
+  background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
+  color: var(--color-text);
+}
+
+.skills-joystick__button--up {
+  top: 4px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.skills-joystick__button--down {
+  bottom: 4px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.skills-joystick__button--left {
+  top: 50%;
+  left: 4px;
+  translate: 0 -50%;
+}
+
+.skills-joystick__button--right {
+  top: 50%;
+  right: 4px;
+  translate: 0 -50%;
+}
+
+/* The middle: pause or play, pressed down a little when clicked */
+.skills-joystick__button--pause {
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-yellow);
+  box-shadow: 0 6px 0 var(--color-skills-joystick-press);
+  color: var(--sticker-ink);
+  translate: -50% -50%;
+}
+
+@media (width >= 1000px) {
+  .skills-joystick__button--pause {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+.skills-joystick__button--pause:hover {
+  background-color: color-mix(in srgb, var(--color-yellow) 75%, #FFF);
+  color: var(--sticker-ink);
+}
+
+.skills-joystick__button--pause:active {
+  box-shadow: 0 2px 0 var(--color-skills-joystick-press);
+  translate: -50% calc(-50% + 4px);
+}
+
+.skills-joystick__play,
+.skills-joystick__button--pause.is-paused svg:first-child {
+  display: none;
+}
+
+.skills-joystick__button--pause.is-paused .skills-joystick__play {
+  display: block;
+}
+
+.skills-joystick__play path {
+  fill: currentcolor;
+}
+
+/* Nothing turns on its own with motion off, so there's nothing to pause */
+html:not([data-motion="on"]) .skills-joystick__button--pause {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-joystick__button--pause {
+    display: none;
+  }
+}

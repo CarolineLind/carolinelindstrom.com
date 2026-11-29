@@ -12,6 +12,8 @@ Third-party material keeps its own license:
   GitHub) from Bootstrap Icons 1.11.3 (https://icons.getbootstrap.com/):
   MIT License, see MIT-bootstrap-icons.txt there. The brands' logos remain
   their owners' trademarks.
+- three.js 0.187.0 in carolinelindstrom/assets/js/vendor/three.min.js (trimmed
+  with tools/three/): MIT License, see MIT-three.txt there.
 - Flexbox Grid in CarolineTheme/css/flexboxgrid-6.3.1/: MIT License, see the
   LICENSE file in that folder.
 - Photos in CarolineTheme/bilder/: Unsplash License (https://unsplash.com/license),
