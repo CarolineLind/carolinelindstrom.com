@@ -48,6 +48,7 @@ function clind_enqueue_styles() {
 		'cl-about-story' => 'assets/css/components/about-story.css',
 		'cl-about-skill' => 'assets/css/components/about-skills.css',
 		'cl-about-lapt'  => 'assets/css/components/about-skills-laptop.css',
+		'cl-about-irl'   => 'assets/css/components/about-irl.css',
 	);
 
 	$previous = array();

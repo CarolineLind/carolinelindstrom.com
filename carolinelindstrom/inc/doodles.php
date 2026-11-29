@@ -15,6 +15,8 @@ the same numbers, whatever its real length. Colour comes from the CSS (stroke).
 	banner's four plus a lone star, sun, pen ring, cloud, blob and squiggle.
 	"Om mig" hero, rocking beside the polaroids (components/about-hero.css):
 	sparkle, flower and face.
+	"Om mig", "Utanför skärmen", one per hobby (components/about-irl.css):
+	palette, spool, die and compass.
 Groups with a class (.doodle__wink and so on) are the parts that move.
 */
 
@@ -38,6 +40,15 @@ function clind_doodles() {
 		/* "Om mig" hero, beside the polaroids (template-parts/about/hero.php) */
 		'flower'    => array( 92, 92, '0 0 64 64', '<path pathLength="1" d="M30.3 22.8 C 24.6 12.7, 41.5 13.9, 34.4 23.0"/><path pathLength="1" d="M36.1 24.3 C 42.2 16.4, 47.3 30.3, 37.5 28.2"/><path pathLength="1" d="M36.8 30.6 C 47.6 33.2, 34.4 44.3, 33.7 33.2"/><path pathLength="1" d="M30.3 33.2 C 29.0 42.7, 18.0 33.5, 27.2 30.6"/><path pathLength="1" d="M26.5 28.6 C 16.5 32.0, 21.0 16.4, 27.7 24.6"/><path pathLength="1" d="M32 24 C 35 24, 36.5 26, 36.5 28 C 36.5 31, 34.5 32.5, 32 32.5 C 29 32.5, 27.5 30.5, 27.5 28 C 27.5 25.5, 29.5 24, 32.5 24"/><path pathLength="1" d="M32 33 C 31 44, 33 52, 31 62"/><path pathLength="1" d="M31.5 52 C 36 46, 43 47, 44 50 C 40 55, 35 55, 31.5 52"/>' ),
 		'star'      => array( 84, 84, '0 0 64 64', '<g class="doodle__pop"><path pathLength="1" d="M31 5 Q 35.5 13, 38.5 22.5 Q 48 22, 57 24.5 Q 50.5 30.5, 43.5 36 Q 46 45.5, 48 55.5 Q 39.5 50.5, 32.5 44.5 Q 24.5 50, 15.5 54 Q 18 45, 21 36.5 Q 13.5 30, 6.5 23 Q 16 23.5, 25.5 22.5 Q 28.5 12.5, 33 3.5"/></g><g class="doodle__sparkle"><path pathLength="1" d="M52 4 C 52.5 7, 52 9.5, 52.5 13 M 48.5 9 C 51 8.5, 53.5 9, 56.5 8.5"/></g>' ),
+		/*
+		"Om mig", "Utanför skärmen" (inc/about-irl.php): one per hobby. The
+		palette's paint (doodle__blob) is filled, the die's pips and the
+		compass's joints (doodle__pip) are dots, not drawn in
+		*/
+		'palette'   => array( 84, 84, '0 0 64 64', '<path pathLength="1" d="M32 8 C 46 8, 58 18, 57 31 C 56 41, 47 44, 41 41 C 36 39, 33 42, 35 47 C 37 53, 31 57, 24 55 C 13 52, 6 43, 7 31 C 8 18, 19 8, 32 8"/><path pathLength="1" d="M26.5 40 C 26.5 42.5, 24.5 44.5, 22 44.5 C 19.5 44.5, 17.5 42.5, 17.5 40 C 17.5 37.5, 19.5 35.5, 22 35.5 C 24.5 35.5, 26.5 37.5, 26.5 40"/><circle class="doodle__blob" cx="19" cy="24" r="3.2"/><circle class="doodle__blob" cx="31" cy="17" r="3.2"/><circle class="doodle__blob" cx="44" cy="22" r="3.2"/><circle class="doodle__blob" cx="48" cy="32" r="3.2"/>' ),
+		'spool'     => array( 84, 84, '0 0 64 64', '<path pathLength="1" d="M16 12 C 16 8, 44 8, 44 12 C 44 16, 16 16, 16 12"/><path pathLength="1" d="M16 52 C 16 48, 44 48, 44 52 C 44 56, 16 56, 16 52"/><path pathLength="1" d="M20 15 L 20 49 M40 15 L 40 49"/><path pathLength="1" d="M20 22 L 40 25 M20 29 L 40 32 M20 36 L 40 39 M20 43 L 40 46"/><path pathLength="1" d="M40 42 C 50 42, 58 48, 56 56 C 55 61, 48 61, 49 56"/>' ),
+		'die'       => array( 84, 84, '0 0 64 64', '<path pathLength="1" d="M15 17 C 15 14, 17 12, 20 12 L 46 13 C 49 13, 51 15, 51 18 L 50 45 C 50 48, 48 50, 45 50 L 19 49 C 16 49, 14 47, 14 44 Z"/><path class="doodle__pip" d="M24 22 l .01 0 M41 22 l .01 0 M32.5 31 l .01 0 M24 40 l .01 0 M41 40 l .01 0"/>' ),
+		'compass'   => array( 84, 84, '0 0 64 64', '<path pathLength="1" d="M8 50 C 18 18, 46 18, 56 50"/><path pathLength="1" d="M8 50 L 19 20 M56 50 L 45 20"/><path class="doodle__pip" d="M8 50 l .01 0 M56 50 l .01 0 M19 20 l .01 0 M45 20 l .01 0"/>' ),
 	);
 }
 

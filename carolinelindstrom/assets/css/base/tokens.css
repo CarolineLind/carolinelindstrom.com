@@ -486,6 +486,26 @@ Breakpoints (media queries can't read variables):
   --color-skills-3: var(--color-sky);
   --color-skills-ring: var(--color-text);
 
+  /*
+  "Utanför skärmen" on "Om mig" (components/about-irl.css): the polaroid's width
+  and tilt, the doodles' size and colours (by order: yellow, lilac, sky, then
+  round again; graphics, like pictures, so the light ones need no contrast),
+  the hobbies' names (smaller in two columns), and the doodle's turn on hover
+  */
+  --irl-polaroid-width: 250px;
+  --irl-polaroid-width-narrow: 220px;
+  --irl-polaroid-tilt: -3deg;
+  --irl-doodle-size: 84px;
+  --irl-doodle-stroke: 1.8;
+  --irl-doodle-pip: 4.5;
+  --irl-doodle-hover-turn: -8deg;
+  --irl-doodle-hover-scale: 1.08;
+  --fs-irl-name: 24px;
+  --fs-irl-name-wide: 30px;
+  --color-irl-1: var(--color-yellow);
+  --color-irl-2: var(--color-lilac);
+  --color-irl-3: var(--color-sky);
+
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
 
@@ -605,6 +625,11 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-skills-1: #E5B800;
   --color-skills-2: #8E86E8;
   --color-skills-3: #4F9BE0;
+
+  /* "Utanför skärmen": the design's light-mode doodle colours */
+  --color-irl-1: #E5B800;
+  --color-irl-2: #6A60D6;
+  --color-irl-3: #2F7FC8;
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);

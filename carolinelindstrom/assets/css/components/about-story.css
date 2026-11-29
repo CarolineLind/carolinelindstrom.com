@@ -297,6 +297,11 @@ an unknown background behind the small caption and report (CLAUDE.md, Gotchas)
   object-fit: cover;
 }
 
+/* An empty paragraph left behind in the editor would add a gap under the photo */
+.about-polaroid p:empty {
+  display: none;
+}
+
 .about-polaroid :is(figcaption, p) {
   margin: 10px 0 0;
   color: var(--color-polaroid-text);

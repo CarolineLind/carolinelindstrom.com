@@ -1,0 +1,240 @@
+/* --------------------------------------------------
+ * -------------------- ABOUT IRL -------------------
+ * -------------------------------------------------- */
+
+/*
+"Utanför skärmen" on "Om mig", as in the design (OmMigB): a taped polaroid
+beside the heading and text, then the hobbies in four columns, each with a
+hand-drawn doodle (two by two up to 720 px). The words are block editor
+content in a group with the class about-irl: an about-polaroid group (its look
+is in about-story.css), an h2, a paragraph and a list, one hobby per item.
+inc/about-irl.php adds the doodles.
+Decision: docs/decisions/0015-about-irl.md.
+*/
+
+/* --------------------- LAYOUT --------------------- */
+
+.entry-content > .about-irl {
+  max-width: none;
+  margin-top: var(--section-space);
+}
+
+.about-irl > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The editor's spacing between blocks doesn't apply inside the grid */
+.about-irl > .wp-block-group__inner-container > * {
+  max-width: var(--measure-wide);
+  margin: 0;
+}
+
+.about-irl > .wp-block-group__inner-container > p {
+  margin-top: var(--space-5);
+}
+
+/* The polaroid above the heading, in the middle, leaning the other way to the story's */
+.about-irl > .wp-block-group__inner-container > .about-polaroid {
+  --tape: var(--color-lilac);
+
+  justify-self: center;
+  width: var(--irl-polaroid-width-narrow);
+  margin: var(--space-2) 0 var(--space-8);
+  rotate: var(--irl-polaroid-tilt);
+}
+
+/* From 721 px: the polaroid on the left, the heading and text beside it, in the middle */
+@media (width > 720px) {
+  .about-irl > .wp-block-group__inner-container {
+    grid-template-columns: var(--irl-polaroid-width) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr auto;
+    column-gap: var(--space-11);
+  }
+
+  .about-irl > .wp-block-group__inner-container > .about-polaroid {
+    grid-row: 1 / span 4;
+    grid-column: 1;
+    align-self: center;
+    width: auto;
+    margin: 0;
+  }
+
+  .about-irl > .wp-block-group__inner-container > :is(h2, p) {
+    grid-column: 2;
+  }
+
+  .about-irl > .wp-block-group__inner-container > h2 {
+    grid-row: 2;
+  }
+
+  .about-irl > .wp-block-group__inner-container > p {
+    grid-row: 3;
+  }
+
+  .about-irl > .wp-block-group__inner-container > :is(ul, ol) {
+    grid-row: 5;
+  }
+}
+
+/* -------------------- HOBBIES --------------------- */
+
+/*
+Two by two, in the middle, up to 720 px; then four in a row with a line
+between them, as in the design
+*/
+.about-irl > .wp-block-group__inner-container > :is(ul, ol) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  row-gap: var(--space-8);
+  max-width: none;
+  margin-top: var(--space-9);
+  padding: 0;
+  list-style: none;
+}
+
+.about-irl :is(ul, ol) > li {
+  /* The first, fourth … yellow, then lilac, then sky */
+  --irl-color: var(--color-irl-1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-1);
+  text-align: center;
+}
+
+.about-irl li:nth-child(3n + 2) {
+  --irl-color: var(--color-irl-2);
+}
+
+.about-irl li:nth-child(3n) {
+  --irl-color: var(--color-irl-3);
+}
+
+.about-irl__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-irl-name);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+@media (width > 720px) {
+  .about-irl > .wp-block-group__inner-container > :is(ul, ol) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: var(--space-10);
+  }
+
+  .about-irl :is(ul, ol) > li {
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-7) var(--space-3);
+    text-align: start;
+  }
+
+  .about-irl li + li {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .about-irl li:first-child {
+    padding-left: 0;
+  }
+
+  .about-irl li:last-child {
+    padding-right: 0;
+  }
+
+  .about-irl__name {
+    font-size: var(--fs-irl-name-wide);
+  }
+}
+
+/* -------------------- DOODLES --------------------- */
+
+/* Decoration (aria-hidden): the name beside it says what it is */
+.about-irl__doodle {
+  flex: none;
+  width: var(--irl-doodle-size);
+  max-width: none;
+  height: var(--irl-doodle-size);
+  overflow: visible;
+  color: var(--irl-color);
+  transition: transform var(--dur-beat) var(--ease-spring);
+}
+
+.about-irl__doodle path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--irl-doodle-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.about-irl__doodle .doodle__pip {
+  stroke-width: var(--irl-doodle-pip);
+  stroke-dasharray: none;
+}
+
+.about-irl__doodle .doodle__blob {
+  fill: currentcolor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A little turn on hover. The hobbies aren't links, so there's no focus to match */
+@media (hover: hover) {
+  .about-irl li:hover .about-irl__doodle {
+    transform: rotate(var(--irl-doodle-hover-turn)) scale(var(--irl-doodle-hover-scale));
+  }
+}
+
+/*
+Drawn in as it scrolls into view, the palette's paint popping up last, where
+the browser can tie an animation to the scroll. Elsewhere, and with motion
+off, the doodles are simply there
+*/
+@supports (animation-timeline: view()) {
+  html[data-motion="on"] .about-irl__doodle path:not(.doodle__pip) {
+    animation: about-irl-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+
+  html[data-motion="on"] .about-irl__doodle .doodle__blob {
+    animation: about-irl-pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+@keyframes about-irl-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes about-irl-pop {
+  0%,
+  60% {
+    transform: scale(0);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .about-irl__doodle {
+    color: CanvasText;
+  }
+}
