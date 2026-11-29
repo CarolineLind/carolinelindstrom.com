@@ -19,8 +19,8 @@ Reading time and word count above a page, publish and update dates below it
 /* A dot between the facts; the empty alt text keeps screen readers from reading it */
 .page-meta__row > span + span::before {
   padding: 0 var(--page-meta-gap);
-  content: "·";
-  content: "·" / "";
+  content: "-";
+  content: "-" / "";
 }
 
 .page-meta--reading {
@@ -40,14 +40,6 @@ Reading time and word count above a page, publish and update dates below it
 
 /* On phones the facts stack, without the dots */
 @media (width <= 720px) {
-  .page-meta__row {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .page-meta__row > span + span::before {
-    content: none;
-  }
 
   .page-meta--reading {
     padding-top: var(--space-5);
