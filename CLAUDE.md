@@ -153,6 +153,7 @@ Traps that have cost time before. Add new ones when you hit them.
 - **`reset.css` gives every `svg` `max-width: 100%`.** An SVG inside a 0-wide anchor (the hero doodles) then gets width 0 and vanishes without an error. Set `max-width: none` on it (`hero-shapes.css`).
 - **Anything painted in the page's colour (`--color-bg`) on top of the page must fade with it** when the theme changes: `body` fades its background over `--dur-slow`, so a layer that switches at once shows as a dark or light blob for a moment. Give it the same `transition` (the shape discs, `hero-shapes.css`).
 - **`text-wrap: balance` doesn't shrink the box.** The lines get even, but a box that sized itself to the text (`fit-content`, inline-block, a grid item) stays as wide as the unbalanced text, with empty space to the right. Only a script can fit it; a `max-width` is the simple way out (the caption in `a11y-subtitles.css`).
+- **`test:a11y:summary` counts everything inside `.entry-content` as content,** including markup the theme adds with a `render_block` filter (the "WCAG" rings, the "Utanför skärmen" doodles). An error there can still be the theme's: read the selectors with pa11y before blaming the content.
 - **The old `CarolineTheme/` uses Windows line endings** and fails every check. It's excluded on purpose; don't fix it.
 
 ## Checklist and open decisions

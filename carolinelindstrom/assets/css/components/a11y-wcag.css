@@ -1,0 +1,302 @@
+/* --------------------------------------------------
+ * ------------------- A11Y WCAG --------------------
+ * -------------------------------------------------- */
+
+/*
+"WCAG" on "Tillgänglighet", as in the design: a tinted band with the heading
+beside the text (1 : 2 from 720 px), then the three levels as rings, AAA
+around AA around A, beside a numbered list of them.
+Block editor content in a group with the class a11y-wcag (Block → Advanced →
+Additional CSS class): an h2, paragraphs, an ordered list (the level's name,
+a line break, then what it means) and a note after the list. The rings, the dots
+and the hidden "Nivå A: " come from the theme (inc/accessibility-wcag.php).
+Decision: docs/decisions/0019-a11y-wcag.md.
+*/
+
+/* ---------------------- BAND ---------------------- */
+
+/*
+The band reaches the window's edges, as "Vägen hit" on "Om mig": a shadow as
+wide as the screen in the same colour, clipped to the band's height
+*/
+.entry-content > .a11y-wcag {
+  max-width: none;
+  margin-block: var(--section-space);
+  padding-block: var(--section-space);
+  background-color: var(--color-wcag-band);
+  box-shadow: 0 0 0 100vmax var(--color-wcag-band);
+  clip-path: inset(0 -100vmax);
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+/*
+Stacked on phones. From 720 px the heading has the first column and
+everything else the second, except the rings, which sit beside the list and
+the note (1 : 2, as the section before)
+*/
+.a11y-wcag > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-12);
+}
+
+.a11y-wcag > .wp-block-group__inner-container > * {
+  max-width: 68ch;
+  margin: 0;
+}
+
+@media (width >= 720px) {
+  .a11y-wcag > .wp-block-group__inner-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .a11y-wcag > .wp-block-group__inner-container > * {
+    grid-column: 2;
+  }
+
+  .a11y-wcag > .wp-block-group__inner-container > h2 {
+    grid-column: 1;
+  }
+
+  .a11y-wcag > .wp-block-group__inner-container > .a11y-wcag__rings {
+    grid-row: span 2;
+    grid-column: 1;
+    align-self: center;
+  }
+}
+
+/* --------------------- TEXT ----------------------- */
+
+/* The second paragraph is muted, as in the design */
+.a11y-wcag p + p {
+  color: var(--color-muted);
+}
+
+/* The note after the list: small and mono, in line with the items' text */
+.a11y-wcag ol + p {
+  padding-inline: var(--wcag-item-pad);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+/* --------------------- RINGS ---------------------- */
+
+/*
+Three circles in one grid cell, AAA largest and lowest (all positioned, so
+the later ones lie on top). A ring of the band's
+colour between them, which fades with it when the theme changes. The labels
+grow with the rings (cqi), so they look the same at every width
+*/
+.a11y-wcag__rings {
+  display: grid;
+  width: 100%;
+  max-width: var(--wcag-rings-max);
+  margin: var(--wcag-levels-space) auto 0;
+  container-type: inline-size;
+}
+
+.a11y-wcag__ring {
+  display: grid;
+  position: relative;
+  grid-area: 1 / 1;
+  place-self: center;
+  place-items: start center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--ring);
+  color: var(--color-ink-on-accent);
+  font-family: var(--font-display);
+  font-size: 5.9cqi;
+  font-weight: var(--fw-display);
+  letter-spacing: var(--ls-tight);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.a11y-wcag__ring--3 {
+  --ring: var(--color-wcag-aaa);
+  --wcag-shine-width: 30%;
+}
+
+.a11y-wcag__ring--2 {
+  --ring: var(--color-wcag-aa);
+
+  width: 68.75%;
+}
+
+.a11y-wcag__ring--1 {
+  --ring: var(--color-wcag-a);
+
+  align-items: center;
+  width: 37.5%;
+  font-size: 9.1cqi;
+}
+
+.a11y-wcag__ring--2,
+.a11y-wcag__ring--1 {
+  box-shadow: 0 0 0 var(--wcag-ring-gap) var(--color-wcag-band);
+}
+
+.a11y-wcag__ring-label {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: var(--z-base);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.a11y-wcag__ring--3 .a11y-wcag__ring-label {
+  margin-top: 5%;
+}
+
+.a11y-wcag__ring--2 .a11y-wcag__ring-label {
+  margin-top: 8%;
+}
+
+/* --------------------- LEVELS --------------------- */
+
+.a11y-wcag ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.a11y-wcag ol:not(:first-child) {
+  margin-top: var(--wcag-levels-space);
+}
+
+/* Each level: the dot beside the name and the text. ol > li beats the content's li + li margin */
+.a11y-wcag ol > li {
+  display: grid;
+  grid-template-columns: var(--wcag-dot) minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4) var(--wcag-item-pad);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.a11y-wcag__dot {
+  --dot: var(--color-wcag-a);
+
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: var(--wcag-dot);
+  height: var(--wcag-dot);
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--dot);
+  color: var(--color-ink-on-accent);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: var(--fw-display);
+  line-height: 1;
+}
+
+.a11y-wcag li:nth-child(2) .a11y-wcag__dot {
+  --dot: var(--color-wcag-aa);
+}
+
+.a11y-wcag li:nth-child(3) .a11y-wcag__dot {
+  --dot: var(--color-wcag-aaa);
+
+  font-size: var(--fs-small);
+}
+
+.a11y-wcag__dot-label {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* What the level means, muted, under its name */
+.a11y-wcag__text {
+  color: var(--color-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/*
+The name is the line before the break ("Grundnivån" ↵ "Tar bort …"), styled
+as the design's h3. ::first-line, as the "Vägen hit" timeline, so the list
+needs no extra markup
+*/
+.a11y-wcag__text::first-line {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+}
+
+@media (width >= 720px) {
+  .a11y-wcag {
+    --wcag-item-pad: var(--space-6);
+    --wcag-rings-max: none;
+    --wcag-levels-space: var(--space-10);
+  }
+
+  .a11y-wcag li {
+    gap: var(--space-5);
+    padding-block: 22px;
+  }
+}
+
+/* --------------------- HOVER ---------------------- */
+
+/*
+Decoration only, with a mouse (decision 0019): a level shows which rings it
+lies inside, and a ring shows its level. The levels and rings can't be
+focused, so there's no keyboard version; the text already says it
+*/
+@media (hover: hover) {
+  .a11y-wcag li:hover,
+  .a11y-wcag:has(.a11y-wcag__ring--1:hover) li:nth-child(1),
+  .a11y-wcag:has(.a11y-wcag__ring--2:hover) li:nth-child(2),
+  .a11y-wcag:has(.a11y-wcag__ring--3:hover) li:nth-child(3) {
+    background-color: var(--color-wcag-hover);
+  }
+
+  /* A: the two rings outside it fade; AA: the one outside it */
+  .a11y-wcag:has(li:nth-child(1):hover, .a11y-wcag__ring--1:hover) :is(.a11y-wcag__ring--2, .a11y-wcag__ring--3),
+  .a11y-wcag:has(li:nth-child(2):hover, .a11y-wcag__ring--2:hover) .a11y-wcag__ring--3 {
+    background-color: color-mix(in srgb, var(--ring) var(--wcag-dim), var(--color-wcag-band));
+  }
+
+  .a11y-wcag:has(li:nth-child(1):hover, .a11y-wcag__ring--1:hover) :is(.a11y-wcag__ring--2, .a11y-wcag__ring--3) .a11y-wcag__ring-label,
+  .a11y-wcag:has(li:nth-child(2):hover, .a11y-wcag__ring--2:hover) .a11y-wcag__ring--3 .a11y-wcag__ring-label {
+    opacity: var(--wcag-dim-label);
+  }
+
+  /*
+  AAA: a shine sweeps over its dot and ring, as in the design. Only with
+  motion on; it passes in one go and doesn't loop. In the same grid cell as
+  the letters, not position: absolute: axe reads an absolutely placed
+  pseudo-element with a gradient as an unknown background behind them
+  (CLAUDE.md, Gotchas)
+  */
+  html[data-motion="on"] :is(.a11y-wcag__ring--3, .a11y-wcag li:nth-child(3) .a11y-wcag__dot)::after {
+    grid-area: 1 / 1;
+    place-self: stretch start;
+    width: var(--wcag-shine-width, 45%);
+    margin-block: -10%;
+    background: linear-gradient(90deg, transparent, var(--color-wcag-shine), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    content: "";
+    pointer-events: none;
+  }
+
+  html[data-motion="on"] .a11y-wcag:has(li:nth-child(3):hover, .a11y-wcag__ring--3:hover) :is(.a11y-wcag__ring--3, li:nth-child(3) .a11y-wcag__dot)::after {
+    transform: translateX(420%) skewX(-20deg);
+    transition: transform var(--dur-wcag-shine) var(--ease-out);
+  }
+}

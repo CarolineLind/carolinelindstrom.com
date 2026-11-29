@@ -571,6 +571,28 @@ Breakpoints (media queries can't read variables):
   --radius-a11y-sub-squircle: 38px;
   --a11y-sub-caption-max: 450px;
 
+  /*
+  "WCAG" on "Tillgänglighet" (components/a11y-wcag.css): the tinted band, the
+  levels' colours (the design's pastels with dark letters, in both modes), a
+  level's background on hover, the ring of band colour between the rings, how
+  much a ring and its label fade on hover, the shine over AAA, the dot's size,
+  the items' side padding, the space above the levels and the rings' widest
+  */
+  --color-wcag-band: var(--color-bg-tint);
+  --color-wcag-a: var(--color-sky);
+  --color-wcag-aa: var(--color-lilac);
+  --color-wcag-aaa: var(--color-yellow);
+  --color-wcag-hover: var(--color-surface);
+  --color-wcag-shine: rgb(255 255 255 / 80%);
+  --wcag-ring-gap: 4px;
+  --wcag-dim: 28%;
+  --wcag-dim-label: .45;
+  --dur-wcag-shine: 1.1s;
+  --wcag-dot: 56px;
+  --wcag-item-pad: var(--space-2);
+  --wcag-levels-space: var(--space-8);
+  --wcag-rings-max: 340px;
+
   /* Page meta: reading time above a page, dates below it (components/page-meta.css) */
   --page-meta-gap: 10px;
 

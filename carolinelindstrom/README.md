@@ -68,6 +68,7 @@ carolinelindstrom/
 │   ├── about-skills.php      Om mig: the stickers and the laptop in "Färdigheter"
 │   ├── photo-zoom.php        Om mig: the zoom button and dialog for the polaroids
 │   ├── accessibility-page.php Tillgänglighet: Customizer fields for the hero, the orbit's people
+│   ├── accessibility-wcag.php Tillgänglighet: the rings and level dots in "WCAG"
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
@@ -203,6 +204,16 @@ The text beside an image on a turned lilac plate, with the image's caption as a 
 - **The image's credit** (ESO, CC BY 4.0) goes in the caption, with links.
 
 Why it's built this way: [docs/decisions/0018-a11y-subtitles.md](../docs/decisions/0018-a11y-subtitles.md).
+
+## "WCAG" (Tillgänglighet)
+
+A tinted band with the heading beside the text, then the three WCAG levels as rings beside a numbered list of them. Block editor content; the theme adds the graphics:
+
+- **Structure in the editor:** a Group with the class `a11y-wcag` holding the h2, the paragraphs, a numbered list with one level per item (the name, a line break with Shift+Enter, then what it means) and a short note after the list. The second paragraph is muted; the note is small and mono.
+- **What the theme adds** (`inc/accessibility-wcag.php`, a `render_block` filter): the rings (`aria-hidden`) before the first numbered list, and to its first three items a dot with "A", "AA" or "AAA" (`aria-hidden`) and a hidden "Nivå A: " for screen readers. The levels follow the items' order.
+- **How it's built:** `components/a11y-wcag.css`. From 720 px a grid puts the heading in the first column and everything else in the second, with the rings beside the list (1 : 2). The rings share one grid cell, and their labels are sized in `cqi`, so they scale with the rings. The item's name is its `::first-line`. Hover (mouse only) fades the rings outside a level and lights up the level of a hovered ring; with motion on, AAA gets a shine that sweeps over once, kept in the same grid cell as the letters so axe can measure them.
+
+Why it's built this way: [docs/decisions/0019-a11y-wcag.md](../docs/decisions/0019-a11y-wcag.md).
 
 ## Reading time and dates
 

@@ -147,6 +147,8 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [ ] Review (Caroline): the marker stroke on a phone (drawn by the scroll, whole about a third of the way up the screen)
   - [x] "Ta till exempel undertexter": the text beside the image on a lilac plate, the caption as a label on its edge (decision 0018)
   - [ ] "Ta till exempel undertexter" content in WordPress (Caroline): link all of "CC BY 4.0" in the image's caption to the licence (only "4.0" is linked now)
+  - [x] "WCAG": the levels as rings beside a numbered list, in a tinted band (decision 0019)
+  - [ ] "WCAG" content in WordPress (Caroline): remove the empty paragraph at the end of the `a11y-wcag` group
   - [ ] Discuss: a fade-in for sections as they scroll in (the design's `reveal`)
 - [ ] Prestanda
 - [ ] Frontend lead
