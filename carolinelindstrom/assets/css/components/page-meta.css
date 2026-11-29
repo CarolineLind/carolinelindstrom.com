@@ -40,7 +40,6 @@ Reading time and word count above a page, publish and update dates below it
 
 /* On phones the facts stack, without the dots */
 @media (width <= 720px) {
-
   .page-meta--reading {
     padding-top: var(--space-5);
   }
