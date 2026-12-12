@@ -30,4 +30,4 @@ The two last sections of the page follow the design's board (`Tillganglighet.dc.
 
 **The Spotify players stay 352 px high,** Spotify's full player, closest to the design's media; 152 px is Spotify's compact size for single episodes ([Creating an Embed](https://developer.spotify.com/partner/documentation/embeds/tutorials/creating-an-embed)). It's the `height` in the embed code, so Caroline can change it in WordPress.
 
-**Not verified:** VoiceOver (are the hidden image links really skipped, and is "öppnas i ny flik" read?), iPhone Safari, text zoom 200 % and page zoom 400 %, and the squircle corners outside Chrome. Checked in headless Chrome: both modes at 375 and 1440 px, with and without consent, hover and focus, and the tab order.
+**Tested:** in headless Chrome (both modes at 375 and 1440 px, with and without consent, hover and focus, and the tab order), and by Caroline on 2026-12-12 with her device checklist: iPhone Safari, VoiceOver on macOS and iOS (the hidden image links are skipped, "öppnas i ny flik" is read), text zoom 200 % and page zoom 400 %, the block editor and the copy.
