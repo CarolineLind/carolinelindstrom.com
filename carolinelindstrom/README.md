@@ -69,7 +69,9 @@ carolinelindstrom/
 │   ├── photo-zoom.php        Om mig: the zoom button and dialog for the polaroids
 │   ├── accessibility-page.php Tillgänglighet: Customizer fields for the hero, the orbit's people
 │   ├── accessibility-wcag.php Tillgänglighet: the rings and level dots in "WCAG"
-│   ├── accessibility-result.php Tillgänglighet: the arrow and new tab on the link in "Avslutningsvis"
+│   ├── accessibility-links.php Tillgänglighet: the link with an arrow, "(öppnas i ny flik)", hidden repeated image links
+│   ├── accessibility-result.php Tillgänglighet: the link with an arrow in "Avslutningsvis"
+│   ├── accessibility-cards.php Tillgänglighet: the cards in "Föreläsningar & webbinarier" and "Mina favoriter"
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
@@ -236,10 +238,24 @@ Why it's built this way: [docs/decisions/0020-a11y-case.md](../docs/decisions/00
 The text beside a screenshot on a turned yellow plate, and a link with an arrow at the end. Block editor content, styled by a class:
 
 - **Structure in the editor:** a Group with the class `a11y-result` (Block → Advanced → Additional CSS class, not the HTML anchor) holding a Group with the heading and the paragraphs, then an Image block. The first paragraph is the lead; the rest are muted. Without the inner group, everything stays stacked.
-- **The link with an arrow:** a paragraph that holds nothing but one link. `inc/accessibility-result.php` (a `render_block` filter) gives it the arrow (`aria-hidden`), `target="_blank"` and a hidden "(öppnas i ny flik)". Other links in the text are underlined in the text colour and turn lilac on hover in light mode (yellow in dark).
-- **How it's built:** `components/a11y-result.css`. From 720 px a grid puts the text and the image side by side (1 : 1.3), centred on each other. The plate is built and moves as the one in "Undertexter" (the figure's `::before` in the image's grid cell, the same keyframes). On hover and focus the link's arrow steps up and out and its line grows with it (a clipped `::after`, so nothing is laid out again). The blocks slide in with `components/reveal.css`.
+- **The link with an arrow:** a paragraph that holds nothing but one link. `inc/accessibility-result.php` (a `render_block` filter) makes it the shared link with an arrow (see below). Other links in the text are underlined in the text colour and turn lilac on hover in light mode (yellow in dark).
+- **How it's built:** `components/a11y-result.css`. From 720 px a grid puts the text and the image side by side (1 : 1.3), centred on each other. The plate is built and moves as the one in "Undertexter" (the figure's `::before` in the image's grid cell, the same keyframes). The blocks slide in with `components/reveal.css`.
 
 Why it's built this way: [docs/decisions/0023-a11y-result.md](../docs/decisions/0023-a11y-result.md).
+
+## "Föreläsningar & webbinarier" and "Mina favoriter" (Tillgänglighet)
+
+Cards of block editor content: the talks three side by side on a tinted band, the favourites two by two with their media across the top.
+
+- **Structure in the editor, talks:** a Group with the class `a11y-talks` holding the h2, then one Group with the class `a11y-videocard` per talk: the media (an Image block or an embed), the h3, the organiser, the text, and a Buttons block with one button (or a paragraph with one link).
+- **Structure in the editor, favourites:** a Group with the class `a11y-favs` holding the h2, the intro, then one Group per favourite: the media (a screenshot, or a Custom HTML block with nothing but the `<iframe>`), the h3, the tag ("Podd"), the source, and a button or a paragraph with one link. A stray `</div>` in a Custom HTML block breaks the card, and the block editor doesn't show it: look in the Code editor (Cmd + Shift + Option + M).
+- **The order:** write the organiser and the tag after the heading; CSS shows them above it (flex `order`), so heading navigation reads them.
+- **What the theme adds** (`inc/accessibility-cards.php`, a `render_block` filter, using `inc/accessibility-links.php`): the buttons become the link with an arrow; an image link to the same address as another link in the section gets `tabindex="-1"` and `aria-hidden="true"` (the address compared without `www.`, a trailing slash, `si` and `utm_*`); every other link that opens a new tab gets a hidden "(öppnas i ny flik)".
+- **How it's built:** `components/a11y-talks.css` and `components/a11y-favs.css`. The cards' colours go by order (yellow, lilac, sky, with `:nth-child(… of …)`), set as custom properties on each card from the tokens. Light mode fills the labels with the pastel; dark mode writes them in the card's colour. On hover, and while the card's link has focus (`:has(:focus-visible)`), the talk's media or the whole favourite card lifts and turns a little, with motion on. The favourites' media is square and the card clips it; a Spotify player rounds its own top corners, and its frame cuts off the player's last 12 px, where Spotify paints its own rounded corners. Both sections slide in with `components/reveal.css`.
+
+**The link with an arrow** (`components/a11y-more.css`, shared by the sections above): a paragraph with the class `a11y-more`, made by `clind_a11y_more_paragraphs()` or `clind_a11y_more_buttons()`. The link opens a new tab and says so; the last word and the arrow are kept together, so the arrow follows the text when it wraps. Its line is `--color-a11y-more-line`, yellow unless a card sets its own. On hover and focus the arrow steps up and out and the line grows with it (a clipped `::after`, so nothing is laid out again).
+
+Why it's built this way: [docs/decisions/0024-a11y-cards.md](../docs/decisions/0024-a11y-cards.md).
 
 ## Reading time and dates
 

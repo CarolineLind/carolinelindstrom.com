@@ -1,0 +1,211 @@
+/* --------------------------------------------------
+ * ------------------- A11Y TALKS -------------------
+ * -------------------------------------------------- */
+
+/*
+"Föreläsningar & webbinarier" on "Tillgänglighet", as in the design: a tinted
+band with three cards side by side. Block editor content in a group with the
+class a11y-talks (Block → Advanced → Additional CSS class): the h2, then one
+group with the class a11y-videocard per talk, holding the media (an image or
+an embed), the h3, the organiser, the text and a button or a paragraph with
+one link. The organiser comes after the heading, so heading navigation
+reads it, and is shown above it. The button becomes the link with an arrow
+(inc/accessibility-cards.php, a11y-more.css).
+Decision: docs/decisions/0024-a11y-cards.md.
+*/
+
+/* ---------------------- BAND ---------------------- */
+
+/* The band reaches the window's edges, as "WCAG" (a11y-wcag.css) */
+.entry-content > .a11y-talks {
+  max-width: none;
+  margin-block: var(--section-space);
+  padding-block: var(--section-space);
+  background-color: var(--color-a11y-talks-band);
+  box-shadow: 0 0 0 100vmax var(--color-a11y-talks-band);
+  clip-path: inset(0 -100vmax);
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+/* One card a row on phones, two from 720 px, three from 1000 px, the heading above them */
+.a11y-talks > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-9) var(--space-6);
+}
+
+.a11y-talks > .wp-block-group__inner-container > * {
+  max-width: none;
+  margin: 0;
+}
+
+.a11y-talks > .wp-block-group__inner-container > h2 {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 720px) {
+  .a11y-talks > .wp-block-group__inner-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1000px) {
+  .a11y-talks > .wp-block-group__inner-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------- CARD ---------------------- */
+
+/* The cards' colours by order: yellow, lilac, sky, as in the design */
+.a11y-videocard {
+  --a11y-card-color: var(--color-a11y-card-1);
+  --a11y-card-line: var(--color-a11y-card-line-1);
+  --a11y-card-label-bg: var(--color-a11y-card-label-bg-1);
+  --a11y-card-label: var(--color-a11y-card-label-1);
+  --color-a11y-more-line: var(--a11y-card-line);
+}
+
+.a11y-videocard:nth-child(3n + 2 of .a11y-videocard) {
+  --a11y-card-color: var(--color-a11y-card-2);
+  --a11y-card-line: var(--color-a11y-card-line-2);
+  --a11y-card-label-bg: var(--color-a11y-card-label-bg-2);
+  --a11y-card-label: var(--color-a11y-card-label-2);
+}
+
+.a11y-videocard:nth-child(3n of .a11y-videocard) {
+  --a11y-card-color: var(--color-a11y-card-3);
+  --a11y-card-line: var(--color-a11y-card-line-3);
+  --a11y-card-label-bg: var(--color-a11y-card-label-bg-3);
+  --a11y-card-label: var(--color-a11y-card-label-3);
+}
+
+.a11y-videocard > .wp-block-group__inner-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.a11y-videocard > .wp-block-group__inner-container > * {
+  order: 1;
+  max-width: none;
+  margin: 0;
+}
+
+/* The media first, then the organiser above the heading */
+.a11y-videocard > .wp-block-group__inner-container > :first-child {
+  order: -2;
+  margin-bottom: var(--space-2);
+  transition: transform var(--dur-slide) var(--ease-spring);
+}
+
+.a11y-videocard p {
+  color: var(--color-muted);
+}
+
+/*
+The organiser: text in the card's colour in dark mode, a label filled with
+the card's pastel in light mode (tokens.css)
+*/
+.a11y-videocard > .wp-block-group__inner-container > h3 + p {
+  order: -1;
+  align-self: flex-start;
+  padding: var(--a11y-talk-org-pad);
+  border-radius: var(--radius-pill);
+  background: var(--a11y-card-label-bg);
+  color: var(--a11y-card-label);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.a11y-videocard h3 {
+  font-size: var(--fs-a11y-card-title);
+  line-height: var(--lh-snug);
+}
+
+/* The link at the bottom, so the links line up when the texts differ */
+.a11y-videocard > .wp-block-group__inner-container > .a11y-more {
+  margin-top: auto;
+}
+
+/* --------------------- MEDIA ---------------------- */
+
+/*
+Images and embeds 16:9 with the design's rounded corners, so the cards line
+up: the YouTube player is 16:9, and the screenshots are cut to it
+*/
+.a11y-videocard :is(.wp-block-image, .embed-consent) {
+  overflow: clip;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-a11y-card);
+  background: var(--color-surface);
+}
+
+.a11y-videocard .wp-block-image a {
+  display: block;
+}
+
+.a11y-videocard .wp-block-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/*
+The card that stands in for a held-back video, as high as the video. It may
+grow past 16:9 when its words need more room (min-height: auto lets it)
+*/
+.a11y-videocard .embed-consent__fallback {
+  min-height: auto;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: 0;
+}
+
+.a11y-videocard .embed-consent iframe {
+  display: block;
+}
+
+/*
+Links in the text (after the image links, which are blocks): underlined in
+the card's line colour in dark mode, as the design, and in the text colour
+in light mode (Caroline's call)
+*/
+.a11y-videocard > .wp-block-group__inner-container > p:not(.a11y-more) a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-a11y-card-text-line, var(--a11y-card-line));
+  text-decoration-thickness: var(--a11y-card-link-line);
+  text-underline-offset: var(--a11y-card-link-offset);
+}
+
+/*
+On hover and focus the text and its line turn lilac in light mode, yellow in
+dark, as the links in "Avslutningsvis" (same token, a11y-result.css)
+*/
+.a11y-videocard > .wp-block-group__inner-container > p:not(.a11y-more) a:is(:hover, :focus-visible) {
+  color: var(--color-a11y-result-link-hover);
+  text-decoration-color: currentcolor;
+}
+
+@supports (corner-shape: squircle) {
+  .a11y-videocard :is(.wp-block-image, .embed-consent) {
+    border-radius: var(--radius-a11y-card-squircle);
+    corner-shape: squircle;
+  }
+}
+
+/*
+On hover, and while the card's link has focus, the media lifts and turns a
+little with a spring, as in the design (the transition is set under CARD).
+Only with motion on: utilities.css stops the transition, and the lift is
+left out
+*/
+html[data-motion="on"] .a11y-videocard:is(:hover, :has(:focus-visible)) > .wp-block-group__inner-container > :first-child {
+  transform: translateY(calc(-1 * var(--a11y-card-lift))) rotate(var(--a11y-talk-turn));
+}

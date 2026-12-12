@@ -8,7 +8,7 @@ screenshot of FunkaMera on a turned yellow plate, and a link with an arrow
 at the end. Block editor content in a group with the class a11y-result
 (Block → Advanced → Additional CSS class) holding two blocks: a group with
 the heading and the paragraphs, then an image block. The first paragraph is
-the lead, the rest are muted. The link's arrow: inc/accessibility-result.php.
+the lead, the rest are muted. The link's arrow: inc/accessibility-links.php, a11y-more.css.
 The blocks slide in as they scroll in (reveal.css).
 Decision: docs/decisions/0023-a11y-result.md.
 */
@@ -65,70 +65,23 @@ own: loose blocks stay stacked rather than spill into the image's column
   font-size: var(--fs-lead);
 }
 
-.a11y-result h2 + p ~ p:not(.a11y-result__more) {
+.a11y-result h2 + p ~ p:not(.a11y-more) {
   color: var(--color-muted);
 }
 
 /* ---------------------- LINK ---------------------- */
 
 /*
-"Besök funkamera.se": bold, with a thick yellow line and an arrow, as the
-design. The arrow says it's a link, so the line is free to be the design's
-yellow (Caroline's call). At least 44 px high to tap. On hover and focus the
-arrow steps up and out and the line grows with it: drawn --link-step longer
-than the text with that end clipped off (as "Läs vidare"), so nothing is laid
-out again
-*/
-.a11y-result__more a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap-min);
-  color: var(--color-text);
-  font-weight: var(--fw-bold);
-  text-decoration: none;
-}
-
-.a11y-result__more a::after {
-  position: absolute;
-  right: calc(var(--link-step) * -1);
-  bottom: 0;
-  left: 0;
-  border-bottom: var(--a11y-case-link-line) solid var(--color-a11y-result-line);
-  clip-path: inset(0 var(--link-step) 0 0);
-  content: "";
-  transition: clip-path var(--dur-fast) var(--ease-out);
-}
-
-.a11y-result__arrow {
-  flex: none;
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.a11y-result__more a:is(:hover, :focus-visible) {
-  color: var(--color-text);
-}
-
-.a11y-result__more a:is(:hover, :focus-visible)::after {
-  clip-path: inset(0);
-}
-
-.a11y-result__more a:is(:hover, :focus-visible) .a11y-result__arrow {
-  transform: translate(var(--link-step), calc(-1 * var(--link-step) / 2));
-}
-
-/*
-Other links, in the text: underlined in the text colour (Caroline's call), as thick
+"Besök funkamera.se" is the link with an arrow (a11y-more.css). Other links, in the text: underlined in the text colour (Caroline's call), as thick
 as the case's lilac lines. After the link above, which it never matches
 */
-.a11y-result p:not(.a11y-result__more) a {
+.a11y-result p:not(.a11y-more) a {
   text-decoration-color: currentcolor;
   text-decoration-thickness: var(--a11y-case-link-line);
 }
 
 /* On hover and focus the text and its line turn lilac in light mode, yellow in dark (the page's accent) */
-.a11y-result p:not(.a11y-result__more) a:is(:hover, :focus-visible) {
+.a11y-result p:not(.a11y-more) a:is(:hover, :focus-visible) {
   color: var(--color-a11y-result-link-hover);
 }
 

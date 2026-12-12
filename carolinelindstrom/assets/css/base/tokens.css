@@ -611,14 +611,68 @@ Breakpoints (media queries can't read variables):
   /*
   "Avslutningsvis" on "Tillgänglighet" (components/a11y-result.css): the
   yellow plate behind the screenshot (the design's yellow in both modes), how
-  far it sticks out and turns, the link's yellow line (darker in light mode),
-  and the text links' colour on hover (the page's accent; lilac in light mode)
+  far it sticks out and turns, and the text links' colour on hover (the
+  page's accent; lilac in light mode)
   */
   --color-a11y-result-plate: var(--color-yellow);
   --a11y-result-plate: var(--space-4);
   --a11y-result-plate-turn: 2deg;
-  --color-a11y-result-line: var(--color-ring-yellow);
   --color-a11y-result-link-hover: var(--color-accent-text);
+
+  /*
+  The link with an arrow on "Tillgänglighet" (components/a11y-more.css): its
+  yellow line (darker in light mode), and how far the arrow sits below the
+  text's baseline, centred on the letters
+  */
+  --color-a11y-more-line: var(--color-ring-yellow);
+  --a11y-more-arrow-drop: -.1em;
+
+  /*
+  The cards in "Föreläsningar & webbinarier" and "Mina favoriter" on
+  "Tillgänglighet" (components/a11y-talks.css, a11y-favs.css): the tinted
+  band behind the talks, the cards' three colours by order (for text: the
+  design's pastels in dark mode, darker inks in light mode, all above 4.5:1
+  on the band and the cards; the pastels fill the light-mode labels), how
+  far a card lifts and turns on hover, the media's squircle corners, how
+  much of a Spotify player's bottom is cut off (its own 12 px rounded
+  corners), the favourites' tag ring, the titles' size and the text links'
+  underline
+  */
+  --color-a11y-talks-band: var(--color-bg-tint);
+  --color-a11y-card-1: var(--color-yellow);
+  --color-a11y-card-2: var(--color-lilac);
+  --color-a11y-card-3: var(--color-sky);
+  --color-a11y-card-panel-1: var(--color-yellow);
+  --color-a11y-card-panel-2: var(--color-lilac);
+  --color-a11y-card-panel-3: var(--color-sky);
+  --a11y-card-lift: 6px;
+  --a11y-talk-turn: -1deg;
+  --a11y-fav-turn: -.6deg;
+  --a11y-card-shadow: 0 22px 40px -26px rgb(0 0 0 / 70%);
+  --radius-a11y-card: var(--radius-lg);
+  --radius-a11y-card-squircle: 35px;
+  --a11y-fav-player-bleed: var(--radius-md);
+  --a11y-fav-tag-ring: 1.5px;
+  --fs-a11y-card-title: 24px;
+
+  /*
+  The cards' labels (the talks' organiser, the favourites' tag) and lines.
+  Dark mode: the label is text in the card's colour (the favourites' tag in
+  a ring of it), and the lines are the card's colour. Light mode (below)
+  fills the label instead
+  */
+  --color-a11y-card-line-1: var(--color-a11y-card-1);
+  --color-a11y-card-line-2: var(--color-a11y-card-2);
+  --color-a11y-card-line-3: var(--color-a11y-card-3);
+  --color-a11y-card-label-bg-1: transparent;
+  --color-a11y-card-label-bg-2: transparent;
+  --color-a11y-card-label-bg-3: transparent;
+  --color-a11y-card-label-1: var(--color-a11y-card-1);
+  --color-a11y-card-label-2: var(--color-a11y-card-2);
+  --color-a11y-card-label-3: var(--color-a11y-card-3);
+  --a11y-talk-org-pad: 0;
+  --a11y-card-link-line: 2px;
+  --a11y-card-link-offset: 3px;
 
   /*
   Code in a case (components/a11y-code.css): a dark panel in both modes, as
@@ -872,6 +926,41 @@ selectors that name it untouched, so it doesn't affect the site.
 
   /* "Avslutningsvis": text links turn the design's lilac on hover, 4.9:1 on white (the text colour alone shows no change) */
   --color-a11y-result-link-hover: var(--color-ink-lilac);
+
+  /*
+  The cards' text colours: the design's light-mode inks, darker where they
+  were too faint (yellow #8A6A00 4.8:1 and lilac 4.65:1 on the band, blue
+  #1F5F9E 6.2:1; the design's #2F7FC8 is 4:1). A softer shadow
+  */
+  --color-a11y-card-1: #8A6A00;
+  --color-a11y-card-2: var(--color-ink-lilac);
+  --color-a11y-card-3: #1F5F9E;
+  --a11y-card-shadow: 0 22px 40px -26px rgb(27 25 48 / 35%);
+
+  /*
+  The design's light mode (2026-12-12): no dark yellow. The labels are
+  filled with the card's pastel, with dark letters (11.8:1 or more), the
+  tag loses its ring, and the lines are clear colours: a bright yellow, the
+  lilac and the blue
+  */
+  --color-a11y-card-line-1: #FFD233;
+  --color-a11y-card-line-2: var(--color-ink-lilac);
+  --color-a11y-card-line-3: var(--color-ink-sky);
+  --color-a11y-card-label-bg-1: var(--color-a11y-card-panel-1);
+  --color-a11y-card-label-bg-2: var(--color-a11y-card-panel-2);
+  --color-a11y-card-label-bg-3: var(--color-a11y-card-panel-3);
+  --color-a11y-card-label-1: #15131F;
+  --color-a11y-card-label-2: #15131F;
+  --color-a11y-card-label-3: #15131F;
+  --a11y-talk-org-pad: var(--space-1) var(--space-3);
+  --a11y-fav-tag-ring: 0;
+
+  /*
+  Links in the cards' text: underlined in the text colour (Caroline's call,
+  as "Avslutningsvis"). Dark mode has no such token and keeps the card's line
+  colour (the fallback in a11y-talks.css)
+  */
+  --color-a11y-card-text-line: var(--color-text);
 
   /* Ticks and crosses in a case: white on the darker lilac, as in the design */
   --a11y-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");

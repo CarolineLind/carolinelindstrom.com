@@ -162,6 +162,10 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [ ] Discuss: a transition on the window's width when the slider moves (left out for now, decision 0022)
   - [x] "Avslutningsvis": the text beside a screenshot on a yellow plate, a link with an arrow that opens in a new tab (decision 0023)
   - [x] Review (Caroline): "Avslutningsvis" with VoiceOver (is "öppnas i ny flik" read after "Besök funkamera.se"?) and on a phone
+  - [x] "Föreläsningar & webbinarier" and "Mina favoriter": cards with a shared link with an arrow, hidden repeated image links, "(öppnas i ny flik)" on new-tab links (decision 0024)
+  - [ ] "Mina favoriter" content in WordPress (Caroline): "Accessiblity" → "Accessibility" in the second podcast's title
+  - [ ] "Föreläsningar & webbinarier" content in WordPress (Caroline): the link "Askås " has a space inside it (the underline runs past the word)
+  - [ ] Review (Caroline): the cards with VoiceOver (are the hidden image links skipped, and is "öppnas i ny flik" read?) and on a phone
   - [ ] Discuss: a fade-in for sections as they scroll in (the design's `reveal`)
 - [ ] Prestanda
 - [ ] Frontend lead

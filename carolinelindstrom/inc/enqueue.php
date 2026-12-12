@@ -62,6 +62,9 @@ function clind_enqueue_styles() {
 		'cl-a11y-zoom'   => 'assets/css/components/a11y-zoom.css',
 		'cl-a11y-zoom-w' => 'assets/css/components/a11y-zoom-window.css',
 		'cl-a11y-result' => 'assets/css/components/a11y-result.css',
+		'cl-a11y-more'   => 'assets/css/components/a11y-more.css',
+		'cl-a11y-talks'  => 'assets/css/components/a11y-talks.css',
+		'cl-a11y-favs'   => 'assets/css/components/a11y-favs.css',
 		'cl-reveal'      => 'assets/css/components/reveal.css',
 	);
 

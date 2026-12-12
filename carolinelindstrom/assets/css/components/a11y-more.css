@@ -1,0 +1,72 @@
+/* --------------------------------------------------
+ * ------------------- A11Y MORE --------------------
+ * -------------------------------------------------- */
+
+/*
+The design's link with an arrow on "Tillgänglighet": "Besök funkamera.se" in
+"Avslutningsvis" and the cards' links in "Föreläsningar & webbinarier" and
+"Mina favoriter". A paragraph with the class a11y-more and the link inside,
+made from the editor's content by inc/accessibility-links.php.
+Bold, with a thick line and an arrow, as the design. The arrow says it's a
+link, so the line is free to be a pastel (Caroline's call, decision 0023):
+--color-a11y-more-line, yellow unless a card sets its own colour. At least
+44 px high to tap. On hover and focus the arrow steps up and out and the line
+grows with it: drawn --link-step longer than the text with that end clipped
+off (as "Läs vidare"), so nothing is laid out again
+*/
+
+/*
+An inline block, not flex, so the arrow follows the last word when the text
+wraps on a phone. Padding centres one line in the 44 px; the fallback
+without the lh unit keeps the height and puts the text a little higher
+*/
+.a11y-more a {
+  position: relative;
+  display: inline-block;
+  min-height: var(--tap-min);
+  padding-block: var(--space-2);
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+@supports (padding: 1lh) {
+  .a11y-more a {
+    padding-block: max(0px, (var(--tap-min) - 1lh) / 2);
+  }
+}
+
+/* The last word, the hidden text and the arrow never break apart */
+.a11y-more__end {
+  white-space: nowrap;
+}
+
+.a11y-more a::after {
+  position: absolute;
+  right: calc(var(--link-step) * -1);
+  bottom: 0;
+  left: 0;
+  border-bottom: var(--a11y-case-link-line) solid var(--color-a11y-more-line);
+  clip-path: inset(0 var(--link-step) 0 0);
+  content: "";
+  transition: clip-path var(--dur-fast) var(--ease-out);
+}
+
+.a11y-more__arrow {
+  display: inline-block;
+  margin-left: var(--space-2);
+  vertical-align: var(--a11y-more-arrow-drop);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.a11y-more a:is(:hover, :focus-visible) {
+  color: var(--color-text);
+}
+
+.a11y-more a:is(:hover, :focus-visible)::after {
+  clip-path: inset(0);
+}
+
+.a11y-more a:is(:hover, :focus-visible) .a11y-more__arrow {
+  transform: translate(var(--link-step), calc(-1 * var(--link-step) / 2));
+}

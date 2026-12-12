@@ -16,7 +16,7 @@
 
 **"Besök funkamera.se" keeps the design's yellow line** (Caroline's call), although it is faint on white. The line isn't what makes it a link: it stands alone, in bold, with an arrow. The line is `--color-ring-yellow`, a darker yellow in light mode.
 
-**The link opens in a new tab** (Caroline's call), and says so to screen readers with a hidden "(öppnas i ny flik)", as the embeds' links do. W3C lists such a warning as an advisory technique ([G201](https://www.w3.org/WAI/WCAG22/Techniques/general/G201)), not a requirement. The arrow points up and to the right, a common sign of a link that leaves the site. The theme adds the target, the text and the arrow (`inc/accessibility-result.php`), so Caroline only writes the link.
+**The link opens in a new tab** (Caroline's call), and says so to screen readers with a hidden "(öppnas i ny flik)", as the embeds' links do. W3C lists such a warning as an advisory technique ([G201](https://www.w3.org/WAI/WCAG22/Techniques/general/G201)), not a requirement. The arrow points up and to the right, a common sign of a link that leaves the site. The theme adds the target, the text and the arrow (`inc/accessibility-result.php`, with the helpers shared with 0024 in `inc/accessibility-links.php`), so Caroline only writes the link.
 
 **The plate moves as the one in "Undertexter"** (Caroline's call): it slides out from behind the image as it scrolls in, with motion on, and straightens up on hover. Same keyframes, with this plate's sizes.
 
