@@ -223,6 +223,12 @@ Breakpoints (media queries can't read variables):
   --radius-xl: 28px;
   --radius-pill: 999px;
 
+  /*
+  An embedded player's corners where squircles work (the footer's Spotify
+  player): round enough to cover Spotify's own 12 px rounding inside it
+  */
+  --radius-player-squircle: 35px;
+
   /* Borders and focus */
   --border-width: 1px;
   --focus-width: 3px;

@@ -182,3 +182,15 @@ letter span, each letter's ring painted over the edge of the letter before it.
   border: 0;
   border-radius: var(--radius-md);
 }
+
+/*
+Squircle corners where supported, as the rest of the site, on the player and
+the card that stands in for it. On the iframe itself: Chrome doesn't clip an
+iframe to its parent's squircle
+*/
+@supports (corner-shape: squircle) {
+  .contact__music :is(iframe, .embed-consent__fallback) {
+    border-radius: var(--radius-player-squircle);
+    corner-shape: squircle;
+  }
+}
