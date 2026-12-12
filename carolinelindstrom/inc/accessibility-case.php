@@ -12,7 +12,9 @@ is rendered the theme adds:
 the class a11y-code (SCREEN READER),
 - the parts of a key list: a list whose items start with <kbd> keys, a line
 break, then what the keys do. Each key gets the design's look: a symbol on
-the cap and its name below (KEYS).
+the cap and its name below (KEYS),
+- a span around the content of every item in other lists, so the item's
+tick and text stay two grid cells whatever the text holds (RENDER).
 Styles: components/a11y-code.css, components/a11y-keys.css. The keys become
 buttons in assets/js/a11y-keys.js. Decision: docs/decisions/0021-a11y-code-and-keys.md.
 */
@@ -232,6 +234,19 @@ function clind_case_render_group( $html, $block ) {
 		'#(<pre\b[^>]*\bwp-block-code\b[^>]*>\s*<code\b[^>]*>)(.*?)(</code>\s*</pre>)#is',
 		function ( $m ) {
 			return $m[1] . clind_case_highlight( $m[2] ) . $m[3];
+		},
+		$html
+	);
+
+	/*
+	Every other list: each item's content in one span, so the item's grid
+	(the tick, then the text, a11y-keys.css) has two cells even when the
+	text holds inline code or a link
+	*/
+	$html = preg_replace_callback(
+		'#<ul\b(?![^>]*\ba11y-keys\b)[^>]*>(?!\s*<li\b[^>]*>\s*<kbd\b).*?</ul>#is',
+		function ( $ul ) {
+			return preg_replace( '#(<li\b[^>]*>)(.*?)(</li>)#is', '$1<span class="a11y-case__item">$2</span>$3', $ul[0] );
 		},
 		$html
 	);

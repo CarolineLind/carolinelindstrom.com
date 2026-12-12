@@ -27,3 +27,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0019](0019-a11y-wcag.md) | "Tillgänglighet": "WCAG" with the levels as rings | 2026-11-29 |
 | [0020](0020-a11y-case.md) | "Tillgänglighet": the case sections, starting with "Askås standardmall" | 2026-11-29 |
 | [0021](0021-a11y-code-and-keys.md) | "Tillgänglighet": "HTML-semantik" and "Navigera med tangenterna" | 2026-11-29 |
+| [0022](0022-a11y-zoom.md) | "Tillgänglighet": the zoom test in "Zoomtestning" | 2026-12-12 |

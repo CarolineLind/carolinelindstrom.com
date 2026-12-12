@@ -156,7 +156,11 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] "Navigera med tangenterna": keys as clickable keys that say "Klick!", ticks on the list (decision 0021)
   - [ ] "Navigera med tangenterna" content in WordPress (Caroline): the class `a11y-crosses` on the list after "I Askås butiker …" (crosses instead of ticks, as in the design)
   - [ ] Review (Caroline): the "Klick!" keys with VoiceOver (is "Klick!" read out?) and on a phone
-  - [ ] Case sections "Zoomtestning" and "Avslutningsvis": each one's own parts
+  - [x] "Zoomtestning": the zoom test with sliders, a shortcode `[a11y-zoomtest]` (decision 0022)
+  - [x] Ticked lists in a case keep their layout when an item holds inline code or a link
+  - [ ] Review (Caroline): the zoom test on a phone (the window sticking above the sliders; on a small phone the start's example page scrolls a little), in Safari and Firefox, and with VoiceOver (are the values read as "113 %"?)
+  - [ ] Discuss: a transition on the window's width when the slider moves (left out for now, decision 0022)
+  - [ ] Case section "Avslutningsvis": its own parts
   - [ ] Discuss: a fade-in for sections as they scroll in (the design's `reveal`)
 - [ ] Prestanda
 - [ ] Frontend lead

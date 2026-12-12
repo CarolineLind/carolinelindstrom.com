@@ -1,0 +1,134 @@
+/* --------------------------------------------------
+ * ---------------- A11Y ZOOM WINDOW ----------------
+ * -------------------------------------------------- */
+
+/*
+The zoom test's small browser window and the example page in it
+([a11y-zoomtest], template-parts/accessibility/zoom.php): a white web page
+in both modes, as in the design. Its width, scale, text size, letter
+spacing and line height come from custom properties on .a11y-zoom, set by
+the sliders (assets/js/a11y-zoom.js). The panel and the sliders:
+a11y-zoom.css. Decision: docs/decisions/0022-a11y-zoom.md.
+*/
+
+/* --------------------- WINDOW --------------------- */
+
+/*
+As wide as the slider says. Wider than its room, it shrinks as a whole,
+text included, like a miniature of a wider screen (the script sets the
+scale; zoom, unlike transform, also shrinks the room it takes up). Without
+the script it simply fits
+*/
+.a11y-zoom__window {
+  width: var(--a11y-zoom-vw);
+  overflow: clip;
+  border: 2px solid var(--color-a11y-zoom-border);
+  border-radius: var(--radius-a11y-zoom-window);
+  background: var(--color-a11y-zoom-page);
+  color: var(--color-a11y-zoom-page-text);
+  box-shadow: var(--a11y-zoom-shadow);
+  zoom: var(--a11y-zoom-scale);
+}
+
+.a11y-zoom__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-a11y-zoom-page-line);
+  background: var(--color-a11y-zoom-bar);
+}
+
+.a11y-zoom__bar i {
+  width: var(--a11y-zoom-dot);
+  height: var(--a11y-zoom-dot);
+  border-radius: 50%;
+  background: var(--color-a11y-zoom-dot);
+}
+
+.a11y-zoom__url {
+  flex: 1;
+  max-width: var(--a11y-zoom-url-max);
+  margin-left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-a11y-zoom-page);
+  font-family: var(--font-mono);
+  font-size: var(--fs-a11y-zoom-url);
+  color: var(--color-a11y-zoom-url);
+}
+
+/* ------------------ EXAMPLE PAGE ------------------ */
+
+/* Everything inside in em, so it all follows the text size, as a well-built page would */
+.a11y-zoom__page {
+  display: flex;
+  flex-direction: column;
+  gap: .9em;
+  padding: 1.25em;
+  font-size: var(--a11y-zoom-fs);
+  letter-spacing: var(--a11y-zoom-ls);
+  line-height: var(--a11y-zoom-lh);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.a11y-zoom__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6em;
+  padding-bottom: .9em;
+  border-bottom: var(--border-width) solid var(--color-a11y-zoom-page-line);
+}
+
+.a11y-zoom__logo {
+  font-family: var(--font-mono);
+  font-size: 1.2em;
+  font-weight: var(--fw-semibold);
+  color: var(--color-a11y-zoom-logo);
+}
+
+.a11y-zoom__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .35em .8em;
+  border: 2px solid var(--color-a11y-zoom-page-text);
+  border-radius: .6em;
+  font-size: .9em;
+  font-weight: var(--fw-bold);
+}
+
+.a11y-zoom__menu svg {
+  width: 1em;
+  height: 1em;
+}
+
+.a11y-zoom__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7em;
+  font-weight: var(--fw-display);
+  line-height: calc(var(--a11y-zoom-lh) * .8);
+}
+
+.a11y-zoom__text {
+  margin: 0;
+  color: var(--color-a11y-zoom-page-muted);
+}
+
+.a11y-zoom__button {
+  align-self: flex-start;
+  padding: .55em 1.1em;
+  border-radius: .6em;
+  background: var(--color-a11y-zoom-button);
+  color: var(--color-a11y-zoom-button-text);
+  font-weight: var(--fw-bold);
+}
+
+/* Without the script the window simply fits its room */
+html:not(.js) .a11y-zoom__window {
+  max-width: 100%;
+}

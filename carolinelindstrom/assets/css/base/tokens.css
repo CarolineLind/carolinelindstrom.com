@@ -661,6 +661,45 @@ Breakpoints (media queries can't read variables):
   --a11y-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315131F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
   --a11y-cross-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315131F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
 
+  /*
+  The zoom test in a case (components/a11y-zoom.css, a11y-zoom-window.css):
+  its panel, the controls' column, the sizes when stacked (smaller, as the
+  design's phone layout), how high the sticking window may be on screen,
+  the window's shadow and corners, and the example page
+  inside it, a white web page in both modes, as in the design (its text
+  all above 4.5:1 on white). The slider values' colour (sky, a darker blue
+  in light mode)
+  */
+  --color-a11y-zoom-bg: var(--color-surface);
+  --color-a11y-zoom-border: var(--color-border);
+  --color-a11y-zoom-value: var(--color-sky);
+  --color-a11y-zoom-range: var(--color-ring-lilac);
+  --a11y-zoom-shadow: 0 18px 40px -24px rgb(0 0 0 / 60%);
+  --a11y-zoom-controls: 250px;
+  --a11y-zoom-stage-min: 470px;
+  --radius-a11y-zoom-window: 14px;
+  --radius-a11y-zoom-squircle: 38px;
+  --radius-a11y-zoom-window-squircle: 22px;
+  --fs-a11y-zoom-title: 22px;
+  --fs-a11y-zoom-title-small: 19px;
+  --fs-a11y-zoom-hint-small: 12px;
+  --a11y-zoom-window-max: 45svh;
+  --fs-a11y-zoom-label: 15px;
+  --fs-a11y-zoom-url: 11px;
+  --lh-a11y-zoom-hint: 1.45;
+  --a11y-zoom-dot: 9px;
+  --a11y-zoom-url-max: 220px;
+  --color-a11y-zoom-page: #FFF;
+  --color-a11y-zoom-page-text: #1B1930;
+  --color-a11y-zoom-page-muted: #3A3752;
+  --color-a11y-zoom-page-line: #DAD7E8;
+  --color-a11y-zoom-bar: #ECEAF5;
+  --color-a11y-zoom-dot: #C9C5DD;
+  --color-a11y-zoom-url: #55526B;
+  --color-a11y-zoom-logo: #6A60D6;
+  --color-a11y-zoom-button: #FFE486;
+  --color-a11y-zoom-button-text: #15131F;
+
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
   --reveal-distance: 32px;
 
@@ -816,6 +855,12 @@ selectors that name it untouched, so it doesn't affect the site.
   /* Ticks and crosses in a case: white on the darker lilac, as in the design */
   --a11y-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
   --a11y-cross-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+
+  /* The zoom test: a pale lilac panel, a darker blue for the values, a lighter shadow (the design's light mode) */
+  --color-a11y-zoom-bg: #F1EFFD;
+  --color-a11y-zoom-border: #DCDAFB;
+  --color-a11y-zoom-value: #1F5F9E;
+  --a11y-zoom-shadow: 0 18px 40px -26px rgb(27 25 48 / 35%);
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);
