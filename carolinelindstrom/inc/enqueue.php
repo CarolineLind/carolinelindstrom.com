@@ -61,6 +61,7 @@ function clind_enqueue_styles() {
 		'cl-a11y-keys'   => 'assets/css/components/a11y-keys.css',
 		'cl-a11y-zoom'   => 'assets/css/components/a11y-zoom.css',
 		'cl-a11y-zoom-w' => 'assets/css/components/a11y-zoom-window.css',
+		'cl-a11y-result' => 'assets/css/components/a11y-result.css',
 		'cl-reveal'      => 'assets/css/components/reveal.css',
 	);
 

@@ -603,6 +603,18 @@ Breakpoints (media queries can't read variables):
   --a11y-case-sticky-gap: var(--space-7);
 
   /*
+  "Avslutningsvis" on "Tillgänglighet" (components/a11y-result.css): the
+  yellow plate behind the screenshot (the design's yellow in both modes), how
+  far it sticks out and turns, the link's yellow line (darker in light mode),
+  and the text links' colour on hover (the page's accent; lilac in light mode)
+  */
+  --color-a11y-result-plate: var(--color-yellow);
+  --a11y-result-plate: var(--space-4);
+  --a11y-result-plate-turn: 2deg;
+  --color-a11y-result-line: var(--color-ring-yellow);
+  --color-a11y-result-link-hover: var(--color-accent-text);
+
+  /*
   Code in a case (components/a11y-code.css): a dark panel in both modes, as
   in the design, so the syntax colours keep their contrast (all above 9:1 on
   the panel). The head's line, the pills and bubbles (lilac before, yellow
@@ -851,6 +863,9 @@ selectors that name it untouched, so it doesn't affect the site.
   /* "Ta till exempel undertexter": the bold word in the text colour on the design's pastel marker */
   --color-a11y-sub-word: var(--color-text);
   --color-a11y-sub-mark: #FFE486;
+
+  /* "Avslutningsvis": text links turn the design's lilac on hover, 4.9:1 on white (the text colour alone shows no change) */
+  --color-a11y-result-link-hover: var(--color-ink-lilac);
 
   /* Ticks and crosses in a case: white on the darker lilac, as in the design */
   --a11y-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");

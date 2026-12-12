@@ -69,6 +69,7 @@ carolinelindstrom/
 │   ├── photo-zoom.php        Om mig: the zoom button and dialog for the polaroids
 │   ├── accessibility-page.php Tillgänglighet: Customizer fields for the hero, the orbit's people
 │   ├── accessibility-wcag.php Tillgänglighet: the rings and level dots in "WCAG"
+│   ├── accessibility-result.php Tillgänglighet: the arrow and new tab on the link in "Avslutningsvis"
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
@@ -229,6 +230,16 @@ Why it's built this way: [docs/decisions/0019-a11y-wcag.md](../docs/decisions/00
 - **Zoom test** ("Zoomtestning"): a Shortcode block with `[a11y-zoomtest]` (`inc/accessibility-zoom.php`, markup in `template-parts/accessibility/zoom.php`). Sliders for the window's width (240–560 px), the text size, the letter spacing and the line height set custom properties on `.a11y-zoom` (`assets/js/a11y-zoom.js`, loaded only where the shortcode is); the example page inside is built in `em`, so everything follows the text size. The window starts as wide as there is room for. Made wider than its room, it shrinks as a whole with the CSS `zoom` property (`--a11y-zoom-scale`), like a miniature of a wider screen. The sliders sit beside the window when the panel is at least 700 px wide (a container query). Below that the window comes first and sticks below the header while the sliders scroll past, in windows at least 600 px tall; the sliders' `scroll-margin-top` (the window's height, `--a11y-zoom-stage-height` from the script) keeps focus clear of it. Without JavaScript only the example page shows. Change the sliders' ranges and hints in `clind_zoom_fields()`. Styles: `components/a11y-zoom.css` (panel, sliders, sticking) and `components/a11y-zoom-window.css` (the window and the example page).
 
 Why it's built this way: [docs/decisions/0020-a11y-case.md](../docs/decisions/0020-a11y-case.md), [0021-a11y-code-and-keys.md](../docs/decisions/0021-a11y-code-and-keys.md), [0022-a11y-zoom.md](../docs/decisions/0022-a11y-zoom.md).
+
+## "Avslutningsvis" (Tillgänglighet)
+
+The text beside a screenshot on a turned yellow plate, and a link with an arrow at the end. Block editor content, styled by a class:
+
+- **Structure in the editor:** a Group with the class `a11y-result` (Block → Advanced → Additional CSS class, not the HTML anchor) holding a Group with the heading and the paragraphs, then an Image block. The first paragraph is the lead; the rest are muted. Without the inner group, everything stays stacked.
+- **The link with an arrow:** a paragraph that holds nothing but one link. `inc/accessibility-result.php` (a `render_block` filter) gives it the arrow (`aria-hidden`), `target="_blank"` and a hidden "(öppnas i ny flik)". Other links in the text are underlined in the text colour and turn lilac on hover in light mode (yellow in dark).
+- **How it's built:** `components/a11y-result.css`. From 720 px a grid puts the text and the image side by side (1 : 1.3), centred on each other. The plate is built and moves as the one in "Undertexter" (the figure's `::before` in the image's grid cell, the same keyframes). On hover and focus the link's arrow steps up and out and its line grows with it (a clipped `::after`, so nothing is laid out again). The blocks slide in with `components/reveal.css`.
+
+Why it's built this way: [docs/decisions/0023-a11y-result.md](../docs/decisions/0023-a11y-result.md).
 
 ## Reading time and dates
 
