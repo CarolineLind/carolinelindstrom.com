@@ -106,3 +106,16 @@ function clind_social_icon( $name ) {
 		esc_attr( (string) $tags->get_attribute( 'd' ) )
 	);
 }
+
+/*
+Caroline's public profiles: name, address, icon and the pill's colour.
+One list for the footer's links (template-parts/footer/contact.php) and the
+Person's sameAs in the structured data (inc/structured-data.php).
+*/
+function clind_social_profiles() {
+	return array(
+		array( 'LinkedIn', 'https://www.linkedin.com/in/caroline-lindstr%C3%B6m-328a33141/', 'linkedin', 'sky' ),
+		array( 'Instagram', 'https://www.instagram.com/carrolinelindstrom/', 'instagram', 'yellow' ),
+		array( 'GitHub', 'https://github.com/CarolineLind', 'github', 'lilac' ),
+	);
+}

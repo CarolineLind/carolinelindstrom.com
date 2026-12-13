@@ -176,7 +176,9 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
 - [ ] Meta description per page: the page's excerpt (Caroline's choice, 2026-11-01; page excerpts are already on for "Läs vidare"), with a fallback
 - [ ] Canonical URLs
 - [ ] Open Graph and share image
-- [ ] `Person` structured data (JSON-LD), plus `WebSite`
+- [x] `Person` structured data (JSON-LD), plus `WebSite`; `ProfilePage` on Om mig, `Article` on the article pages (0025)
+- [ ] Remove the hand-written JSON-LD scripts from the pages' content when the theme goes live
+- [ ] Test the live pages in Google's Rich Results Test once the theme is live
 - [ ] Core sitemap: only the pages that should be in it
 - [ ] `robots.txt`
 - [x] Favicon and app icons, `theme-color` for both modes (0005)

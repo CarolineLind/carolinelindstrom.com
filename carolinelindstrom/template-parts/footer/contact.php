@@ -11,18 +11,15 @@ $clind_email  = get_theme_mod( 'clind_contact_email', '' );
 $clind_player = clind_spotify_player();
 
 /*
-Public profiles: name, address, icon and the pill's colour (contact.css).
+Public profiles (clind_social_profiles() in inc/contact.php): name, address, icon
+and the pill's colour (contact.css).
 Wide screens show the name and an arrow; phones show the icon, with the name
 kept for screen readers. The fill is a real element, not ::before: axe can't
 measure contrast through a pseudo-element. The label is there twice: light, and
 a dark copy (.contact__ink, hidden from screen readers) that is wiped in at the
 fill's pace, so the colour changes exactly where the fill passes.
 */
-$clind_socials = array(
-	array( 'LinkedIn', 'https://www.linkedin.com/in/caroline-lindstr%C3%B6m-328a33141/', 'linkedin', 'sky' ),
-	array( 'Instagram', 'https://www.instagram.com/carrolinelindstrom/', 'instagram', 'yellow' ),
-	array( 'GitHub', 'https://github.com/CarolineLind', 'github', 'lilac' ),
-);
+$clind_socials = clind_social_profiles();
 ?>
 <div class="contact">
 	<?php /* Decorative dots and twinkling stars behind the content */ ?>

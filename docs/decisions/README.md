@@ -30,3 +30,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0022](0022-a11y-zoom.md) | "Tillgänglighet": the zoom test in "Zoomtestning" | 2026-12-12 |
 | [0023](0023-a11y-result.md) | "Tillgänglighet": "Avslutningsvis" | 2026-12-12 |
 | [0024](0024-a11y-cards.md) | "Tillgänglighet": "Föreläsningar & webbinarier" and "Mina favoriter" | 2026-12-12 |
+| [0025](0025-structured-data.md) | Structured data: WebSite, Person, ProfilePage and Article | 2026-12-13 |

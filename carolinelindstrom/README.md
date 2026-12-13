@@ -62,7 +62,7 @@ carolinelindstrom/
 │   ├── setup.php             Theme supports, menus, editor styles
 │   ├── enqueue.php           CSS/JS loading, fonts, light/dark script in <head>
 │   ├── icons.php             Favicon, home screen icon and theme-color
-│   ├── contact.php           Footer contact: Customizer fields, Spotify player, brand icons
+│   ├── contact.php           Footer contact: Customizer fields, Spotify player, brand icons, social profiles
 │   ├── start-page.php        Start page: Customizer fields, hero content, banner words, Läs vidare cards
 │   ├── about-page.php        Om mig: Customizer fields for the hero
 │   ├── about-skills.php      Om mig: the stickers and the laptop in "Färdigheter"
@@ -75,6 +75,7 @@ carolinelindstrom/
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
+│   ├── structured-data.php   Schema.org JSON-LD: WebSite, Person, ProfilePage, Article
 │   └── template-tags.php     Small template helpers (logo, menu classes)
 ├── header.php · footer.php
 ├── front-page.php · page.php · page-om-mig.php · page-tillganglighet.php · single.php · index.php · 404.php
@@ -260,6 +261,20 @@ Why it's built this way: [docs/decisions/0024-a11y-cards.md](../docs/decisions/0
 ## Reading time and dates
 
 Every page (not the start page) shows reading time and word count above its content ("6–9 minuter · 1 438 ord") and the publish and update dates below it, from `template-parts/content/page-meta.php`. Use it in a new page template with `get_template_part( 'template-parts/content/page-meta', null, array( 'part' => 'reading' ) )`, or `'dates'`. The reading speeds are in `inc/page-meta.php`.
+
+**To show an older publish date** (a page that replaces an earlier version at the same address): change the date under "Publicera" in the editor's sidebar and update. The page stays published. "Uppdaterad" follows every save by itself.
+
+## Structured data
+
+`inc/structured-data.php` puts one schema.org JSON-LD `@graph` in `<head>` of every page. No plugin is needed, and nothing has to be typed into the content:
+
+- **Every page:** `WebSite` and `Person` (name from Settings → General, profiles from `clind_social_profiles()` in `inc/contact.php`, the same list as the footer's links).
+- **Om mig:** `ProfilePage`, with the Person as `mainEntity` and the page's featured image as the Person's `image`.
+- **Tillgänglighet, Prestanda, Frontend lead** (`clind_article_slugs()`): `Article`, with the title as `headline`, the featured image as `image`, and the Person as `author` and `publisher`.
+
+The dates are the page's own, the same as under "Publicerad" and "Uppdaterad". Pages are found by slug, so a new version that takes over the address gets the markup. Test the live pages with Google's [Rich Results Test](https://search.google.com/test/rich-results); it can't reach Local.
+
+Why it's built this way: [docs/decisions/0025-structured-data.md](../docs/decisions/0025-structured-data.md).
 
 ## Start page banner and "Läs vidare"
 
