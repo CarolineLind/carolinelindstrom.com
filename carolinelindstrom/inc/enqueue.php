@@ -60,6 +60,8 @@ function clind_enqueue_styles() {
 		'cl-a11y-code'   => 'assets/css/components/a11y-code.css',
 		'cl-a11y-keys'   => 'assets/css/components/a11y-keys.css',
 		'cl-a11y-zoom'   => 'assets/css/components/a11y-zoom.css',
+		'cl-a11y-zoom-b' => 'assets/css/components/a11y-zoom-bar.css',
+		'cl-a11y-zoom-c' => 'assets/css/components/a11y-zoom-controls.css',
 		'cl-a11y-zoom-w' => 'assets/css/components/a11y-zoom-window.css',
 		'cl-a11y-zoom-f' => 'assets/css/components/a11y-zoom-full.css',
 		'cl-a11y-result' => 'assets/css/components/a11y-result.css',

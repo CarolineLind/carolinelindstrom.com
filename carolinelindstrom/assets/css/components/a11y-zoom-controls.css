@@ -1,0 +1,185 @@
+/* --------------------------------------------------
+ * --------------- A11Y ZOOM CONTROLS ---------------
+ * -------------------------------------------------- */
+
+/*
+The zoom test's sliders, in two groups, with their values, hints and the
+reset button (template-parts/accessibility/zoom.php). On phones they're
+folded away behind "Justera själv". The panel: a11y-zoom.css.
+Decisions: docs/decisions/0022-a11y-zoom.md, 0027-a11y-zoom-templates.md.
+*/
+
+/* -------------------- CONTROLS -------------------- */
+
+.a11y-zoom__controls,
+.a11y-zoom__adv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* "Justera själv": only on phones, where the sliders are folded away */
+.a11y-zoom__adv-toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-a11y-zoom-border);
+  border-radius: var(--radius-md);
+  background: var(--color-a11y-zoom-panel);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-a11y-zoom-label);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.a11y-zoom__adv-toggle svg {
+  transition: transform var(--dur-fast) var(--ease-in-out);
+}
+
+.a11y-zoom__adv-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+@media (width < 720px) {
+  .js .a11y-zoom__adv-toggle {
+    display: flex;
+  }
+
+  .js .a11y-zoom__adv:not(.is-open) {
+    display: none;
+  }
+}
+
+.a11y-zoom__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.a11y-zoom__group-title {
+  margin: 0 0 2px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-a11y-zoom-group);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.a11y-zoom__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.a11y-zoom__label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  font-size: var(--fs-a11y-zoom-label);
+  font-weight: var(--fw-semibold);
+}
+
+.a11y-zoom__value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-a11y-zoom-value);
+}
+
+/* 30 px high: well above WCAG 2.5.8's 24 px (Caroline's call) */
+.a11y-zoom__range {
+  width: 100%;
+  height: var(--a11y-zoom-range);
+  margin: 0;
+  accent-color: var(--color-a11y-zoom-range);
+  cursor: pointer;
+}
+
+/* The 320 px mark under the width slider, where the thumb is at 320 */
+.a11y-zoom__ticks {
+  position: relative;
+  height: 18px;
+  margin-top: -4px;
+}
+
+.a11y-zoom__tick {
+  position: absolute;
+  top: 0;
+  left: var(--a11y-zoom-tick);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-a11y-zoom-tick);
+  white-space: nowrap;
+  color: var(--color-a11y-zoom-value);
+  translate: -50% 0;
+}
+
+.a11y-zoom__tick::before {
+  width: 2px;
+  height: 6px;
+  margin-bottom: 1px;
+  background: currentcolor;
+  content: "";
+}
+
+.a11y-zoom__hint {
+  font-size: var(--fs-a11y-zoom-hint-small);
+  line-height: var(--lh-a11y-zoom-hint);
+  color: var(--color-muted);
+}
+
+.a11y-zoom__wcag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-a11y-zoom-tick);
+  white-space: nowrap;
+}
+
+/* "Återställ allt": a quiet text button, unlike the test modes */
+.a11y-zoom__reset {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: var(--fs-a11y-zoom-sub);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-a11y-zoom-border);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-in-out);
+}
+
+.a11y-zoom__reset:is(:hover, :focus-visible) {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
+}
+
+/* Wide: as in the design's desktop (the panel at least 700 px, a11y-zoom.css) */
+@container (inline-size >= 700px) {
+  .a11y-zoom__controls,
+  .a11y-zoom__adv {
+    gap: 22px;
+  }
+
+  .a11y-zoom__hint {
+    font-size: var(--fs-xs);
+  }
+}

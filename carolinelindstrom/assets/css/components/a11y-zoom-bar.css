@@ -1,0 +1,212 @@
+/* --------------------------------------------------
+ * ----------------- A11Y ZOOM BAR ------------------
+ * -------------------------------------------------- */
+
+/*
+The zoom test's template switch and test modes, under its heading
+(template-parts/accessibility/zoom.php): two radio buttons as one control,
+with a plate that slides to the chosen one, and toggle buttons that set the
+sliders (assets/js/a11y-zoom.js). The panel: a11y-zoom.css.
+Decision: docs/decisions/0027-a11y-zoom-templates.md.
+*/
+
+/* ------------- TEMPLATE AND TEST MODES ------------ */
+
+.a11y-zoom__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--a11y-zoom-pad-side) 0;
+}
+
+/* The template switch: two radio buttons as one segmented control */
+.a11y-zoom__seg {
+  position: relative;
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--color-a11y-zoom-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-a11y-zoom-panel);
+}
+
+.a11y-zoom__seg-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+}
+
+.a11y-zoom__seg-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.a11y-zoom__seg-option span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--a11y-zoom-chip);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-a11y-zoom-sub);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  color: var(--color-muted);
+  transition:
+    background-color var(--dur-fast) var(--ease-in-out),
+    color var(--dur-fast) var(--ease-in-out);
+}
+
+.a11y-zoom__seg-option input:checked + span {
+  background: var(--color-a11y-zoom-accent);
+  color: var(--color-a11y-zoom-on-accent);
+}
+
+.a11y-zoom__seg-option input:focus-visible + span {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.a11y-zoom__seg-plate {
+  display: none;
+}
+
+/*
+The plate slides between the two choices, as the line under the menu does
+(nav-indicator.css): the chosen choice is the anchor, and the plate follows
+it. With motion off it moves at once; without anchor positioning the
+chosen choice simply has its background.
+At rest the chosen choice still has its own background, under the plate:
+pa11y's HTML_CodeSniffer only looks for a text's background among its
+parents, so the plate alone made the chosen word fail (CLAUDE.md, Gotchas).
+While the plate slides, the new choice's background waits until it has
+arrived, and the old one's goes at once, so only the plate is seen moving
+*/
+@supports (anchor-name: --x) {
+  .a11y-zoom__seg-option span {
+    transition: color var(--dur-fast) var(--ease-in-out);
+  }
+
+  .a11y-zoom__seg-option input:checked + span {
+    anchor-name: --a11y-zoom-seg;
+    transition:
+      color var(--dur-fast) var(--ease-in-out),
+      background-color 0s linear var(--dur-slide);
+  }
+
+  .a11y-zoom__seg-plate {
+    position: absolute;
+    position-anchor: --a11y-zoom-seg;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    display: block;
+    border-radius: var(--radius-pill);
+    background: var(--color-a11y-zoom-accent);
+  }
+
+  html[data-motion="on"] .a11y-zoom__seg-plate {
+    transition:
+      top var(--dur-slide) var(--ease-slide),
+      right var(--dur-slide) var(--ease-slide),
+      bottom var(--dur-slide) var(--ease-slide),
+      left var(--dur-slide) var(--ease-slide),
+      background-color var(--dur-slow) var(--ease-out);
+  }
+}
+
+.a11y-zoom__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.a11y-zoom__presets-label {
+  width: 100%;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+/*
+A test mode: a toggle with a tick, dashed until it's pressed, so it looks
+unlike the reset button. 40 px high, well above WCAG 2.5.8's 24 px
+*/
+.a11y-zoom__chip {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--a11y-zoom-chip);
+  padding: 0 var(--space-3);
+  border: var(--border-width) dashed var(--color-a11y-zoom-accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-in-out),
+    color var(--dur-fast) var(--ease-in-out),
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.a11y-zoom__chip:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-a11y-zoom-accent) 14%, transparent);
+}
+
+/* The header toggles' press: a little smaller while held, springing back (toggles.css) */
+.a11y-zoom__chip:active {
+  transform: scale(var(--scale-press));
+}
+
+.a11y-zoom__chip[aria-pressed="true"] {
+  border-style: solid;
+  background: var(--color-a11y-zoom-accent);
+  color: var(--color-a11y-zoom-on-accent);
+}
+
+.a11y-zoom__check {
+  display: none;
+  flex: none;
+}
+
+.a11y-zoom__chip[aria-pressed="true"] .a11y-zoom__check {
+  display: block;
+}
+
+/* "Mobil 320 px" only where the screen is wider than that: a phone already shows it */
+@media (width < 720px) {
+  .a11y-zoom__chip--mobile {
+    display: none;
+  }
+}
+
+/* Wide: as in the design's desktop (the panel at least 700 px, a11y-zoom.css) */
+@container (inline-size >= 700px) {
+  .a11y-zoom__seg {
+    width: auto;
+  }
+
+  .a11y-zoom__seg-option span {
+    padding: 0 var(--space-4);
+  }
+
+  .a11y-zoom__presets-label {
+    width: auto;
+    margin-right: var(--space-1);
+  }
+
+  .a11y-zoom__chip {
+    flex: none;
+  }
+}

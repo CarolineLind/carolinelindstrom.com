@@ -3,12 +3,14 @@
  * -------------------------------------------------- */
 
 /*
-The zoom test's small browser window and the example page in it
+The zoom test's small browser window and the product page in it
 ([a11y-zoomtest], template-parts/accessibility/zoom.php): a white web page
-in both modes, as in the design. Its width, scale, text size, letter
-spacing and line height come from custom properties on .a11y-zoom, set by
-the sliders (assets/js/a11y-zoom.js). The panel and the sliders:
-a11y-zoom.css. Decision: docs/decisions/0022-a11y-zoom.md.
+in both modes, as in the design. The window's width and scale come from
+.a11y-zoom, the page's text size and spacings from the page itself, set by
+the sliders (assets/js/a11y-zoom.js). The page has two templates: the new
+one (the default, and without JavaScript) and the old one (.is-old).
+The panel and the sliders: a11y-zoom.css.
+Decisions: docs/decisions/0022-a11y-zoom.md, 0027-a11y-zoom-templates.md.
 */
 
 /* --------------------- WINDOW --------------------- */
@@ -17,7 +19,8 @@ a11y-zoom.css. Decision: docs/decisions/0022-a11y-zoom.md.
 As wide as the slider says. Wider than its room, it shrinks as a whole,
 text included, like a miniature of a wider screen (the script sets the
 scale; zoom, unlike transform, also shrinks the room it takes up). Without
-the script it simply fits
+the script it simply fits. Its width changes at once, without a
+transition (Caroline tried one and didn't like it)
 */
 .a11y-zoom__window {
   width: var(--a11y-zoom-vw);
@@ -30,16 +33,23 @@ the script it simply fits
   zoom: var(--a11y-zoom-scale);
 }
 
-.a11y-zoom__bar {
+@supports (corner-shape: squircle) {
+  .a11y-zoom__window {
+    border-radius: var(--radius-a11y-zoom-window-squircle);
+    corner-shape: squircle;
+  }
+}
+
+.a11y-zoom__chrome {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  gap: 6px;
+  padding: 9px var(--space-3);
   border-bottom: var(--border-width) solid var(--color-a11y-zoom-page-line);
   background: var(--color-a11y-zoom-bar);
 }
 
-.a11y-zoom__bar i {
+.a11y-zoom__chrome i {
   width: var(--a11y-zoom-dot);
   height: var(--a11y-zoom-dot);
   border-radius: 50%;
@@ -49,8 +59,8 @@ the script it simply fits
 .a11y-zoom__url {
   flex: 1;
   max-width: var(--a11y-zoom-url-max);
-  margin-left: var(--space-2);
-  padding: var(--space-1) var(--space-2);
+  margin-left: 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-a11y-zoom-page);
   font-family: var(--font-mono);
@@ -58,40 +68,57 @@ the script it simply fits
   color: var(--color-a11y-zoom-url);
 }
 
-/* ------------------ EXAMPLE PAGE ------------------ */
+/* ------------------ PRODUCT PAGE ------------------ */
 
-/* Everything inside in em, so it all follows the text size, as a well-built page would */
+/*
+Everything inside in em, so it all follows the text size. The page is the
+container its breakpoints ask about: em in a container query counts the
+container's own text size, so the new template's em breakpoints move when
+the text grows
+*/
 .a11y-zoom__page {
-  display: flex;
-  flex-direction: column;
-  gap: .9em;
-  padding: 1.25em;
-  font-size: var(--a11y-zoom-fs);
-  letter-spacing: var(--a11y-zoom-ls);
+  --a11y-zoom-fs: 1;
+  --a11y-zoom-lh: 1.4;
+  --a11y-zoom-ps: .6;
+  --a11y-zoom-ls: 0em;
+  --a11y-zoom-ws: 0em;
+
+  container-type: inline-size;
+  font-size: calc(16px * var(--a11y-zoom-fs));
   line-height: var(--a11y-zoom-lh);
-  overflow-wrap: break-word;
-  hyphens: auto;
+  letter-spacing: var(--a11y-zoom-ls);
+  word-spacing: var(--a11y-zoom-ws);
+}
+
+.a11y-zoom__page p {
+  margin: 0 0 calc(var(--a11y-zoom-ps) * 1em);
 }
 
 .a11y-zoom__head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .6em;
-  padding-bottom: .9em;
+  gap: .75em;
+  padding: .8em 1.1em;
   border-bottom: var(--border-width) solid var(--color-a11y-zoom-page-line);
 }
 
 .a11y-zoom__logo {
   font-family: var(--font-mono);
-  font-size: 1.2em;
+  font-size: 1.1em;
   font-weight: var(--fw-semibold);
   color: var(--color-a11y-zoom-logo);
 }
 
+.a11y-zoom__nav {
+  display: flex;
+  gap: 1.1em;
+  font-size: .9em;
+  font-weight: var(--fw-semibold);
+}
+
 .a11y-zoom__menu {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: .4em;
   padding: .35em .8em;
@@ -106,26 +133,129 @@ the script it simply fits
   height: 1em;
 }
 
-.a11y-zoom__heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.7em;
-  font-weight: var(--fw-display);
-  line-height: calc(var(--a11y-zoom-lh) * .8);
+.a11y-zoom__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em;
+  padding: 1.1em;
 }
 
-.a11y-zoom__text {
-  margin: 0;
+.a11y-zoom__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: .8em;
+  background: var(--color-a11y-zoom-image);
+  color: var(--color-a11y-zoom-page-text);
+}
+
+.a11y-zoom__image svg {
+  width: 38%;
+  height: auto;
+}
+
+.a11y-zoom__product {
+  font-family: var(--font-display);
+  font-size: 1.45em;
+  font-weight: var(--fw-display);
+  line-height: calc(var(--a11y-zoom-lh) * .85);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.a11y-zoom__price {
+  font-size: 1.1em;
+  font-weight: var(--fw-bold);
+}
+
+.a11y-zoom__desc {
   color: var(--color-a11y-zoom-page-muted);
 }
 
-.a11y-zoom__button {
-  align-self: flex-start;
-  padding: .55em 1.1em;
+.a11y-zoom__buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: .6em 1.2em;
   border-radius: .6em;
-  background: var(--color-a11y-zoom-button);
-  color: var(--color-a11y-zoom-button-text);
+  background: var(--color-a11y-zoom-buy);
+  color: var(--color-a11y-zoom-buy-text);
   font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+/* What ends up outside the window (js/a11y-zoom.js) */
+.a11y-zoom__page .is-out {
+  outline: 2px dashed var(--color-a11y-zoom-out);
+  outline-offset: 3px;
+}
+
+/* ------------------ NEW TEMPLATE ------------------ */
+
+/*
+Breakpoints in em: the menu folds up and the image moves beside the text
+by the text's size, not only the window's width, so larger text gets the
+narrow layout. Long words and the button's text may wrap
+*/
+@container (width <= 30em) {
+  .a11y-zoom__page:not(.is-old) .a11y-zoom__nav {
+    display: none;
+  }
+
+  .a11y-zoom__page:not(.is-old) .a11y-zoom__menu {
+    display: inline-flex;
+  }
+}
+
+@container (width >= 29em) {
+  .a11y-zoom__page:not(.is-old) .a11y-zoom__card {
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ------------------ OLD TEMPLATE ------------------ */
+
+/*
+Breakpoints in px, and nothing wraps: the desktop menu stays down to 340 px
+and runs past the edge with larger text or spacing, the product name's long
+word never breaks, and the button keeps to one line
+*/
+.a11y-zoom__page.is-old .a11y-zoom__head {
+  flex-wrap: nowrap;
+}
+
+.a11y-zoom__page.is-old .a11y-zoom__nav {
+  flex: none;
+  white-space: nowrap;
+}
+
+.a11y-zoom__page.is-old .a11y-zoom__product {
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
+.a11y-zoom__page.is-old .a11y-zoom__buy {
+  max-width: none;
+  white-space: nowrap;
+}
+
+@container (width <= 340px) {
+  .a11y-zoom__page.is-old .a11y-zoom__nav {
+    display: none;
+  }
+
+  .a11y-zoom__page.is-old .a11y-zoom__menu {
+    display: inline-flex;
+  }
+}
+
+@container (width >= 470px) {
+  .a11y-zoom__page.is-old .a11y-zoom__card {
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: start;
+  }
 }
 
 /* Without the script the window simply fits its room */

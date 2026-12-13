@@ -254,6 +254,9 @@ Breakpoints (media queries can't read variables):
   --dur-stagger: .04s;
   --dur-beat: .5s;
 
+  /* A pill button shrinks this much while pressed, and springs back (toggles.css, a11y-zoom.css) */
+  --scale-press: .96;
+
   /*
   The first-visit intro, shown once (docs/decisions/0005-logo-and-favicon.md),
   timed from when the dialog has gone: the header veil fades, the logo writes
@@ -765,13 +768,12 @@ Breakpoints (media queries can't read variables):
   --color-a11y-zoom-value: var(--color-sky);
   --color-a11y-zoom-range: var(--color-ring-lilac);
   --a11y-zoom-shadow: 0 18px 40px -24px rgb(0 0 0 / 60%);
-  --a11y-zoom-controls: 250px;
   --a11y-zoom-stage-min: 470px;
   --radius-a11y-zoom-window: 14px;
   --radius-a11y-zoom-squircle: 38px;
   --radius-a11y-zoom-window-squircle: 22px;
-  --fs-a11y-zoom-title: 22px;
-  --fs-a11y-zoom-title-small: 19px;
+  --fs-a11y-zoom-title: 26px;
+  --fs-a11y-zoom-title-small: 22px;
   --fs-a11y-zoom-hint-small: 12px;
   --a11y-zoom-window-max: 45svh;
   --fs-a11y-zoom-label: 15px;
@@ -787,16 +789,38 @@ Breakpoints (media queries can't read variables):
   --color-a11y-zoom-dot: #C9C5DD;
   --color-a11y-zoom-url: #55526B;
   --color-a11y-zoom-logo: #6A60D6;
-  --color-a11y-zoom-button: #FFE486;
-  --color-a11y-zoom-button-text: #15131F;
+  --color-a11y-zoom-image: #FFE486;
+  --color-a11y-zoom-buy: #1B1930;
+  --color-a11y-zoom-buy-text: #FFF;
+  --color-a11y-zoom-out: #B3261E;
 
   /*
-  The zoom test in full screen mode (components/a11y-zoom-full.css): how
-  wide the panel may grow, the tooltip's gap to its button, and how high
-  the sticking window may be in the dialog, where no header sits above it
+  The zoom test's controls (the design of 2026-12-13): the panel behind the
+  template switch, the status line and "Justera själv", the accent of the
+  switch and the test modes (lilac, a darker lilac in light mode) and the
+  text on it, the status line's icons (green and red, the icon's glyph in
+  the page colour, 3:1 and more), the sliders' 30 px height (well above
+  WCAG 2.5.8's 24 px, Caroline's call), and the width line's 320 px mark
   */
-  --a11y-zoom-full-max: 960px;
-  --a11y-zoom-tip-gap: 6px;
+  --color-a11y-zoom-panel: #262438;
+  --color-a11y-zoom-accent: var(--color-lilac);
+  --color-a11y-zoom-on-accent: #15131F;
+  --color-a11y-zoom-ok: #9BE3B5;
+  --color-a11y-zoom-bad: #FFB4A8;
+  --color-a11y-zoom-icon: #15131F;
+  --a11y-zoom-range: 30px;
+  --a11y-zoom-chip: 40px;
+  --a11y-zoom-controls-wide: 300px;
+  --fs-a11y-zoom-sub: 14px;
+  --fs-a11y-zoom-group: 12px;
+  --fs-a11y-zoom-tick: 11px;
+
+  /*
+  The zoom test in full screen mode (components/a11y-zoom-full.css): the
+  sliders' column beside the wider window, and how high the sticking window
+  may be in the dialog, where no header sits above it
+  */
+  --a11y-zoom-controls-full: 320px;
   --a11y-zoom-full-window-max: 60svh;
 
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
@@ -998,6 +1022,12 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-a11y-zoom-border: #DCDAFB;
   --color-a11y-zoom-value: #1F5F9E;
   --a11y-zoom-shadow: 0 18px 40px -26px rgb(27 25 48 / 35%);
+  --color-a11y-zoom-panel: #FFF;
+  --color-a11y-zoom-accent: var(--color-lilac-strong);
+  --color-a11y-zoom-on-accent: #FFF;
+  --color-a11y-zoom-ok: #1E7A45;
+  --color-a11y-zoom-bad: #B3261E;
+  --color-a11y-zoom-icon: #FFF;
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);

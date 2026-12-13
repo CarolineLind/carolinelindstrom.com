@@ -3,14 +3,16 @@
  * -------------------------------------------------- */
 
 /*
-The zoom test in "Zoomtestning" ([a11y-zoomtest], inc/accessibility-zoom.php):
-a small browser window with an example page, and sliders, on a panel, as in
-the design. Side by side on a wide panel; stacked, the window comes first
-and sticks while the sliders scroll past below it, so the visitor sees what
-a slider does while dragging it. The sliders set custom properties on
-.a11y-zoom (assets/js/a11y-zoom.js). Without JavaScript the sliders are
-hidden. The window and the example page: a11y-zoom-window.css.
-Decision: docs/decisions/0022-a11y-zoom.md.
+The zoom test in "Zoomtestning" ([a11y-zoomtest], inc/accessibility-zoom.php),
+as in the design's "Testa själv – förslag": a heading with the full screen
+button, the template switch and the test modes (a11y-zoom-bar.css), then
+the window with a product page and a status line beside the sliders
+(a11y-zoom-controls.css). Side by side on a wide panel; stacked, the window
+comes first and sticks while the sliders scroll past below it. On phones the sliders open with "Justera själv". The sliders
+set custom properties (assets/js/a11y-zoom.js). Without JavaScript only the
+example page shows. The window and the page: a11y-zoom-window.css; full
+screen: a11y-zoom-full.css.
+Decisions: docs/decisions/0022-a11y-zoom.md, 0027-a11y-zoom-templates.md.
 */
 
 /* --------------------- PANEL ---------------------- */
@@ -23,15 +25,10 @@ window still sticks to the page (CLAUDE.md, Gotchas)
 .a11y-zoom {
   --a11y-zoom-vw: 560px;
   --a11y-zoom-scale: 1;
-  --a11y-zoom-fs: 16px;
-  --a11y-zoom-ls: 0em;
-  --a11y-zoom-lh: 1.4;
-  --a11y-zoom-pad-top: var(--space-3);
   --a11y-zoom-pad-side: var(--space-4);
 
   container-type: inline-size;
   overflow: clip;
-  padding: var(--a11y-zoom-pad-top) var(--a11y-zoom-pad-side) var(--space-4);
   border: var(--border-width) solid var(--color-a11y-zoom-border);
   border-radius: var(--radius-lg);
   background: var(--color-a11y-zoom-bg);
@@ -45,11 +42,47 @@ window still sticks to the page (CLAUDE.md, Gotchas)
   max-width: none;
 }
 
+/* Rounder squircle corners where supported; others keep the plain rounding */
+@supports (corner-shape: squircle) {
+  .a11y-zoom {
+    border-radius: var(--radius-a11y-zoom-squircle);
+    corner-shape: squircle;
+  }
+}
+
+/* ---------------------- TOP ----------------------- */
+
+.a11y-zoom__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-3) 0 var(--a11y-zoom-pad-side);
+}
+
+.a11y-zoom__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-a11y-zoom-title-small);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-snug);
+}
+
+.a11y-zoom__sub {
+  display: none;
+  margin: 2px 0 0;
+  font-size: var(--fs-a11y-zoom-sub);
+  color: var(--color-muted);
+}
+
+/* --------------------- BODY ----------------------- */
+
 /* Stacked and compact, as the design's phone layout */
 .a11y-zoom__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  padding: var(--space-3) var(--a11y-zoom-pad-side) var(--space-4);
 }
 
 .a11y-zoom__stage {
@@ -59,31 +92,77 @@ window still sticks to the page (CLAUDE.md, Gotchas)
   min-width: 0;
 }
 
-/* Rounder squircle corners where supported; others keep the plain rounding */
-@supports (corner-shape: squircle) {
-  .a11y-zoom {
-    border-radius: var(--radius-a11y-zoom-squircle);
-    corner-shape: squircle;
-  }
+/* The width line under the window */
+.a11y-zoom__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--color-muted);
+}
 
-  .a11y-zoom__window {
-    border-radius: var(--radius-a11y-zoom-window-squircle);
-    corner-shape: squircle;
-  }
+/*
+What ends up outside the window, in words (js/a11y-zoom.js), so the point
+reaches someone who doesn't see the picture. The icon is a green tick or a
+red exclamation mark; the words say the same. As wide as its words,
+not the column (Caroline's call), and never wider than the column or a
+comfortable line
+*/
+.a11y-zoom__status {
+  display: flex;
+  align-self: flex-start;
+  max-width: min(100%, var(--measure));
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: var(--space-2) 10px;
+  border: var(--border-width) solid var(--color-a11y-zoom-border);
+  border-radius: var(--radius-md);
+  background: var(--color-a11y-zoom-panel);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.a11y-zoom__status b {
+  font-weight: var(--fw-bold);
+}
+
+.a11y-zoom__status-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--color-a11y-zoom-ok);
+  color: var(--color-a11y-zoom-icon);
+  font-weight: var(--fw-bold);
+}
+
+.a11y-zoom__status-icon::before {
+  content: "✓";
+}
+
+.a11y-zoom__status.is-bad .a11y-zoom__status-icon {
+  background: var(--color-a11y-zoom-bad);
+}
+
+.a11y-zoom__status.is-bad .a11y-zoom__status-icon::before {
+  content: "!";
 }
 
 /* -------------------- STICKING -------------------- */
 
 /*
-Stacked, the window sticks below the sticky header, on the panel's colour
-and edge to edge, so the sliders pass under it. Only where the header
-sticks too (JavaScript, windows at least 600 px tall), so it never covers
-much of a short screen (400 % zoom, a phone held sideways). The window is
-at most --a11y-zoom-window-max high on screen, divided by the scale since
-zoom shrinks the height too, and scrolls inside past that.
+Stacked, the window, its width line and the status sticks below the sticky
+header, on the panel's colour and edge to edge, so the sliders pass under
+it. Only where the header sticks too (JavaScript, windows at least 600 px
+tall), so it never covers much of a short screen. The window is at most
+--a11y-zoom-window-max high on screen, divided by the scale since zoom
+shrinks the height too, and scrolls inside past that.
 A focused slider must never hide under it (WCAG 2.4.11): the browser
-scrolls focus clear of it by the window's height (--a11y-zoom-stage-height,
-from the script)
+scrolls focus clear of it by its height (--a11y-zoom-stage-height, from
+the script)
 */
 @container (inline-size < 700px) {
   @media (height >= 600px) {
@@ -91,8 +170,8 @@ from the script)
       position: sticky;
       top: var(--header-height);
       z-index: var(--z-base);
-      margin: calc(-1 * var(--a11y-zoom-pad-top)) calc(-1 * var(--a11y-zoom-pad-side)) 0;
-      padding: var(--a11y-zoom-pad-top) var(--a11y-zoom-pad-side) var(--space-3);
+      margin: calc(-1 * var(--space-3)) calc(-1 * var(--a11y-zoom-pad-side)) 0;
+      padding: var(--space-3) var(--a11y-zoom-pad-side);
       border-bottom: var(--border-width) solid var(--color-a11y-zoom-border);
       background: var(--color-a11y-zoom-bg);
       transition:
@@ -111,115 +190,44 @@ from the script)
   }
 }
 
-/* -------------------- CONTROLS -------------------- */
-
-.a11y-zoom__controls {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.a11y-zoom__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-a11y-zoom-title-small);
-  font-weight: var(--fw-display);
-  line-height: var(--lh-snug);
-}
-
-.a11y-zoom__field {
-  display: flex;
-  flex-direction: column;
-}
-
-.a11y-zoom__label {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  font-size: var(--fs-a11y-zoom-label);
-  font-weight: var(--fw-semibold);
-}
-
-.a11y-zoom__value {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--color-a11y-zoom-value);
-}
-
-/* As tall as a touch target, so the thumb is easy to catch (the design has 28 px) */
-.a11y-zoom__range {
-  width: 100%;
-  height: var(--tap-min);
-  margin: 0;
-  accent-color: var(--color-a11y-zoom-range);
-  cursor: pointer;
-}
-
-.a11y-zoom__hint {
-  font-size: var(--fs-a11y-zoom-hint-small);
-  line-height: var(--lh-a11y-zoom-hint);
-  color: var(--color-muted);
-}
-
-.a11y-zoom__reset {
-  align-self: flex-start;
-  min-height: var(--tap-min);
-  padding: 0 var(--space-5);
-  border: 2px solid var(--color-text);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-weight: var(--fw-bold);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease-in-out),
-    color var(--dur-fast) var(--ease-in-out);
-}
-
-.a11y-zoom__reset:hover,
-.a11y-zoom__reset:focus-visible {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
-/* The width line under the window */
-.a11y-zoom__meta {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--color-muted);
-}
-
 /* ---------------------- WIDE ---------------------- */
 
 /* Beside each other where the window still gets a fair width, with more room, as the design's desktop */
 @container (inline-size >= 700px) {
-  .a11y-zoom__inner {
-    grid-template-columns: minmax(0, 1fr) var(--a11y-zoom-controls);
-    gap: var(--space-7);
-    padding: var(--space-3) var(--space-3) var(--space-2);
+  .a11y-zoom {
+    --a11y-zoom-pad-side: var(--space-7);
   }
 
-  .a11y-zoom__stage {
-    gap: var(--space-3);
-    min-height: var(--a11y-zoom-stage-min);
-  }
-
-  .a11y-zoom__controls {
-    gap: var(--space-5);
+  .a11y-zoom__top {
+    padding-top: var(--space-4);
   }
 
   .a11y-zoom__title {
     font-size: var(--fs-a11y-zoom-title);
   }
 
-  .a11y-zoom__field {
-    gap: var(--space-1);
+  .a11y-zoom__sub {
+    display: block;
   }
 
-  .a11y-zoom__hint,
+  .a11y-zoom__inner {
+    grid-template-columns: minmax(0, 1fr) var(--a11y-zoom-controls-wide);
+    align-items: start;
+    gap: var(--space-7);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-7);
+  }
+
+  .a11y-zoom__stage {
+    gap: 10px;
+    min-height: var(--a11y-zoom-stage-min);
+  }
+
+  .a11y-zoom__status {
+    padding: var(--space-3) 14px;
+    font-size: var(--fs-a11y-zoom-label);
+  }
+
   .a11y-zoom__meta {
     font-size: var(--fs-xs);
   }
@@ -227,8 +235,7 @@ from the script)
 
 /* ----------------- NO JAVASCRIPT ------------------ */
 
-/* The sliders would do nothing, so they and the width line aren't shown */
-html:not(.js) .a11y-zoom__controls,
-html:not(.js) .a11y-zoom__meta {
+/* The controls would do nothing, so only the example page is shown */
+html:not(.js) :is(.a11y-zoom__bar, .a11y-zoom__controls, .a11y-zoom__meta, .a11y-zoom__status, .a11y-zoom__full) {
   display: none;
 }

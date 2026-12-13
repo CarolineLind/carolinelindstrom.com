@@ -46,7 +46,7 @@ html:not(.js) .toggles {
 }
 
 .toggle:active {
-  transform: scale(.96);
+  transform: scale(var(--scale-press));
 }
 
 .toggle svg {
