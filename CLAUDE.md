@@ -55,7 +55,7 @@ Consider all of these in every change. **WCAG 2.2 AA is the acceptance criterion
 
 ### Performance
 - Targets: LCP < 2.5 s, CLS < 0.1, INP < 200 ms on mobile. Lighthouse 95+ in all four categories.
-- Budgets per page: under 30 KB JavaScript, under 100 KB fonts.
+- Budgets per page: under 30 KB JavaScript, under 100 KB fonts. **The JavaScript budget counts what is transferred** (compressed, as Lighthouse measures it), not the file size: the scripts keep their comments for readers of the public repo, there's no minifying build step, and the server compresses them (gzip locally, Brotli on SiteGround). Measure with `curl -s <url> | gzip -9 | wc -c` per script (Caroline's choice, 2026-12-13).
 - No jQuery and no frameworks. Vanilla JS, loaded with `defer`, only on the pages that need it.
 - Images: correct `width`/`height`, `srcset`. Never lazy-load the LCP image; give it `fetchpriority="high"`.
 - Don't load WordPress assets the site doesn't use (emoji, embeds, unused block CSS).

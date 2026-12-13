@@ -27,7 +27,7 @@ Every change is measured against these. Accessibility is a hard requirement; the
 | Area | Goal |
 | --- | --- |
 | Accessibility | **WCAG 2.2 level AA** (acceptance criterion). Keyboard, screen reader, zoom to 400 %, reduced motion. |
-| Performance | Core Web Vitals "good" on mobile: LCP < 2.5 s, CLS < 0.1, INP < 200 ms. Lighthouse 95+ in all four categories. Under 30 KB JavaScript and under 100 KB fonts per page. |
+| Performance | Core Web Vitals "good" on mobile: LCP < 2.5 s, CLS < 0.1, INP < 200 ms. Lighthouse 95+ in all four categories. Under 30 KB JavaScript (transferred, compressed) and under 100 KB fonts per page. |
 | SEO | Built into the theme, no plugin: titles, meta description, canonical, Open Graph, `Person` structured data, sitemap. |
 | Security | All output escaped, nothing unused enabled (comments, XML-RPC, search), self-hosted assets, security headers on the server. |
 | Privacy | No third-party requests before consent. Fonts are self-hosted. |
