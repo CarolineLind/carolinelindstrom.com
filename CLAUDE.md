@@ -161,6 +161,7 @@ Traps that have cost time before. Add new ones when you hit them.
 - **`typography.css` rounds every image in `.entry-content`** (`--radius-lg`). An image that should be square or follow its card needs `border-radius: 0`.
 - **A custom property that refers to another one resolves where it's declared.** A token in `:root` like `--x: var(--a11y-card-color)` is invalid when `--a11y-card-color` is only set on the cards. Make one token per variant (`--color-a11y-card-label-1`, `-2`, `-3`) and pick it on the element.
 - **The block editor hides a stray closing tag in a Custom HTML block,** but saves it again, and it breaks the page's markup. Look at the post in the Code editor (Cmd + Shift + Option + M), or read `post_content` from Local's database.
+- **axe can't measure text over a `<canvas>`** (it counts as an image, "needs review"), and it orders a canvas with `z-index: -1` *above* the text ("overlapped", contrast 0). Put the text on its own layer above the canvas, keep it readable with outlines in the background colour, and give the text that colour as a background clipped to its letters (`background-clip: text`, which axe ignores). The box must fit the letters: a short line height needs padding with a matching negative margin (the Prestanda hero, decision 0028).
 - **The old `CarolineTheme/` uses Windows line endings** and fails every check. It's excluded on purpose; don't fix it.
 
 ## Checklist and open decisions

@@ -1,0 +1,191 @@
+/* --------------------------------------------------
+ * ------------------- PERF HERO --------------------
+ * -------------------------------------------------- */
+
+/*
+The top of "Prestanda" (page-prestanda.php, template-parts/performance/hero.php):
+the reading time and the h1 with two paragraphs, straight on a field of
+stars that js/perf-hero.js draws in a canvas behind them. The band is dark in
+both modes (its colours: tokens.css, DARK BAND). Decision: docs/decisions/0028-perf-hero.md.
+*/
+
+/*
+The band: a stacking context, so the layers below stay inside it. Its
+background is the band's own dark, which in dark mode is the page's and
+fades with it
+*/
+.perf-top {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+
+/*
+The stars fill the band edge to edge, fading toward the text on the left.
+max-width: none undoes reset.css's max-width on replaced elements
+*/
+.perf-top__stars {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  pointer-events: none;
+  mask-image: var(--perf-stars-mask);
+}
+
+/*
+The text lies above the stars. A layer of its own, not a negative z-index
+on the canvas: axe orders a z-index of -1 above the text and then can't
+measure it
+*/
+.perf-top > :not(.perf-top__stars) {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* -------------------- CONTRAST -------------------- */
+
+/*
+The text lies straight on the stars: an outline of the band's colour around
+every letter keeps it readable (WCAG technique G18), with a soft shadow under
+it (tokens.css, DARK BAND). So the text is measured against the band's colour,
+and that is the colour the contrast tests need to see. axe can't see through a
+canvas and gives up (CLAUDE.md, Gotchas), so the text gets the band's colour
+as its background, clipped to the letters themselves: under the text colour
+it never shows, but axe reads it. Checked by hand: the text against the band
+is the dark mode's own 4.5:1 and more (decision 0028).
+The padding is the box axe measures in (the title's letters reach past its
+line); the negative margin takes it back, so the text doesn't move
+*/
+.perf-top .page-meta__row,
+.perf-hero__title,
+.perf-hero__lead,
+.perf-hero__more {
+  width: fit-content;
+  margin: calc(-1 * var(--perf-text-pad-y)) calc(-1 * var(--perf-text-pad-x));
+  padding: var(--perf-text-pad-y) var(--perf-text-pad-x);
+  background-color: var(--color-bg);
+  background-clip: text;
+}
+
+.perf-top .page-meta__row,
+.perf-hero__lead,
+.perf-hero__more {
+  text-shadow: var(--perf-text-shadow);
+}
+
+/* --------------------- TEXT ----------------------- */
+
+.perf-hero__inner {
+  display: grid;
+  align-content: center;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-15);
+}
+
+.perf-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  max-width: var(--perf-text-max);
+  min-width: 0;
+}
+
+.perf-hero__title {
+  --enter-step: 3;
+  --perf-text-pad-y: var(--perf-title-pad-y);
+
+  font-size: var(--fs-perf-title);
+  text-shadow: var(--perf-title-shadow);
+}
+
+.perf-hero__lead,
+.perf-hero__more {
+  max-width: calc(var(--measure) + 2 * var(--perf-text-pad-x));
+}
+
+.perf-hero__lead {
+  --enter-step: 6;
+}
+
+.perf-hero__more {
+  --enter-step: 8;
+}
+
+/* -------------------- ENTRANCE -------------------- */
+
+/*
+The heading and the text rise in one after another when the page opens
+(enter: --ease-out), as on "Tillgänglighet" (a11y-hero.css). Only with motion
+on; the start state lives in the keyframes, so with motion off everything is
+simply there
+*/
+.perf-hero__title,
+.perf-hero__lead,
+.perf-hero__more {
+  animation: perf-hero-up var(--dur-slide) var(--ease-out) both;
+  animation-delay: calc(var(--dur-stagger) * var(--enter-step, 0));
+
+  /* Held back while the first-visit intro covers the page (intro.css) */
+  animation-play-state: var(--entrance-play, running);
+}
+
+@keyframes perf-hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* --------------------- WIDER ---------------------- */
+
+/*
+From tablet width the band (reading time and hero) fills 90 % of the screen
+under the header, so the next section peeks up below it. It grows with the
+screen up to --hero-screen-max, as the start page's hero (start-hero.css,
+TALL), and the text sits in the middle of the room left under the reading time
+*/
+@media (width > 720px) {
+  .perf-top {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(min(var(--perf-screen-share), var(--hero-screen-max)) - var(--header-height-top));
+  }
+
+  .perf-top > .perf-hero {
+    display: grid;
+    flex: 1 0 auto;
+  }
+
+  .perf-hero__inner {
+    align-self: center;
+  }
+}
+
+/* --------------------- PHONE ---------------------- */
+
+/*
+The text fills the width, so the stars get a room of their own under it:
+more space below the text, the point they stream from in the middle of that
+space, and no fade toward the left, which would hide nearly all of them
+*/
+@media (width <= 720px) {
+  .perf-top {
+    --perf-center-x: .5;
+    --perf-center-y: .84;
+  }
+
+  .perf-top__stars {
+    mask-image: none;
+  }
+
+  .perf-hero__inner {
+    padding-top: var(--space-6);
+    padding-bottom: var(--perf-phone-room);
+  }
+}

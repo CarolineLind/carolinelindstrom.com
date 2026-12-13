@@ -823,6 +823,42 @@ Breakpoints (media queries can't read variables):
   --a11y-zoom-controls-full: 320px;
   --a11y-zoom-full-window-max: 60svh;
 
+  /*
+  "Prestanda" hero (components/perf-hero.css, js/perf-hero.js): the title
+  (the design's size; "Prestanda" fits a 320 px screen at the minimum), how
+  much of the screen the band fills from 721 px (Caroline's call, up to
+  --hero-screen-max), how wide its text may be, the stars' and comets'
+  colours (decoration on a band that is always dark, decision 0028), and how
+  the stars fade toward the text on the left
+  */
+  --fs-perf-title: clamp(56px, 8vw, 124px);
+  --perf-screen-share: 90svh;
+  --perf-text-max: 820px;
+  --color-perf-star-1: var(--color-yellow);
+  --color-perf-star-2: var(--color-lilac);
+  --color-perf-star-3: var(--color-sky);
+  --color-perf-comet-head: #FFF;
+  --perf-stars-mask: linear-gradient(90deg, rgb(0 0 0 / 30%) 0%, rgb(0 0 0 / 38%) 40%, #000 72%);
+
+  /*
+  Where the stars stream out from, as shares of the band's width and height
+  (read by js/perf-hero.js; lower on phones, under the text)
+  */
+  --perf-center-x: .7;
+  --perf-center-y: .5;
+
+  /* On phones: the room under the text where the stars show */
+  --perf-phone-room: 220px;
+
+  /*
+  The box the contrast tests measure the hero's text in (components/perf-hero.css,
+  CONTRAST): a little room around the letters, more above and below the
+  title, whose line is shorter than its letters
+  */
+  --perf-text-pad-x: 10px;
+  --perf-text-pad-y: 4px;
+  --perf-title-pad-y: .24em;
+
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
   --reveal-distance: 32px;
 
@@ -1031,4 +1067,63 @@ selectors that name it untouched, so it doesn't affect the site.
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);
+}
+
+/* ------------------- DARK BAND -------------------- */
+
+/*
+The reading time and the hero on "Prestanda" share a band that is dark in
+both modes: the field of stars needs the dark (Caroline's call, decision 0028).
+In light mode it takes back the dark mode's values from :root above.
+
+Its text lies straight on the stars. An outline of the band's colour around
+every letter does the work (WCAG technique G18), with a soft shadow under it.
+They are declared here, so their var(--color-bg) is the band's dark and not
+the page's white (a custom property resolves where it's declared, CLAUDE.md,
+Gotchas). The title's outline is thicker, as in the design
+*/
+.perf-top {
+  --perf-shadow-soft: color-mix(in srgb, var(--color-bg) 75%, transparent);
+  --perf-title-shadow:
+    3px 0 var(--color-bg),
+    -3px 0 var(--color-bg),
+    0 3px var(--color-bg),
+    0 -3px var(--color-bg),
+    2.5px 2.5px var(--color-bg),
+    -2.5px -2.5px var(--color-bg),
+    2.5px -2.5px var(--color-bg),
+    -2.5px 2.5px var(--color-bg),
+    0 6px 28px var(--perf-shadow-soft);
+  --perf-text-shadow:
+    2px 0 var(--color-bg),
+    -2px 0 var(--color-bg),
+    0 2px var(--color-bg),
+    0 -2px var(--color-bg),
+    1.5px 1.5px var(--color-bg),
+    -1.5px -1.5px var(--color-bg),
+    1.5px -1.5px var(--color-bg),
+    -1.5px 1.5px var(--color-bg),
+    0 2px 14px var(--perf-shadow-soft);
+}
+
+[data-theme="light"] .perf-top {
+  color-scheme: dark;
+
+  /* The same values as :root's dark mode */
+  --color-bg: #15131F;
+  --color-surface: #1F1D2D;
+  --color-border: #35324A;
+  --color-text: #F4F2FB;
+  --color-muted: #ADAAC4;
+  --color-ring-yellow: var(--color-yellow);
+  --color-ring-lilac: var(--color-lilac);
+  --color-ring-sky: var(--color-sky);
+  --color-yellow-strong: var(--color-yellow);
+  --color-lilac-strong: var(--color-lilac);
+  --color-accent-text: var(--color-accent);
+  --color-highlight-text: var(--color-accent);
+  --color-line: var(--color-accent);
+  --color-focus: var(--color-accent);
+  --color-dot: #4C4867;
+  --color-dot-hi: #E6E3FF;
 }

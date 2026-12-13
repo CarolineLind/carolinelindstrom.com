@@ -25,6 +25,7 @@ require get_template_directory() . '/inc/accessibility-zoom.php';
 require get_template_directory() . '/inc/accessibility-links.php';
 require get_template_directory() . '/inc/accessibility-result.php';
 require get_template_directory() . '/inc/accessibility-cards.php';
+require get_template_directory() . '/inc/performance-page.php';
 require get_template_directory() . '/inc/page-meta.php';
 require get_template_directory() . '/inc/code-editor.php';
 require get_template_directory() . '/inc/structured-data.php';

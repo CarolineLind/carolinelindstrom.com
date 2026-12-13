@@ -17,7 +17,7 @@ const CLIND_WPM_SLOW = 175;
 
 /*
 The page's word count: the text of its content, plus any words the theme draws
-above it (the "Om mig" and "Tillgänglighet" heroes), so the count matches what the visitor reads.
+above it (the "Om mig", "Tillgänglighet" and "Prestanda" heroes), so the count matches what the visitor reads.
 Words are runs of letters or digits, so "å", "ä" and "ö" count as letters.
 */
 function clind_word_count( $post = null ) {
@@ -36,6 +36,10 @@ function clind_word_count( $post = null ) {
 	if ( 'tillganglighet' === $post->post_name && function_exists( 'clind_a11y_content' ) ) {
 		$a11y  = clind_a11y_content();
 		$text .= ' ' . implode( ' ', array( $a11y['title'], $a11y['lead'], $a11y['text'], $a11y['quote'], $a11y['quote_by'] ) );
+	}
+
+	if ( 'prestanda' === $post->post_name && function_exists( 'clind_perf_content' ) ) {
+		$text .= ' ' . implode( ' ', clind_perf_content() );
 	}
 
 	return (int) preg_match_all( '/[\p{L}\p{N}][\p{L}\p{N}\'’-]*/u', $text );

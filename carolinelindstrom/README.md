@@ -72,19 +72,21 @@ carolinelindstrom/
 │   ├── accessibility-links.php Tillgänglighet: the link with an arrow, "(öppnas i ny flik)", hidden repeated image links
 │   ├── accessibility-result.php Tillgänglighet: the link with an arrow in "Avslutningsvis"
 │   ├── accessibility-cards.php Tillgänglighet: the cards in "Föreläsningar & webbinarier" and "Mina favoriter"
+│   ├── performance-page.php  Prestanda: Customizer fields for the hero, lazy content images
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
 │   ├── structured-data.php   Schema.org JSON-LD: WebSite, Person, ProfilePage, Article
 │   └── template-tags.php     Small template helpers (logo, menu classes)
 ├── header.php · footer.php
-├── front-page.php · page.php · page-om-mig.php · page-tillganglighet.php · single.php · index.php · 404.php
+├── front-page.php · page.php · page-om-mig.php · page-tillganglighet.php · page-prestanda.php · single.php · index.php · 404.php
 ├── template-parts/
 │   ├── header/               Menu, menu button and toggles
 │   ├── footer/               Contact block and footer links
 │   ├── front/                Start page sections (hero, keyword banner, Läs vidare, code editor)
 │   ├── about/                The Om mig hero, its stickers, and the Färdigheter laptop
 │   ├── accessibility/        The Tillgänglighet hero
+│   ├── performance/          The Prestanda hero
 │   ├── sky.php               Dots and twinkling stars behind a section
 │   └── content/              Page content and post lists
 └── assets/
@@ -92,7 +94,7 @@ carolinelindstrom/
     │   ├── base/             tokens, reset, typography, utilities
     │   ├── layout/           header, footer, content
     │   └── components/       One file per component
-    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only), a11y-hero.js (Tillgänglighet only); vendor/three.min.js (trimmed three.js, MIT)
+    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only), a11y-hero.js (Tillgänglighet only), perf-hero.js (Prestanda only); vendor/three.min.js (trimmed three.js, MIT)
     ├── images/skills/        The Färdigheter stickers (WebP)
     ├── fonts/                Self-hosted woff2 files and their licenses
     └── icons/                favicon.svg (light/dark) and its PNG versions; social/ brand icons (MIT); people/ the Tillgänglighet orbit's people (Material Symbols, Apache 2.0)
@@ -198,6 +200,16 @@ The h1 and two paragraphs beside a quote in a lilac circle, with eight people or
 - **How it's built:** `page-tillganglighet.php` (WordPress picks it by the slug `tillganglighet`) prints the hero from `template-parts/accessibility/hero.php`, then the page's editor content. The CSS is four files: `a11y-hero.css` (layout, text, entrance), `a11y-orbit.css` (the stage in the design's px times `--u`, one px on a 480 px stage; its depth, tilt and rings), `a11y-orbit-people.css` (sparks, people, doodles) and `a11y-quote.css` (the circle and the marker stroke, an inset `box-shadow` whose cover, `--mark-cover`, shrinks on hover or with `animation-timeline: view()` on touch). `a11y-hero.js` only reports where the mouse or the grabbing finger is (`--nx`, `--ny`); on touch screens a round, empty `.a11y-hero__grab` layer with `touch-action: pan-y` takes the finger. The people are Material Symbols SVGs in `assets/icons/people/`, inlined by `clind_a11y_person()`.
 
 Why it's built this way: [docs/decisions/0017-a11y-hero.md](../docs/decisions/0017-a11y-hero.md).
+
+## "Prestanda" hero
+
+The h1 and two paragraphs straight on a field of stars: stars in yellow, lilac and sky drift out of a point to the right and three comets circle it. With a mouse over the hero they speed up a little, and a scroll sends them into warp speed, which slows back down. With motion off a still frame is drawn. The band (reading time and hero) is dark in light mode too, and fills 90 % of the screen under the header from tablet width, up to the start page's maximum.
+
+- **Change the heading or the two paragraphs** under **Appearance → Customize → "Prestanda"**.
+- **How it's built:** `page-prestanda.php` (picked by the slug `prestanda`) wraps the reading time and the hero (`template-parts/performance/hero.php`) in `.perf-top`, with a `<canvas>` behind them. `perf-hero.js` draws the stars and comets (2D canvas, at most 2× pixels), only runs its loop with `data-motion="on"` while the band is on screen and the tab visible, and reads its colours and the point the stars stream from (`--perf-center-x/y`, lower on phones) from `tokens.css`. `perf-hero.css` lays out the text; the dark band's colours and the letters' outlines (`--perf-title-shadow`, `--perf-text-shadow`) are under DARK BAND in `tokens.css`. The text has the band's colour as a background clipped to its letters (`background-clip: text`): invisible, but it is what the contrast tests measure, since axe can't see through a canvas.
+- **Tune it in `tokens.css`:** `--perf-screen-share` (how much of the screen), `--perf-phone-room` (the stars' room under the text on phones), `--perf-shadow-soft` (the soft shadow), `--perf-stars-mask` (how the stars fade toward the text).
+
+Why it's built this way: [docs/decisions/0028-perf-hero.md](../docs/decisions/0028-perf-hero.md).
 
 ## "Ta till exempel undertexter" (Tillgänglighet)
 
