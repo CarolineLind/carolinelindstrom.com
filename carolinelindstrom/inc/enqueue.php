@@ -70,6 +70,7 @@ function clind_enqueue_styles() {
 		'cl-a11y-talks'  => 'assets/css/components/a11y-talks.css',
 		'cl-a11y-favs'   => 'assets/css/components/a11y-favs.css',
 		'cl-perf-hero'   => 'assets/css/components/perf-hero.css',
+		'cl-perf-case'   => 'assets/css/components/perf-case.css',
 		'cl-reveal'      => 'assets/css/components/reveal.css',
 	);
 

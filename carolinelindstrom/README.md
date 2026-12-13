@@ -221,6 +221,15 @@ Under the hero, the start page's keyword band with a loading ring after each wor
 
 Why it's built this way: [docs/decisions/0029-perf-banner.md](../docs/decisions/0029-perf-banner.md).
 
+## "Prestanda" case sections
+
+"Proteinbolaget" and the "Core Web Vitals" intro: the heading, with the client's logo under it, beside the text.
+
+- **Structure in the editor:** a Group with the class `perf-case` holding the h2, an optional Image block, then the paragraphs. **A logo as the heading:** in the Heading block, Insert inline image, and give it the company's name as alt text (it's the heading's name, so never empty); it keeps the width set in the toolbar, up to 280 px. The first paragraph is the lead, the rest are muted; links get a thick underline, yellow in dark mode and the text's colour in light mode. A link set to open in a new tab says so to screen readers (`clind_perf_render_case()` in `inc/performance-page.php`).
+- **How it's built:** `components/perf-case.css`. From 720 px the heading and the logo float in the first column (`--perf-case-side`, a third), and the text runs beside them. The logo is at most `--perf-case-logo-max` (280 px) wide, with square corners. With motion on the blocks slide up as they scroll in (`reveal.css`).
+
+Why it's built this way: [docs/decisions/0030-perf-case.md](../docs/decisions/0030-perf-case.md).
+
 ## "Ta till exempel undertexter" (Tillgänglighet)
 
 The text beside an image on a turned lilac plate, with the image's caption as a label on its lower edge. Block editor content, styled by a class:

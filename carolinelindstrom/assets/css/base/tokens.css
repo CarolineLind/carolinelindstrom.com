@@ -872,6 +872,17 @@ Breakpoints (media queries can't read variables):
   --perf-text-pad-y: 4px;
   --perf-title-pad-y: .24em;
 
+  /*
+  A case on "Prestanda" (components/perf-case.css): the heading and logo's
+  column (a third, less the gap, as on "Tillgänglighet"), the gap, the logo's
+  widest (as in the design) and the links' underline: yellow, the text's
+  colour in light mode (Caroline's call: no dark yellow)
+  */
+  --perf-case-gap: var(--space-12);
+  --perf-case-side: calc((100% - var(--perf-case-gap)) / 3);
+  --perf-case-logo-max: 280px;
+  --color-perf-case-link: var(--color-ring-yellow);
+
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
   --reveal-distance: 32px;
 
@@ -1077,6 +1088,9 @@ selectors that name it untouched, so it doesn't affect the site.
   --color-a11y-zoom-ok: #1E7A45;
   --color-a11y-zoom-bad: #B3261E;
   --color-a11y-zoom-icon: #FFF;
+
+  /* The links in a case on "Prestanda": underlined in the text's colour, not dark yellow (Caroline's call) */
+  --color-perf-case-link: var(--color-text);
 
   /* See-through header: 40 % of --color-bg, about #FFFFFF66 */
   --color-glass: color-mix(in srgb, var(--color-bg) 40%, transparent);

@@ -119,3 +119,17 @@ function clind_perf_image_loading( $loading_attrs, $tag_name, $attr, $context ) 
 	return $loading_attrs;
 }
 add_filter( 'wp_get_loading_optimization_attributes', 'clind_perf_image_loading', 10, 4 );
+
+/*
+The case sections on "Prestanda" (groups with the class perf-case,
+components/perf-case.css): a link that opens a new tab says so to screen
+readers, as on "Tillgänglighet" (inc/accessibility-links.php)
+*/
+function clind_perf_render_case( $html, $block ) {
+	if ( is_admin() || ! clind_case_has_class( $block, 'perf-case' ) ) {
+		return $html;
+	}
+
+	return clind_a11y_mark_new_tab_links( $html );
+}
+add_filter( 'render_block_core/group', 'clind_perf_render_case', 10, 2 );

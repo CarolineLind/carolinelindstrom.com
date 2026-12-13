@@ -1,0 +1,97 @@
+/* --------------------------------------------------
+ * ------------------- PERF CASE --------------------
+ * -------------------------------------------------- */
+
+/*
+A section of the case on "Prestanda" ("Proteinbolaget" and the "Core Web
+Vitals" intro), as in the design: the heading, and under it the client's
+logo, beside the text (1 : 2 from 720 px). The same layout as the case on
+"Tillgänglighet" (a11y-case.css), but the heading doesn't stick: the text
+beside it is short, so there is nothing to scroll past.
+Block editor content in a group with the class perf-case: an h2 (words, or
+the client's logo as an inline image), an optional Image block, then the text. The first paragraph is the lead, the
+rest are muted. The blocks slide in as they scroll in (reveal.css).
+Decision: docs/decisions/0030-perf-case.md.
+*/
+
+/* -------------------- SECTION --------------------- */
+
+.entry-content > .perf-case {
+  max-width: none;
+  margin-block: var(--section-space);
+}
+
+.perf-case > .wp-block-group__inner-container > * {
+  max-width: 68ch;
+  margin: 0;
+}
+
+.perf-case > .wp-block-group__inner-container > * + * {
+  margin-top: var(--space-5);
+}
+
+/*
+From 720 px the heading and the logo float in the first column, one under the
+other, and the text runs in the second. Floats rather than a grid: in a grid
+the logo's row would also be the second paragraph's, so a long lead would
+push the logo down
+*/
+@media (width >= 720px) {
+  .perf-case > .wp-block-group__inner-container {
+    display: flow-root;
+  }
+
+  .perf-case > .wp-block-group__inner-container > * {
+    margin-left: calc(var(--perf-case-side) + var(--perf-case-gap));
+  }
+
+  .perf-case > .wp-block-group__inner-container > :is(h2, .wp-block-image) {
+    float: left;
+    clear: left;
+    width: var(--perf-case-side);
+    margin-left: 0;
+  }
+
+  .perf-case > .wp-block-group__inner-container > h2 + * {
+    margin-top: 0;
+  }
+
+  .perf-case > .wp-block-group__inner-container > h2 + .wp-block-image {
+    margin-top: var(--space-5);
+  }
+}
+
+/* ---------------------- LOGO ---------------------- */
+
+/*
+The logo as an Image block, or as the heading itself: an inline image in the
+h2, whose alt text is then the heading's name ("Proteinbolaget"). At most as
+wide as in the design, square-cornered (typography.css rounds images). An
+inline image keeps the width set in the editor, up to that
+*/
+.perf-case .wp-block-image img {
+  width: 100%;
+}
+
+.perf-case :is(.wp-block-image, h2) img {
+  display: block;
+  max-width: min(100%, var(--perf-case-logo-max));
+  height: auto;
+  border-radius: 0;
+}
+
+/* ---------------------- TEXT ---------------------- */
+
+.perf-case > .wp-block-group__inner-container > p:first-of-type {
+  font-size: var(--fs-lead);
+}
+
+.perf-case > .wp-block-group__inner-container > p:not(:first-of-type) {
+  color: var(--color-muted);
+}
+
+/* Links get the design's thick yellow underline; the text keeps its colour */
+.perf-case a {
+  text-decoration-color: var(--color-perf-case-link);
+  text-decoration-thickness: var(--a11y-case-link-line);
+}

@@ -177,6 +177,8 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] Hero: the h1 and two paragraphs on a field of stars in warp, on a band that stays dark in light mode, 90 % of the screen (decision 0028)
   - [x] Review (Caroline): the hero on a real phone (scroll warp with touch), in Safari and Firefox, with VoiceOver, and with 200 % text zoom (do the outlines hold?)
   - [x] The keyword band under the hero, with loading rings that only transform (decision 0029)
+  - [x] "Proteinbolaget" and the "Core Web Vitals" intro: heading and logo beside the text (decision 0030)
+  - [x] Content (Caroline): the logo as the heading (an inline image in the h2, alt text "Proteinbolaget"), then remove the Image block
 - [ ] Frontend lead
 - [ ] Integritetspolicy
 - [ ] 404
