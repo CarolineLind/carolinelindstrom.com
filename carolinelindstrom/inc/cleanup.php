@@ -183,3 +183,11 @@ function clind_clean_head() {
 	add_filter( 'emoji_svg_url', '__return_false' );
 }
 add_action( 'init', 'clind_clean_head' );
+
+/*
+Jetpack's image carousel (a full-screen gallery on image click, about 27 KB
+of JavaScript and its CSS on every page with images). The theme has its own
+zoom for the images that need it (inc/photo-zoom.php), so the carousel only
+costs. Jetpack's own filter turns it off wherever the module is switched on
+*/
+add_filter( 'jp_carousel_maybe_disable', '__return_true' );

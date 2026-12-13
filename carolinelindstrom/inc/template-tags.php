@@ -96,3 +96,18 @@ function clind_privacy_url() {
 	$page = get_page_by_path( 'integritetspolicy' );
 	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
 }
+
+/*
+A loading ring that fills as it turns (components/keyword-ring.css): after the
+keywords on "Prestanda" and in its Core Web Vitals cards. Decoration, hidden
+from screen readers. $color: yellow, lilac or sky; $extra: more classes
+*/
+function clind_loading_ring( $color, $extra = '' ) {
+	$arc = '<span class="keyword-ring__arc"></span>';
+	return '<span class="' . esc_attr( trim( 'keyword-ring keyword-ring--' . $color . ' ' . $extra ) ) . '" aria-hidden="true">'
+		. '<span class="keyword-ring__spin">'
+		. '<span class="keyword-ring__half keyword-ring__half--right"><span class="keyword-ring__fill">' . $arc . '</span></span>'
+		. '<span class="keyword-ring__half keyword-ring__half--left"><span class="keyword-ring__fill">' . $arc . '</span></span>'
+		. '<span class="keyword-ring__cap">' . $arc . '</span>'
+		. '</span></span>';
+}

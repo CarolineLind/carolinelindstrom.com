@@ -71,6 +71,9 @@ function clind_enqueue_styles() {
 		'cl-a11y-favs'   => 'assets/css/components/a11y-favs.css',
 		'cl-perf-hero'   => 'assets/css/components/perf-hero.css',
 		'cl-perf-case'   => 'assets/css/components/perf-case.css',
+		'cl-perf-vitals' => 'assets/css/components/perf-vitals.css',
+		'cl-perf-demo'   => 'assets/css/components/perf-demo.css',
+		'cl-perf-pin'    => 'assets/css/components/perf-pin.css',
 		'cl-reveal'      => 'assets/css/components/reveal.css',
 	);
 
@@ -116,6 +119,7 @@ function clind_enqueue_scripts() {
 
 	if ( is_page( 'prestanda' ) ) {
 		$scripts['clind-perf-hero'] = 'assets/js/perf-hero.js';
+		$scripts['clind-perf-pin']  = 'assets/js/perf-pin.js';
 	}
 
 	foreach ( $scripts as $handle => $path ) {

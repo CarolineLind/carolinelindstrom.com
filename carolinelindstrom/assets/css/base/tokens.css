@@ -883,6 +883,52 @@ Breakpoints (media queries can't read variables):
   --perf-case-logo-max: 280px;
   --color-perf-case-link: var(--color-ring-yellow);
 
+  /*
+  The Core Web Vitals cards on "Prestanda" (components/perf-vitals.css and
+  perf-demo.css): the card a little see-through with a blur, as in the
+  design's pinned card; its widest, the picture's widest, the gaps beside and
+  between the texts, the picture's height (taller beside the text); the
+  abbreviation and its stroke in light mode, heading and text sizes; corners (rounder where squircles
+  work); one loop of the pictures, their rings, and how far the CLS card is
+  pushed down
+  */
+  --perf-vital-surface: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  --perf-vital-blur: 6px;
+  --perf-vital-max: 960px;
+  --perf-vital-demo: 320px;
+  --perf-vital-gap-x: 40px;
+  --perf-vital-gap-y: 10px;
+  --perf-demo-h: 200px;
+  --perf-demo-h-wide: 260px;
+  --fs-perf-vital-abbr: 56px;
+  --fs-perf-vital-abbr-phone: 44px;
+  --perf-vital-stroke-top: .45em;
+  --perf-vital-stroke-h: .52em;
+  --fs-perf-vital-title: 28px;
+  --fs-perf-vital-translation: 13px;
+  --fs-perf-vital-text: 15.5px;
+  --fs-perf-vital-update: 14px;
+  --fs-perf-update-tag: 11px;
+  --radius-perf-vital: 32px;
+  --radius-perf-vital-squircle: 48px;
+  --radius-perf-demo: 16px;
+  --radius-perf-demo-squircle: 26px;
+  --radius-perf-update: 14px;
+  --radius-perf-update-squircle: 22px;
+  --dur-perf-demo: 4.4s;
+  --perf-demo-ring: 28px;
+  --dur-perf-demo-ring: 1.4s;
+  --perf-demo-push: 66px;
+
+  /*
+  The cards pinned (components/perf-pin.css): the gap between them in the
+  row (perf-pin.js reads it to move the row card by card), the buttons' dot
+  and the current one's bar
+  */
+  --perf-pin-gap: 48px;
+  --perf-pin-dot: 12px;
+  --perf-pin-dot-current: 32px;
+
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
   --reveal-distance: 32px;
 

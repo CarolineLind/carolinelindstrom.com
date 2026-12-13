@@ -1,0 +1,209 @@
+/* --------------------------------------------------
+ * -------------------- PERF PIN --------------------
+ * -------------------------------------------------- */
+
+/*
+The Core Web Vitals cards pinned (decision 0031): on wide screens, with
+motion on, and only when every card fits, the section fills the window under
+the header and stays there while the page scrolls on; the scroll moves the
+cards sideways, one at a time, and dots morph behind them (js/perf-pin.js).
+Nothing listens to the wheel: the page scrolls as usual, so scrollbar, keys
+and trackpad all work, and the visitor can always scroll past.
+perf-pin.js adds .perf-vitals--pinned and the section's height; without it
+(no JavaScript, narrow screens, motion off, too little height) the head and
+the canvas are hidden and the cards stand one under the other
+(perf-vitals.css).
+*/
+
+.perf-pin__head,
+.perf-pin__dots {
+  display: none;
+}
+
+/* ---------------------- FRAME --------------------- */
+
+/*
+The section is as tall as the window's room times --perf-pin-length (set by
+perf-pin.js); its frame sticks under the header, as wide as the window, as
+tall as the room under the header
+*/
+.perf-vitals--pinned {
+  height: var(--perf-pin-height, auto);
+}
+
+.perf-vitals--pinned .perf-pin__stick {
+  position: sticky;
+  top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: calc(100svh - var(--header-height));
+  margin-left: calc(50% - 50vw);
+  overflow: clip;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* The dots, behind everything else in the frame */
+.perf-vitals--pinned .perf-pin__dots {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.perf-vitals--pinned .perf-pin__head,
+.perf-vitals--pinned .perf-pin__stick > .wp-block-group__inner-container {
+  position: relative;
+  z-index: var(--z-base);
+  width: min(100% - 2 * var(--gutter), var(--container-max) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* ---------------------- HEAD ---------------------- */
+
+.perf-vitals--pinned .perf-pin__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+}
+
+/*
+The words lie on the dots: the band's colour as a background, clipped to the
+letters, is what the contrast tests measure (axe can't see through a canvas;
+decision 0028)
+*/
+.perf-pin__eyebrow {
+  margin: 0;
+  background-color: var(--color-bg);
+  background-clip: text;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* The buttons and the counter on a see-through pill, as in the design */
+.perf-pin__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-right: calc(-1 * var(--space-2));
+  padding: 0 var(--space-4) 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(var(--perf-vital-blur));
+}
+
+/*
+Each button is 44 × 44 px (--tap-min) around the design's 12 px dot; the
+current one is a wide filled bar. The dot is the button's ::before
+*/
+.perf-pin__dot {
+  display: grid;
+  place-items: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.perf-pin__dot::before {
+  content: "";
+  width: var(--perf-pin-dot);
+  height: var(--perf-pin-dot);
+  border: 1.5px solid currentcolor;
+  border-radius: var(--radius-pill);
+  transition:
+    width var(--dur-base) var(--ease-in-out),
+    background-color var(--dur-base) var(--ease-in-out);
+}
+
+.perf-pin__dot:is(:hover, :focus-visible) {
+  color: var(--color-text);
+}
+
+.perf-pin__dot[aria-current="true"] {
+  color: var(--color-text);
+  cursor: default;
+}
+
+.perf-pin__dot[aria-current="true"]::before {
+  width: var(--perf-pin-dot-current);
+  background: currentcolor;
+}
+
+.perf-pin__count {
+  min-width: 7ch;
+  background-color: var(--color-bg);
+  background-clip: text;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  text-align: right;
+  color: var(--color-muted);
+}
+
+html:not(.js) .perf-pin__head {
+  display: none;
+}
+
+/* ---------------------- CARDS --------------------- */
+
+/*
+The cards in a row, each as wide as the row; perf-pin.js moves the row
+(transform) and fades the cards that aren't current
+*/
+.perf-vitals--pinned .perf-pin__stick > .wp-block-group__inner-container {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--perf-pin-gap);
+  min-height: 0;
+  padding-block: var(--space-6) var(--space-9);
+  will-change: transform;
+}
+
+/*
+Each card has a whole row's width to itself (perf-pin.js moves the row by
+that much), sitting at its left: the card is at most --perf-vital-max wide,
+and its right margin takes the rest
+*/
+.perf-vitals--pinned .perf-vital {
+  flex: 0 0 auto;
+  margin-right: calc(100% - min(100%, var(--perf-vital-max)));
+}
+
+/*
+The cards are a little see-through over the dots (Caroline's call), and axe
+can't see through a canvas. Their text gets the card's own colour as a
+background, clipped to the letters: invisible, but what the contrast tests
+measure (as the hero, decision 0028). Not the update's label, a pill with its
+own background
+*/
+.perf-vitals--pinned .perf-vital :is(p, h3):not(.perf-update p:first-child) {
+  background-color: var(--color-surface);
+  background-clip: text;
+}
+
+/*
+The heading and the abbreviation have short lines, and their letters reach
+past their boxes: axe then counts them as covered ("partially obscured").
+Padding with a matching negative margin makes the box cover the letters
+without moving anything (as the hero's title, --perf-title-pad-y)
+*/
+.perf-vitals--pinned .perf-vital__abbr {
+  padding-block: var(--perf-title-pad-y);
+  margin-block: calc(-1 * var(--perf-title-pad-y));
+}
+
+.perf-vitals--pinned .perf-vital h3 {
+  padding-block: var(--perf-title-pad-y);
+  margin-block: calc(var(--space-3) - var(--perf-title-pad-y)) calc(-1 * var(--perf-title-pad-y));
+}

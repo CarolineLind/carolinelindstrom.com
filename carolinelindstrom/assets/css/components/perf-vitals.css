@@ -1,0 +1,234 @@
+/* --------------------------------------------------
+ * ------------------ PERF VITALS -------------------
+ * -------------------------------------------------- */
+
+/*
+The three Core Web Vitals cards on "Prestanda" (a group with the class
+perf-vitals, one group per card; inc/performance-vitals.php adds the picture,
+.perf-vital and the abbreviation's class). As in the design: the picture of
+what the metric measures beside the text, the abbreviation large in the
+card's colour, and a dashed box for the update. The card is a little see-
+through with a blur, for the dots that move behind it when pinned (perf-pin.css).
+The layout is the design's pinned card (.pin-card), which it also uses when
+the cards stand one under the other: at most 960 px wide, the picture beside
+one column of text. The pictures
+loop with motion on; with motion off they stand still at their last step
+(loaded, open, pushed down). Only transform and opacity animate.
+Decision: docs/decisions/0031-perf-vitals.md.
+*/
+
+/* -------------------- SECTION --------------------- */
+
+.entry-content > .perf-vitals {
+  max-width: none;
+  margin-top: var(--space-10);
+  margin-bottom: var(--section-space);
+}
+
+.perf-pin__stick > .wp-block-group__inner-container {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ---------------------- CARD ---------------------- */
+
+/* Each card's colours: its ring colour for strokes, its pastel for fills and labels */
+.perf-vital--lcp {
+  --vital-ring: var(--color-ring-yellow);
+  --vital-pale: var(--color-yellow);
+}
+
+.perf-vital--fid {
+  --vital-ring: var(--color-ring-lilac);
+  --vital-pale: var(--color-lilac);
+}
+
+.perf-vital--cls {
+  --vital-ring: var(--color-ring-sky);
+  --vital-pale: var(--color-sky);
+}
+
+.perf-vital {
+  --vital-translation: var(--vital-pale);
+
+  container-type: inline-size;
+  width: min(100%, var(--perf-vital-max));
+  margin: 0;
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-perf-vital);
+  background: var(--perf-vital-surface);
+  backdrop-filter: blur(var(--perf-vital-blur));
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    border-color var(--dur-slow) var(--ease-out);
+}
+
+/* The design's padding: a little less on the picture's side */
+@media (width > 720px) {
+  .perf-vital {
+    padding: var(--space-7) var(--space-8) var(--space-7) var(--space-7);
+  }
+}
+
+.perf-vital > .wp-block-group__inner-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--perf-vital-gap-y) var(--perf-vital-gap-x);
+}
+
+.perf-vital > .wp-block-group__inner-container > * {
+  max-width: 68ch;
+  margin: 0;
+}
+
+/* On phones the picture is above the text, with a little more room under it */
+.perf-vital > .wp-block-group__inner-container > .perf-demo {
+  margin-bottom: var(--space-2);
+}
+
+/*
+The picture beside the text once the card has room (the design's card: a
+320 px picture, the text in one column). The picture spans every row, so
+rows without content must be 0 high: the row gap is 0 and the text is spaced
+with margins instead
+*/
+@container (width >= 640px) {
+  .perf-vital > .wp-block-group__inner-container {
+    grid-template-columns: minmax(0, var(--perf-vital-demo)) minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .perf-vital > .wp-block-group__inner-container > * {
+    grid-column: 2;
+  }
+
+  .perf-vital > .wp-block-group__inner-container > :not(.perf-demo, .perf-demo + *) {
+    margin-top: var(--perf-vital-gap-y);
+  }
+
+  .perf-vital > .wp-block-group__inner-container > .perf-demo {
+    grid-row: 1 / span 9;
+    grid-column: 1;
+    align-self: center;
+    height: var(--perf-demo-h-wide);
+    margin-bottom: 0;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .perf-vital {
+    border-radius: var(--radius-perf-vital-squircle);
+    corner-shape: squircle;
+  }
+}
+
+/* ---------------------- TEXT ---------------------- */
+
+/* The abbreviation: large in the card's pastel; in light mode dark, on a stroke of it */
+.perf-vital__abbr {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: var(--fs-perf-vital-abbr-phone);
+  font-weight: var(--fw-display);
+  letter-spacing: var(--ls-display);
+  line-height: 1;
+  color: var(--vital-pale);
+}
+
+/*
+In light mode the abbreviation is dark on a pastel stroke, as in the design,
+over the lower half of the capitals and a little below them, padding
+included (--perf-vital-stroke-top and -h, in em of the 1-high line). The
+stroke is an ::after in the flow, pulled up behind the letters with a negative margin: axe takes an
+absolutely placed pseudo-element that covers only part of the text, or a
+gradient, as "needs review", but ignores one in the flow (CLAUDE.md, Gotchas)
+*/
+[data-theme="light"] .perf-vital__abbr {
+  position: relative;
+  z-index: 0;
+  padding-inline: .08em;
+  color: var(--color-text);
+}
+
+[data-theme="light"] .perf-vital__abbr::after {
+  content: "";
+  position: relative;
+  z-index: -1;
+  display: block;
+  height: var(--perf-vital-stroke-h);
+  margin: calc(var(--perf-vital-stroke-top) - 1em) -.08em calc(1em - var(--perf-vital-stroke-top) - var(--perf-vital-stroke-h));
+  background: var(--vital-pale);
+}
+
+@media (width > 720px) {
+  .perf-vital__abbr {
+    font-size: var(--fs-perf-vital-abbr);
+  }
+}
+
+.perf-vital h3 {
+  font-size: var(--fs-perf-vital-title);
+}
+
+/*
+The translation: small mono, in the card's pastel; muted in light mode, no
+dark yellow (Caroline's call). Set on the card (CARD above), so the light
+rule doesn't compete with the paragraphs' own rules
+*/
+[data-theme="light"] .perf-vital {
+  --vital-translation: var(--color-muted);
+}
+
+.perf-vital h3 + p {
+  font-family: var(--font-mono);
+  font-size: var(--fs-perf-vital-translation);
+  line-height: 1.5;
+  color: var(--vital-translation);
+}
+
+.perf-vital h3 + p ~ p {
+  font-size: var(--fs-perf-vital-text);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* The update: a dashed box in the card's colour, its first paragraph a label */
+.perf-vital .perf-update {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) dashed var(--vital-ring);
+  border-radius: var(--radius-perf-update);
+  font-size: var(--fs-perf-vital-update);
+  line-height: 1.55;
+}
+
+.perf-update > .wp-block-group__inner-container > p {
+  display: inline;
+  margin: 0;
+}
+
+.perf-update > .wp-block-group__inner-container > p:first-child {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--vital-pale);
+  color: var(--color-ink-on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-perf-update-tag);
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+
+.perf-update > .wp-block-group__inner-container > p:first-child strong {
+  font-weight: inherit;
+}
+
+@supports (corner-shape: squircle) {
+  .perf-vital .perf-update {
+    border-radius: var(--radius-perf-update-squircle);
+    corner-shape: squircle;
+  }
+}

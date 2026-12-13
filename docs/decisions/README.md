@@ -36,3 +36,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0028](0028-perf-hero.md) | "Prestanda" hero: the field of stars in warp | 2026-12-13 |
 | [0029](0029-perf-banner.md) | "Prestanda" keyword band: loading rings that only transform | 2026-12-13 |
 | [0030](0030-perf-case.md) | "Prestanda" case sections: heading and logo beside the text | 2026-12-13 |
+| [0031](0031-perf-vitals.md) | "Prestanda": the Core Web Vitals cards | 2026-12-13 |

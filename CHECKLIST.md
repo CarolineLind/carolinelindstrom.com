@@ -179,6 +179,8 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] The keyword band under the hero, with loading rings that only transform (decision 0029)
   - [x] "Proteinbolaget" and the "Core Web Vitals" intro: heading and logo beside the text (decision 0030)
   - [x] Content (Caroline): the logo as the heading (an inline image in the h2, alt text "Proteinbolaget"), then remove the Image block
+  - [x] Core Web Vitals cards, step 1: the cards with their animated pictures (decision 0031)
+  - [x] Core Web Vitals cards, step 2: pinned, the page's scroll moves them sideways, dots morphing behind (decision 0031)
 - [ ] Frontend lead
 - [ ] Integritetspolicy
 - [ ] 404

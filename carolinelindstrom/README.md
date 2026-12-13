@@ -73,6 +73,7 @@ carolinelindstrom/
 │   ├── accessibility-result.php Tillgänglighet: the link with an arrow in "Avslutningsvis"
 │   ├── accessibility-cards.php Tillgänglighet: the cards in "Föreläsningar & webbinarier" and "Mina favoriter"
 │   ├── performance-page.php  Prestanda: Customizer fields for the hero, lazy content images
+│   ├── performance-vitals.php Prestanda: the Core Web Vitals cards' pictures
 │   ├── page-meta.php         Word count and reading time for the row above a page
 │   ├── doodles.php           Hand-drawn SVG doodles for the banner, the cards and the hero
 │   ├── code-editor.php       The code editor's lines and file tree
@@ -94,7 +95,7 @@ carolinelindstrom/
     │   ├── base/             tokens, reset, typography, utilities
     │   ├── layout/           header, footer, content
     │   └── components/       One file per component
-    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only), a11y-hero.js (Tillgänglighet only), perf-hero.js (Prestanda only); vendor/three.min.js (trimmed three.js, MIT)
+    ├── js/                   preferences.js (dialog), header.js (toggles, mobile menu), footer.js (reveal, animations on scroll), start-hero.js, read-more.js and code-editor.js (start page only), about-hero.js, about-skills.js and photo-zoom.js (Om mig only), a11y-hero.js (Tillgänglighet only), perf-hero.js and perf-pin.js (Prestanda only); vendor/three.min.js (trimmed three.js, MIT)
     ├── images/skills/        The Färdigheter stickers (WebP)
     ├── fonts/                Self-hosted woff2 files and their licenses
     └── icons/                favicon.svg (light/dark) and its PNG versions; social/ brand icons (MIT); people/ the Tillgänglighet orbit's people (Material Symbols, Apache 2.0)
@@ -229,6 +230,18 @@ Why it's built this way: [docs/decisions/0029-perf-banner.md](../docs/decisions/
 - **How it's built:** `components/perf-case.css`. From 720 px the heading and the logo float in the first column (`--perf-case-side`, a third), and the text runs beside them. The logo is at most `--perf-case-logo-max` (280 px) wide, with square corners. With motion on the blocks slide up as they scroll in (`reveal.css`).
 
 Why it's built this way: [docs/decisions/0030-perf-case.md](../docs/decisions/0030-perf-case.md).
+
+## "Prestanda": Core Web Vitals cards
+
+Three cards, one per metric: a small animated picture of what it measures beside the text, the abbreviation large in the card's colour, an update in a dashed box.
+
+- **Structure in the editor:** a Group with the class `perf-vitals` holding one Group per card: a paragraph with only the abbreviation (`LCP`, `FID`, `INP` or `CLS`), the h3, the translation, the text, and optionally a Group with the class `perf-update` (its first paragraph, in bold, becomes the label).
+- **What the theme adds** (`inc/performance-vitals.php`, a `render_block` filter): it recognises a card by its abbreviation and adds the picture (`clind_vital_demo()`, hidden from screen readers), hides the big abbreviation from screen readers and puts it hidden before the heading ("LCP – Largest Contentful Paint"). The colour follows the metric: LCP yellow, FID lilac, CLS sky.
+- **How it's built:** `components/perf-vitals.css` (cards at most 960 px wide, the picture beside one column of text from a card width of 640 px, a container query) and `components/perf-demo.css` (the pictures). The pictures loop with motion on and animate only `transform` and `opacity`; their resting styles are the last step, which is what shows with motion off. The rings are the keyword band's (`clind_loading_ring()` in `inc/template-tags.php`).
+
+- **Pinned** (`components/perf-pin.css`, `assets/js/perf-pin.js`): wider than 1000 px, with motion on, and when every card fits, the section fills the window under the header and stays while the page scrolls on; the scroll moves the cards sideways one at a time, and dots behind them morph from a wave (LCP) to a landscape (FID) to a grid (CLS). The theme wraps the cards in a frame with the canvas and a head (the buttons "Visa LCP" … and a counter; `clind_vitals_render_section()`). `perf-pin.js` tries the pinned layout and keeps it only if the tallest card fits; otherwise, without JavaScript and with motion off, the cards stand one under the other. Tune it in `perf-pin.js` (`LENGTH`, `HOLD`) and `tokens.css` (`--perf-pin-gap`, the buttons' dot).
+
+Why it's built this way: [docs/decisions/0031-perf-vitals.md](../docs/decisions/0031-perf-vitals.md).
 
 ## "Ta till exempel undertexter" (Tillgänglighet)
 

@@ -36,19 +36,12 @@ $clind_colors       = array( 'yellow', 'lilac', 'sky' );
 						<?php echo esc_html( $clind_word ); ?>
 						<?php
 						$clind_color = $clind_colors[ $clind_i % 3 ];
-						if ( 'ring' === $clind_mark ) :
-							/* A loading ring that fills as it turns; only transforms move (keyword-ring.css) */
-							?>
-							<span class="keyword-ring keyword-ring--<?php echo esc_attr( $clind_color ); ?>" aria-hidden="true">
-								<span class="keyword-ring__spin">
-									<span class="keyword-ring__half keyword-ring__half--right"><span class="keyword-ring__fill"><span class="keyword-ring__arc"></span></span></span>
-									<span class="keyword-ring__half keyword-ring__half--left"><span class="keyword-ring__fill"><span class="keyword-ring__arc"></span></span></span>
-									<span class="keyword-ring__cap"><span class="keyword-ring__arc"></span></span>
-								</span>
-							</span>
-						<?php else : ?>
-							<?php clind_doodle( $clind_doodle_names[ $clind_i % 4 ], 'keyword-banner__doodle keyword-banner__doodle--' . $clind_color ); ?>
-						<?php endif; ?>
+						if ( 'ring' === $clind_mark ) {
+							echo clind_loading_ring( $clind_color ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup, the class escaped inside
+						} else {
+							clind_doodle( $clind_doodle_names[ $clind_i % 4 ], 'keyword-banner__doodle keyword-banner__doodle--' . $clind_color );
+						}
+						?>
 					</li>
 				<?php endforeach; ?>
 			</ul>
