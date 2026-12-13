@@ -175,8 +175,8 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [ ] Discuss: a fade-in for sections as they scroll in (the design's `reveal`)
 - [ ] Prestanda
   - [x] Hero: the h1 and two paragraphs on a field of stars in warp, on a band that stays dark in light mode, 90 % of the screen (decision 0028)
-  - [ ] Review (Caroline): the hero on a real phone (scroll warp with touch), in Safari and Firefox, with VoiceOver, and with 200 % text zoom (do the outlines hold?)
-  - [ ] The keyword band under the hero (reuse the start page's `keyword-banner`)
+  - [x] Review (Caroline): the hero on a real phone (scroll warp with touch), in Safari and Firefox, with VoiceOver, and with 200 % text zoom (do the outlines hold?)
+  - [x] The keyword band under the hero, with loading rings that only transform (decision 0029)
 - [ ] Frontend lead
 - [ ] Integritetspolicy
 - [ ] 404

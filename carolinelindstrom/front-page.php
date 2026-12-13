@@ -16,7 +16,14 @@ while ( have_posts() ) {
 	/* The hero and the banner fill the first screen together on desktop (start-hero.css, TALL) */
 	echo '<div class="start-top">';
 	get_template_part( 'template-parts/front/hero' );
-	get_template_part( 'template-parts/front/banner' );
+	get_template_part(
+		'template-parts/content/keyword-banner',
+		null,
+		array(
+			'words' => clind_banner_words(),
+			'mark'  => 'doodle',
+		)
+	);
 	echo '</div>';
 	get_template_part( 'template-parts/front/read-more' );
 	get_template_part( 'template-parts/front/code-editor' );

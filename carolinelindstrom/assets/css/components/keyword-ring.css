@@ -1,0 +1,203 @@
+/* --------------------------------------------------
+ * ------------------ KEYWORD RING ------------------
+ * -------------------------------------------------- */
+
+/*
+The loading ring after each keyword in the band on "Prestanda"
+(template-parts/content/keyword-banner.php, 'mark' => 'ring'). The design draws
+it with a conic-gradient and an animated @property angle, which repaints every
+ring on every frame. Here only transforms move, which the browser can run on
+the compositor without painting (decision 0029): in each half of the ring a
+clipped box holding the whole ring turns in from the other side, around the
+ring's centre (the right half fills first, then the left), and the whole ring
+turns while it fills. The boxes have straight edges, which lie exactly on the
+halves' edges when a half is empty or full, so no seam or sliver shows.
+The faint track around is a static inset shadow.
+With motion off the ring stands still, full. Decoration: aria-hidden.
+*/
+
+.keyword-ring {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--keyword-ring-size);
+  height: var(--keyword-ring-size);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--keyword-ring-width) color-mix(in srgb, var(--ring-color) var(--keyword-ring-track), transparent);
+}
+
+.keyword-ring--yellow {
+  --ring-color: var(--color-ring-yellow);
+}
+
+.keyword-ring--lilac {
+  --ring-color: var(--color-ring-lilac);
+}
+
+.keyword-ring--sky {
+  --ring-color: var(--color-ring-sky);
+}
+
+/* The whole ring turns while it fills; each ring a little out of step with the one before */
+.keyword-ring__spin {
+  position: absolute;
+  inset: 0;
+  animation: keyword-ring-spin var(--dur-keyword-ring) infinite;
+  animation-delay: calc(var(--i, 0) * var(--keyword-ring-stagger));
+}
+
+/* ---------------------- HALVES -------------------- */
+
+/* Each half of the ring shows only what turns into it */
+.keyword-ring__half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.keyword-ring__half--right {
+  left: 50%;
+}
+
+.keyword-ring__half--left {
+  left: 0;
+}
+
+/*
+A box as big as a half, holding the whole ring, that starts in the other
+half and turns into this one around the ring's centre. At rest (and with
+motion off) it has turned all the way: a full ring
+*/
+.keyword-ring__fill {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: rotate(180deg);
+  animation: var(--dur-keyword-ring) infinite;
+  animation-delay: calc(var(--i, 0) * var(--keyword-ring-stagger));
+}
+
+.keyword-ring__half--right .keyword-ring__fill {
+  left: -100%;
+  transform-origin: 100% 50%;
+  animation-name: keyword-ring-right;
+}
+
+.keyword-ring__half--left .keyword-ring__fill {
+  left: 100%;
+  transform-origin: 0 50%;
+  animation-name: keyword-ring-left;
+}
+
+/* The whole ring in the box, in its place around the centre */
+.keyword-ring__arc {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--keyword-ring-width) var(--ring-color);
+}
+
+.keyword-ring__half--left .keyword-ring__arc {
+  left: -100%;
+}
+
+/*
+The right half again, once it's full, reaching a hair into the left half: it
+covers the seam where the two halves meet, which would otherwise show as a
+faint line while the ring turns (both edges are softened, and two half-covered
+pixels don't add up to a whole). Its own edge lies on yellow, so it never shows.
+Shown with opacity, which the compositor runs too
+*/
+.keyword-ring__cap {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--keyword-ring-overlap));
+  width: calc(50% + var(--keyword-ring-overlap));
+  height: 100%;
+  overflow: hidden;
+  animation: keyword-ring-cap var(--dur-keyword-ring) infinite;
+  animation-delay: calc(var(--i, 0) * var(--keyword-ring-stagger));
+}
+
+.keyword-ring__cap .keyword-ring__arc {
+  left: calc(var(--keyword-ring-overlap) - var(--keyword-ring-size) / 2);
+  width: var(--keyword-ring-size);
+}
+
+/* -------------------- MOTION ---------------------- */
+
+/*
+One loop, as in the design: the ring fills in the first 65 % while it turns
+200°, then turns the rest of the way full, and starts over empty. The fill
+eases in through the right half and out through the left, so together they
+make one --ease-in-out
+*/
+@keyframes keyword-ring-spin {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  65% {
+    transform: rotate(200deg);
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes keyword-ring-right {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: var(--ease-in);
+  }
+
+  32.5%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes keyword-ring-left {
+  0%,
+  32.5% {
+    transform: rotate(0deg);
+    animation-timing-function: var(--ease-out);
+  }
+
+  65%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+/* Hidden until the right half is full, then there for the rest of the loop */
+@keyframes keyword-ring-cap {
+  0%,
+  32.4% {
+    opacity: 0;
+  }
+
+  32.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .keyword-ring {
+    box-shadow: none;
+  }
+
+  .keyword-ring__arc {
+    box-shadow: none;
+    border: var(--keyword-ring-width) solid CanvasText;
+  }
+}

@@ -28,7 +28,7 @@ function clind_perf_customize( $wp_customize ) {
 		'clind_perf',
 		array(
 			'title'       => __( 'Prestanda', 'carolinelindstrom' ),
-			'description' => __( 'Överst på sidan Prestanda: rubriken och de två styckena ovanpå stjärnfältet.', 'carolinelindstrom' ),
+			'description' => __( 'Överst på sidan Prestanda: rubriken och de två styckena ovanpå stjärnfältet, och orden i bandet under.', 'carolinelindstrom' ),
 			'priority'    => 153,
 		)
 	);
@@ -57,8 +57,38 @@ function clind_perf_customize( $wp_customize ) {
 			)
 		);
 	}
+
+	$wp_customize->add_setting(
+		'clind_perf_words',
+		array(
+			'default'           => clind_perf_default_words(),
+			'sanitize_callback' => 'sanitize_textarea_field',
+		)
+	);
+	$wp_customize->add_control(
+		'clind_perf_words',
+		array(
+			'label'   => __( 'Nyckelord i bandet, ett per rad', 'carolinelindstrom' ),
+			'section' => 'clind_perf',
+			'type'    => 'textarea',
+		)
+	);
 }
 add_action( 'customize_register', 'clind_perf_customize' );
+
+/*
+The keywords in the band under the hero, as in the design. FID stays,
+though INP has replaced it: the page tells what was measured then (Caroline's call)
+*/
+function clind_perf_default_words() {
+	return implode( "\n", array( 'Web Vitals', 'LCP', 'FID', 'CLS', __( 'prestanda', 'carolinelindstrom' ), __( 'laddningstid', 'carolinelindstrom' ) ) );
+}
+
+/* The band's keywords: one per line in Customize, empty lines skipped */
+function clind_perf_words() {
+	$words = preg_split( '/\R/', (string) get_theme_mod( 'clind_perf_words', clind_perf_default_words() ) );
+	return array_values( array_filter( array_map( 'trim', $words ), 'strlen' ) );
+}
 
 /* Everything the hero shows, ready to escape and print */
 function clind_perf_content() {

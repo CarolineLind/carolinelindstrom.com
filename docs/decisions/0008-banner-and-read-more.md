@@ -42,7 +42,7 @@ The notebook is decoration (`aria-hidden`) and is skipped by the tests (above). 
 
 | What | Where |
 | --- | --- |
-| Markup | `carolinelindstrom/template-parts/front/banner.php`, `carolinelindstrom/template-parts/front/read-more.php` |
+| Markup | `carolinelindstrom/template-parts/content/keyword-banner.php` (shared with "Prestanda", 0029), `carolinelindstrom/template-parts/front/read-more.php` |
 | Words, menu, excerpts, cover words | `carolinelindstrom/inc/start-page.php`, `carolinelindstrom/inc/setup.php` |
 | Doodles | `carolinelindstrom/inc/doodles.php` |
 | Styles | `carolinelindstrom/assets/css/components/keyword-banner.css`, `read-more.css` (carousel), `notebook.css` (the book) |

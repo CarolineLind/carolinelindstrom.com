@@ -34,3 +34,4 @@ Add a new file with the next number when a decision is made that someone might q
 | [0026](0026-a11y-zoom-modes.md) | "Tillgänglighet": zoomed images and the zoom test in full screen mode | 2026-12-13 |
 | [0027](0027-a11y-zoom-templates.md) | "Testa själv": the old and the new template, test modes and status line | 2026-12-13 |
 | [0028](0028-perf-hero.md) | "Prestanda" hero: the field of stars in warp | 2026-12-13 |
+| [0029](0029-perf-banner.md) | "Prestanda" keyword band: loading rings that only transform | 2026-12-13 |

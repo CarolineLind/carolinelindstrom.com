@@ -380,6 +380,19 @@ Breakpoints (media queries can't read variables):
   --dur-doodle: .7s;
 
   /*
+  The keyword band on "Prestanda" (components/keyword-ring.css): the loading
+  ring after each word, its line, how faint its track is, one fill-and-turn
+  (the design's 2.6 s), how far each ring is out of step with the one
+  before, and how far the seam's cover reaches over. Slow decoration that loops, paused with motion off
+  */
+  --keyword-ring-size: 28px;
+  --keyword-ring-width: 5px;
+  --keyword-ring-track: 16%;
+  --dur-keyword-ring: 2.6s;
+  --keyword-ring-stagger: -.45s;
+  --keyword-ring-overlap: 1px;
+
+  /*
   "Läs vidare" notebooks: the book tilts and the cover opens with a soft
   overshoot (gentler than --ease-spring, see 0008); then the doodle on the
   page is drawn, and makes its move once drawn

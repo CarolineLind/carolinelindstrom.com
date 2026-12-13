@@ -83,12 +83,12 @@ carolinelindstrom/
 ├── template-parts/
 │   ├── header/               Menu, menu button and toggles
 │   ├── footer/               Contact block and footer links
-│   ├── front/                Start page sections (hero, keyword banner, Läs vidare, code editor)
+│   ├── front/                Start page sections (hero, Läs vidare, code editor)
 │   ├── about/                The Om mig hero, its stickers, and the Färdigheter laptop
 │   ├── accessibility/        The Tillgänglighet hero
 │   ├── performance/          The Prestanda hero
 │   ├── sky.php               Dots and twinkling stars behind a section
-│   └── content/              Page content and post lists
+│   └── content/              Page content, reading time and the keyword band (start page, Prestanda)
 └── assets/
     ├── css/
     │   ├── base/             tokens, reset, typography, utilities
@@ -210,6 +210,16 @@ The h1 and two paragraphs straight on a field of stars: stars in yellow, lilac a
 - **Tune it in `tokens.css`:** `--perf-screen-share` (how much of the screen), `--perf-phone-room` (the stars' room under the text on phones), `--perf-shadow-soft` (the soft shadow), `--perf-stars-mask` (how the stars fade toward the text).
 
 Why it's built this way: [docs/decisions/0028-perf-hero.md](../docs/decisions/0028-perf-hero.md).
+
+## "Prestanda" keyword band
+
+Under the hero, the start page's keyword band with a loading ring after each word: it fills while it turns, each ring a little out of step.
+
+- **Change the keywords** under **Appearance → Customize → "Prestanda"**, one per line.
+- **How it's built:** both pages use `template-parts/content/keyword-banner.php`, with `'mark' => 'doodle'` (start page) or `'ring'` (Prestanda). The loop is `keyword-banner.css`; the ring is `keyword-ring.css`. Only `transform` and `opacity` move: each half of the ring is clipped, and a copy of the ring turns into it from the other side, first the right half, then the left; a small cover hides the seam once the right half is full. With motion off the rings are full.
+- **Tune it in `tokens.css`:** `--keyword-ring-size`, `--keyword-ring-width`, `--keyword-ring-track` (how faint the track is), `--dur-keyword-ring`, `--keyword-ring-stagger`.
+
+Why it's built this way: [docs/decisions/0029-perf-banner.md](../docs/decisions/0029-perf-banner.md).
 
 ## "Ta till exempel undertexter" (Tillgänglighet)
 

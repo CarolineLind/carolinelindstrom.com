@@ -36,6 +36,7 @@ function clind_enqueue_styles() {
 		'cl-hero-shapes' => 'assets/css/components/hero-shapes.css',
 		'cl-hero-scroll' => 'assets/css/components/start-hero-scroll.css',
 		'cl-banner'      => 'assets/css/components/keyword-banner.css',
+		'cl-banner-ring' => 'assets/css/components/keyword-ring.css',
 		'cl-read-more'   => 'assets/css/components/read-more.css',
 		'cl-read-pin'    => 'assets/css/components/read-more-pin.css',
 		'cl-notebook'    => 'assets/css/components/notebook.css',
