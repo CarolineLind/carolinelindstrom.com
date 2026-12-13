@@ -3,18 +3,21 @@
  * -------------------------------------------------- */
 
 /*
-Zoomed polaroids on "Om mig" (inc/photo-zoom.php, components/photo-zoom.css):
-	Each polaroid with a photo gets the magnifier button from the template.
-	It opens the modal dialog with a copy of the polaroid: the photo's largest
-	file, uncropped, and the same caption and tape. The polaroid on the page is
-	hidden meanwhile, so it looks as if it has moved.
+Zoomed photos (inc/photo-zoom.php, components/photo-zoom.css): polaroids on
+"Om mig", images on "Tillgänglighet". The dialog names the photos to zoom
+(data-zoom-targets); its class says how they look zoomed.
+	Each photo gets the magnifier button from the template. It opens the
+	modal dialog with a copy of the photo: its largest file, uncropped, and the
+	same caption (links included), tape and button colour (--tape, --zoom-tint). The photo on
+	the page is hidden meanwhile, so it looks as if it has moved.
 	With motion on, a view transition moves it there and back: the frame,
 	photo, caption and button each have a name ("photo-zoom-frame" and so on)
-	on the polaroid before the change and on the copy after it.
+	on the photo before the change and on the copy after it.
 	Without view transitions, or with motion off, it simply changes.
-	Escape, the close button and a click beside the polaroid close it, and
+	Escape, the close button and a click beside the photo close it, and
 	focus goes back to the magnifier (the dialog does that).
-Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.php).
+Decisions: docs/decisions/0016-photo-zoom.md, 0026-a11y-zoom-modes.md.
+Loaded on Om mig and Tillgänglighet (inc/enqueue.php).
 */
 (function () {
 	'use strict';
@@ -27,13 +30,13 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		return;
 	}
 
-	var polaroid = dialog.querySelector('.photo-zoom__polaroid');
+	var frame = dialog.querySelector('.photo-zoom__frame');
 	var zoomImg = dialog.querySelector('.photo-zoom__img');
 	var zoomCaption = dialog.querySelector('.photo-zoom__caption');
 	var closeButton = dialog.querySelector('.photo-zoom__button--close');
 	var NAME = 'photo-zoom';
 
-	/* The polaroid on the page that is zoomed now, and whether a move is under way */
+	/* The photo on the page that is zoomed now, and whether a move is under way */
 	var current = null;
 	var opener = null;
 	var busy = false;
@@ -82,7 +85,7 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		var ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
 		var caption = captionOf(photo);
 		var text = caption ? caption.textContent.trim() : '';
-		var tape = getComputedStyle(photo).getPropertyValue('--tape').trim();
+		var style = getComputedStyle(photo);
 
 		/* The file shown now first (already loaded), then the large one when it is ready */
 		zoomImg.src = img.currentSrc || img.src;
@@ -90,14 +93,44 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		zoomImg.style.setProperty('--zoom-ratio', ratio);
 		zoomImg.style.setProperty('--zoom-w', file.width ? file.width + 'px' : '100vw');
 
-		zoomCaption.textContent = text;
+		/*
+		A copy of the caption's content, not only its text, so links stay
+		links. Ids are dropped, so none is on the page twice
+		*/
+		zoomCaption.replaceChildren();
+
+		if (caption) {
+			caption.childNodes.forEach(function (node) {
+				var copy = node.cloneNode(true);
+
+				if (copy.nodeType === Node.ELEMENT_NODE) {
+					copy.removeAttribute('id');
+					copy.querySelectorAll('[id]').forEach(function (el) {
+						el.removeAttribute('id');
+					});
+				}
+				zoomCaption.appendChild(copy);
+			});
+
+			/* Spaces at the ends would show between the dot and the text */
+			[zoomCaption.firstChild, zoomCaption.lastChild].forEach(function (node, end) {
+				if (node && node.nodeType === Node.TEXT_NODE) {
+					node.textContent = end ? node.textContent.trimEnd() : node.textContent.trimStart();
+				}
+			});
+		}
 		zoomCaption.hidden = !text;
 
-		if (tape) {
-			polaroid.style.setProperty('--tape', tape);
-		} else {
-			polaroid.style.removeProperty('--tape');
-		}
+		/* The tape's and the button's colour, as on the page */
+		['--tape', '--zoom-tint'].forEach(function (prop) {
+			var value = style.getPropertyValue(prop).trim();
+
+			if (value) {
+				frame.style.setProperty(prop, value);
+			} else {
+				frame.style.removeProperty(prop);
+			}
+		});
 
 		if (file.url === zoomImg.src) {
 			return Promise.resolve();
@@ -167,6 +200,21 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 	change in between. direction ("opening" or "closing") goes on <html> while
 	it runs: the photo shows only its larger snapshot (photo-zoom.css)
 	*/
+	/*
+	The photo's corners before and after, for the CSS to animate between
+	(photo-zoom.css, "THE MOVE"): without them the moving photo has the
+	group's corners, and the real ones snap in at the end. A dialog that
+	isn't open yet still has its computed corners
+	*/
+	var corners = function (from, to) {
+		var before = getComputedStyle(from.img);
+		var after = getComputedStyle(to.img);
+
+		root.style.setProperty('--zoom-radius-from', before.borderTopLeftRadius);
+		root.style.setProperty('--zoom-radius-to', after.borderTopLeftRadius);
+		root.style.setProperty('--zoom-corner', after.getPropertyValue('corner-shape') || 'round');
+	};
+
 	var move = function (from, to, direction, change) {
 		var animate = root.getAttribute('data-motion') === 'on' && typeof document.startViewTransition === 'function';
 
@@ -181,6 +229,7 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		}
 
 		root.setAttribute('data-photo-zoom', direction);
+		corners(from, to);
 		name(from, true);
 
 		var transition = document.startViewTransition(function () {
@@ -192,6 +241,9 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		return transition.finished.catch(function () {}).then(function () {
 			name(to, false);
 			root.removeAttribute('data-photo-zoom');
+			['--zoom-radius-from', '--zoom-radius-to', '--zoom-corner'].forEach(function (prop) {
+				root.style.removeProperty(prop);
+			});
 		});
 	};
 
@@ -204,7 +256,7 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		opener = button;
 
 		fill(photo).then(function () {
-			return move(parts(photo, button), parts(polaroid, closeButton), 'opening', function () {
+			return move(parts(photo, button), parts(frame, closeButton), 'opening', function () {
 				photo.setAttribute('data-zoomed', '');
 				dialog.showModal();
 				closeButton.focus();
@@ -222,7 +274,7 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 
 		var photo = current;
 
-		move(parts(polaroid, closeButton), parts(photo, opener), 'closing', function () {
+		move(parts(frame, closeButton), parts(photo, opener), 'closing', function () {
 			/* Shown first, so focus can go back to the magnifier inside it */
 			photo.removeAttribute('data-zoomed');
 			dialog.close();
@@ -235,8 +287,9 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 
 	/* -------------------- EVENTS ---------------------- */
 
-	document.querySelectorAll('[data-about-photo], .about-polaroid').forEach(function (photo) {
-		if (!photo.querySelector('img')) {
+	document.querySelectorAll(dialog.getAttribute('data-zoom-targets')).forEach(function (photo) {
+		/* An image that is a link already does something when clicked */
+		if (!photo.querySelector('img') || photo.querySelector('a img')) {
 			return;
 		}
 
@@ -255,7 +308,7 @@ Decision: docs/decisions/0016-photo-zoom.md. Loaded on Om mig only (inc/enqueue.
 		close();
 	});
 
-	/* A click beside the polaroid lands on the dialog itself */
+	/* A click beside the photo lands on the dialog itself */
 	dialog.addEventListener('click', function (event) {
 		if (event.target === dialog) {
 			close();

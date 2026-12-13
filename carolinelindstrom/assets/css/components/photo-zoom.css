@@ -3,19 +3,22 @@
  * -------------------------------------------------- */
 
 /*
-Zoomed polaroids on "Om mig" (inc/photo-zoom.php, js/photo-zoom.js): a round
-magnifier on each polaroid's lower right corner moves the polaroid to the
-middle of the window at the photo's full size, uncropped, with the page dimmed
-a little behind it. The move is a view transition: the browser animates the
-polaroid from its place to the dialog, so it looks like the photo itself moves.
-Decision: docs/decisions/0016-photo-zoom.md.
+Zoomed photos (inc/photo-zoom.php, js/photo-zoom.js): a round magnifier on
+each photo's lower right corner moves the photo to the middle of the window
+at its full size, uncropped, with the page dimmed a little behind it. The
+move is a view transition: the browser animates the photo from its place to
+the dialog, so it looks like the photo itself moves.
+On "Om mig" the photos are polaroids, zoomed in the same white frame. On
+"Tillgänglighet" the images zoom without a frame (.photo-zoom--plain, at
+the end of the file).
+Decisions: docs/decisions/0016-photo-zoom.md, 0026-a11y-zoom-modes.md.
 */
 
 /* -------------------- BUTTONS --------------------- */
 
 /*
 The magnifier, and the close button in the same place on the zoomed polaroid:
-a small disc in the tape's colour, in the white frame's lower right corner,
+a small disc in the tape's colour (or --zoom-tint), in the white frame's lower right corner,
 beside the caption. The dark icon is what identifies it (3:1 and more against
 the disc and the white, WCAG 1.4.11), so the pale disc can stay discreet.
 The visible disc is --zoom-button; the ::after reaches the 44 px target
@@ -33,7 +36,7 @@ The visible disc is --zoom-button; the ::after reaches the 44 px target
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--tape, var(--color-sky));
+  background: var(--zoom-tint, var(--tape, var(--color-sky)));
   color: var(--color-polaroid-text);
   cursor: zoom-in;
   transition: transform var(--dur-fast) var(--ease-spring);
@@ -110,7 +113,7 @@ is in the browser's top layer; the z-index is for axe (CLAUDE.md, Gotchas)
 /* ------------------- POLAROID --------------------- */
 
 /* The same white frame, tape and caption as the polaroids on the page (about-story.css) */
-.photo-zoom__polaroid {
+.photo-zoom__frame {
   position: relative;
   margin: 0;
   padding: 12px 12px 16px;
@@ -122,12 +125,12 @@ is in the browser's top layer; the z-index is for axe (CLAUDE.md, Gotchas)
 }
 
 /* Without a caption, room for the close button, as on the page */
-.photo-zoom__polaroid:has(.photo-zoom__caption[hidden]) {
+.photo-zoom__frame:has(.photo-zoom__caption[hidden]) {
   padding-bottom: calc(var(--zoom-button) + 2 * var(--zoom-button-inset));
 }
 
 /* The tape in the flow, as in about-story.css (axe and small captions, CLAUDE.md, Gotchas) */
-.photo-zoom__polaroid::before {
+.photo-zoom__frame::before {
   position: relative;
   z-index: 1;
   display: block;
@@ -209,12 +212,33 @@ pseudo-element), and the script never nests there
 The photo: only the larger, uncropped snapshot, cropped to the moving box
 (object-fit: cover). At the small end that crop is exactly the square on
 the page, so the crop widens or narrows as it moves, without a crossfade.
-The group is the photo's own box and clips it, so a wide photo never
-reaches over the frame's white edge (the frame only clips at its outside)
+The image pair fills the photo's own box and clips it, so a wide photo
+never reaches over the frame's white edge (the frame only clips at its
+outside). Its corners turn from the photo's on the page to the zoomed
+one's (--zoom-radius-from and -to, and the shape --zoom-corner, from
+js/photo-zoom.js). The pair, not the group: the group runs the browser's
+own move, which an animation of ours would replace
 */
-::view-transition-group(photo-zoom-img) {
+html[data-photo-zoom]::view-transition-image-pair(photo-zoom-img) {
   overflow: clip;
-  border-radius: 3px;
+  border-radius: var(--zoom-radius-to);
+  animation: photo-zoom-corners var(--dur-slide) var(--ease-in-out) both;
+}
+
+@supports (corner-shape: squircle) {
+  html[data-photo-zoom]::view-transition-image-pair(photo-zoom-img) {
+    corner-shape: var(--zoom-corner, round);
+  }
+}
+
+@keyframes photo-zoom-corners {
+  from {
+    border-radius: var(--zoom-radius-from);
+  }
+
+  to {
+    border-radius: var(--zoom-radius-to);
+  }
 }
 
 ::view-transition-old(photo-zoom-img),
@@ -229,4 +253,153 @@ reaches over the frame's white edge (the frame only clips at its outside)
 html[data-photo-zoom="opening"]::view-transition-old(photo-zoom-img),
 html[data-photo-zoom="closing"]::view-transition-new(photo-zoom-img) {
   opacity: 0;
+}
+
+/* ----------------- TILLGÄNGLIGHET ----------------- */
+
+/*
+The images in "Undertexter", the case sections and "Avslutningsvis": a
+larger disc on the image's lower right corner, in a colour of its own on
+each. The figure becomes a grid, so the button shares the image's cell
+(the caption, if any, keeps its row below) and needs no position: absolute
+*/
+.a11y-subtitles .wp-block-image {
+  --zoom-tint: var(--color-zoom-subtitles);
+}
+
+.a11y-case .wp-block-image {
+  --zoom-tint: var(--color-zoom-case);
+}
+
+.a11y-result .wp-block-image {
+  --zoom-tint: var(--color-zoom-result);
+}
+
+.wp-block-image:has(> .photo-zoom__button) {
+  --zoom-button: var(--zoom-plain-button);
+  --zoom-button-inset: var(--zoom-plain-button-inset);
+
+  display: grid;
+}
+
+.wp-block-image:has(> .photo-zoom__button) > img,
+.wp-block-image > .photo-zoom__button {
+  grid-area: 1 / 1;
+}
+
+.wp-block-image > .photo-zoom__button,
+.photo-zoom--plain .photo-zoom__button {
+  position: relative;
+  inset: auto;
+  place-self: end;
+  margin: var(--zoom-button-inset);
+}
+
+/* ------------------ PLAIN DIALOG ------------------ */
+
+/*
+Zoomed without a frame: the image with the page's rounded corners and its
+caption below as the label on the page (dot, edge, links), on the page's
+colour, so its contrast doesn't depend on the page behind the dimming. The close button sits on the image's corner,
+where the magnifier was
+*/
+.photo-zoom--plain {
+  --zoom-button: var(--zoom-plain-button);
+  --zoom-button-inset: var(--zoom-plain-button-inset);
+  --zoom-frame-x: 0px;
+  --zoom-frame-y: var(--zoom-plain-frame-y);
+}
+
+/* Two classes on the dialog: as strong as the polaroid's padding rule without a caption, above */
+.photo-zoom.photo-zoom--plain .photo-zoom__frame {
+  display: grid;
+
+  /* As wide as the image: a long caption wraps rather than widening the frame */
+  grid-template-columns: min-content;
+  justify-items: center;
+  padding: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.photo-zoom--plain .photo-zoom__frame::before {
+  content: none;
+}
+
+.photo-zoom--plain .photo-zoom__img,
+.photo-zoom--plain .photo-zoom__button {
+  grid-area: 1 / 1;
+}
+
+/*
+The column is as wide as the image (min-content), so reset.css's
+max-width: 100% would shrink it to nothing; its width's min() already keeps
+it inside the window
+*/
+.photo-zoom--plain .photo-zoom__img {
+  max-width: none;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 22px 40px -18px var(--color-polaroid-shadow);
+}
+
+.photo-zoom--plain .photo-zoom__caption {
+  justify-self: start;
+  margin-top: var(--space-3);
+  padding: 7px 14px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
+}
+
+/* The dot in the button's colour, and underlined links, as the label on the page (a11y-subtitles.css) */
+.photo-zoom--plain .photo-zoom__caption::before {
+  display: inline-block;
+  margin-right: var(--space-2);
+  vertical-align: .05em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--zoom-tint, var(--color-sky));
+  content: "";
+}
+
+.photo-zoom--plain .photo-zoom__caption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Rounder squircle corners where supported, as the images on the page; others keep the plain rounding */
+@supports (corner-shape: squircle) {
+  .photo-zoom--plain .photo-zoom__img {
+    border-radius: var(--radius-zoom-plain-squircle);
+    corner-shape: squircle;
+  }
+
+  .photo-zoom--plain .photo-zoom__caption {
+    border-radius: var(--radius-zoom-caption-squircle);
+    corner-shape: squircle;
+  }
+}
+
+/*
+Phones: the images already fill the column on the page, so zoomed they go
+from edge to edge, without the gutter and with square corners. The caption
+keeps a margin, so its card doesn't touch the edges
+*/
+@media (width < 600px) {
+  .photo-zoom--plain {
+    --gutter: 0px;
+  }
+
+  .photo-zoom--plain .photo-zoom__img {
+    border-radius: 0;
+  }
+
+  .photo-zoom--plain .photo-zoom__caption {
+    margin-inline: var(--space-4);
+  }
 }

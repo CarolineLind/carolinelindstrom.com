@@ -160,6 +160,9 @@ pa11y findings in today's draft content (2026-10-23), all in the content, none i
   - [x] Ticked lists in a case keep their layout when an item holds inline code or a link
   - [x] Review (Caroline): the zoom test on a phone (the window sticking above the sliders; on a small phone the start's example page scrolls a little), in Safari and Firefox, and with VoiceOver (are the values read as "113 %"?)
   - [ ] Discuss: a transition on the window's width when the slider moves (left out for now, decision 0022)
+  - [x] Zoom on "Undertexter", the braille photo and FunkaMera, and the zoom test in full screen mode (decision 0026)
+  - [ ] "HTML-semantik" content in WordPress (Caroline): the braille photo's caption starts with a space (shows as a gap after the dot)
+  - [ ] Review (Caroline): the image zoom and the full screen mode on a real phone, in Safari and Firefox, and with VoiceOver (is "Fullskärmsläge" read as the button's name, and does focus stay on it when the dialog opens?)
   - [x] "Avslutningsvis": the text beside a screenshot on a yellow plate, a link with an arrow that opens in a new tab (decision 0023)
   - [x] Review (Caroline): "Avslutningsvis" with VoiceOver (is "öppnas i ny flik" read after "Besök funkamera.se"?) and on a phone
   - [x] "Föreläsningar & webbinarier" and "Mina favoriter": cards with a shared link with an arrow, hidden repeated image links, "(öppnas i ny flik)" on new-tab links (decision 0024)

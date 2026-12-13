@@ -1,0 +1,172 @@
+/* --------------------------------------------------
+ * ---------------- A11Y ZOOM FULL ------------------
+ * -------------------------------------------------- */
+
+/*
+The zoom test's full screen mode (js/a11y-zoom.js): a button beside "Testa
+själv" with a tooltip, and the dialog that fills the window, which the
+whole test moves into so it gets room to show everything. The button's
+expand icon turns into a cross while the test is in the dialog.
+Decision: docs/decisions/0026-a11y-zoom-modes.md.
+*/
+
+/* --------------------- BUTTON --------------------- */
+
+/* The title and the button on one row, the button at its right end */
+.a11y-zoom__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.a11y-zoom__full {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: var(--border-width) solid var(--color-a11y-zoom-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-in-out),
+    color var(--dur-fast) var(--ease-in-out);
+}
+
+.a11y-zoom__full:is(:hover, :focus-visible) {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* The two icons in the same place; the test's state picks one */
+.a11y-zoom__full-icon {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+}
+
+.a11y-zoom__full-icon--close,
+.a11y-zoom[data-full] .a11y-zoom__full-icon--open {
+  display: none;
+}
+
+.a11y-zoom[data-full] .a11y-zoom__full-icon--close {
+  display: block;
+}
+
+/* It needs JavaScript, so it isn't shown without */
+html:not(.js) .a11y-zoom__full {
+  display: none;
+}
+
+/* -------------------- TOOLTIP --------------------- */
+
+/*
+The button's words, which are also its name: hidden as .sr-only until the
+button is hovered or focused, then a small label to its left, over the
+title row's empty middle rather than the first slider's value below. A bridge
+(::before) covers the gap, so the pointer can move onto the label without
+it closing, and Escape puts it away (data-tip-off, WCAG 1.4.13)
+*/
+.a11y-zoom__tip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.a11y-zoom__full:is(:hover, :focus-visible):not([data-tip-off]) .a11y-zoom__tip {
+  top: 50%;
+  right: calc(100% + var(--a11y-zoom-tip-gap));
+  z-index: var(--z-base);
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  clip-path: none;
+  translate: 0 -50%;
+}
+
+.a11y-zoom__full:is(:hover, :focus-visible):not([data-tip-off]) .a11y-zoom__tip::before {
+  position: absolute;
+  inset: 0 calc(-1 * var(--a11y-zoom-tip-gap)) 0 100%;
+  content: "";
+}
+
+/* --------------------- DIALOG --------------------- */
+
+/*
+The whole window, scrolling on its own if the test is taller, with the
+test in the middle at most --a11y-zoom-full-max wide. No header sits above
+it here, so the sticking window (stacked, a11y-zoom.css) sticks to the
+dialog's top, and may be higher. The dialog is in the top layer; the
+z-index is for axe (CLAUDE.md, Gotchas)
+*/
+.a11y-zoom-full {
+  --header-height: 0px;
+  --a11y-zoom-window-max: var(--a11y-zoom-full-window-max);
+
+  z-index: var(--z-dialog);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--gutter);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+/* It sits in the case's text column, which caps its children at 68ch (a11y-case.css) */
+.a11y-case > .wp-block-group__inner-container > .a11y-zoom-full {
+  max-width: none;
+}
+
+.a11y-zoom-full[open] {
+  display: grid;
+  place-items: center;
+}
+
+.a11y-zoom-full::backdrop {
+  background: var(--color-zoom-backdrop);
+}
+
+.a11y-zoom-full > .a11y-zoom {
+  width: 100%;
+  max-width: var(--a11y-zoom-full-max);
+  box-shadow: var(--a11y-zoom-shadow);
+}
+
+/* -------------------- THE MOVE -------------------- */
+
+/*
+The view transition (js/a11y-zoom.js, only with motion on): the panel,
+window, sliders and button move between two places on screen, so one curve
+both ways and a large move's duration (docs/decisions/0004-motion.md)
+*/
+html[data-a11y-zoom-full]::view-transition-group(*),
+html[data-a11y-zoom-full]::view-transition-old(*),
+html[data-a11y-zoom-full]::view-transition-new(*) {
+  animation-duration: var(--dur-slide);
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* The panel is a plain box: stretched to the moving box rather than scaled */
+::view-transition-old(a11y-zoom-panel),
+::view-transition-new(a11y-zoom-panel) {
+  height: 100%;
+}

@@ -89,27 +89,37 @@ prefixed name (WebKit bug 318129)
 /* --------------------- IMAGE ---------------------- */
 
 /*
-The image on a lilac plate that sticks out at the bottom right, turned a
-little. The plate and the image share the grid's first cell, and the negative
+The image on a plate that sticks out at the bottom right, turned a little:
+lilac here, and sky for the images in the case sections (the braille photo
+in "HTML-semantik"), which share these rules and the caption label below
+(--a11y-sub-plate-color, also the caption's dot). The plate and the image share the grid's first cell, and the negative
 margins stretch the plate past it; not position: absolute, which axe reads as
 an unknown background behind the caption (CLAUDE.md, Gotchas). The margin
 below and to the right keeps the plate's corner inside the page
 */
 .a11y-subtitles .wp-block-image {
+  --a11y-sub-plate-color: var(--color-a11y-sub-plate);
+}
+
+.a11y-case .wp-block-image {
+  --a11y-sub-plate-color: var(--color-a11y-case-plate);
+}
+
+:is(.a11y-subtitles, .a11y-case) .wp-block-image {
   display: grid;
   width: calc(100% - var(--a11y-sub-plate));
   margin-bottom: var(--a11y-sub-plate);
 }
 
-.a11y-subtitles .wp-block-image > :not(figcaption) {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image > :not(figcaption) {
   grid-area: 1 / 1;
 }
 
-.a11y-subtitles .wp-block-image::before {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image::before {
   grid-area: 1 / 1;
   margin: var(--a11y-sub-plate) calc(-1 * var(--a11y-sub-plate)) calc(-1 * var(--a11y-sub-plate)) var(--a11y-sub-plate);
   border-radius: var(--radius-lg);
-  background: var(--color-a11y-sub-plate);
+  background: var(--a11y-sub-plate-color);
 
   /* Turned around its left edge, as the Askås film's plate: around its middle, the top left corner peeks out above the image */
   transform: rotate(var(--a11y-sub-plate-turn));
@@ -126,11 +136,11 @@ middle is halfway up the screen. translate and rotate, so the resting
 transform stays. Browsers without scroll-driven animations show it at rest
 */
 @supports (animation-timeline: view()) {
-  .a11y-subtitles .wp-block-image {
+  :is(.a11y-subtitles, .a11y-case) .wp-block-image {
     view-timeline: --a11y-sub-image;
   }
 
-  html[data-motion="on"] .a11y-subtitles .wp-block-image::before {
+  html[data-motion="on"] :is(.a11y-subtitles, .a11y-case) .wp-block-image::before {
     animation: a11y-sub-plate linear both;
     animation-timeline: --a11y-sub-image;
     animation-range: entry 25% cover 50%;
@@ -155,11 +165,11 @@ straightens up with a little spring, as the Askås film's. A state change, so
 one curve both ways (0004). It turns transform, not the translate and rotate
 that the scroll animates, so the two never fight
 */
-.a11y-subtitles .wp-block-image:is(:hover, :focus-within)::before {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image:is(:hover, :focus-within)::before {
   transform: rotate(calc(var(--a11y-sub-plate-turn) / 4));
 }
 
-.a11y-subtitles .wp-block-image img {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image img {
   position: relative;
   display: block;
   width: 100%;
@@ -170,8 +180,8 @@ that the scroll animates, so the two never fight
 
 /* Rounder squircle corners where supported; others keep the plain rounding */
 @supports (corner-shape: squircle) {
-  .a11y-subtitles .wp-block-image::before,
-  .a11y-subtitles .wp-block-image img {
+  :is(.a11y-subtitles, .a11y-case) .wp-block-image::before,
+  :is(.a11y-subtitles, .a11y-case) .wp-block-image img {
     border-radius: var(--radius-a11y-sub-squircle);
     corner-shape: squircle;
   }
@@ -185,7 +195,7 @@ word run and link a column of its own. The dot sits inline before the text.
 Rounded, not a pill, since a credit can wrap it onto several lines. At most
 450 px wide, so a long caption wraps into a label rather than a band
 */
-.a11y-subtitles .wp-block-image figcaption {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image figcaption {
   position: relative;
   justify-self: start;
   max-width: min(var(--a11y-sub-caption-max), calc(100% - 2 * var(--space-4)));
@@ -204,18 +214,18 @@ Rounded, not a pill, since a credit can wrap it onto several lines. At most
     border-color var(--dur-slow) var(--ease-out);
 }
 
-.a11y-subtitles .wp-block-image figcaption::before {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image figcaption::before {
   display: inline-block;
   margin-right: var(--space-2);
   vertical-align: .05em;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-a11y-sub-plate);
+  background: var(--a11y-sub-plate-color);
   content: "";
 }
 
-.a11y-subtitles .wp-block-image figcaption a {
+:is(.a11y-subtitles, .a11y-case) .wp-block-image figcaption a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: .2em;
@@ -225,7 +235,8 @@ Rounded, not a pill, since a credit can wrap it onto several lines. At most
 
 /* A smaller plate on phones, as the Askås film's */
 @media (width < 720px) {
-  .a11y-subtitles {
+  .a11y-subtitles,
+  .a11y-case {
     --a11y-sub-plate: 10px;
   }
 }

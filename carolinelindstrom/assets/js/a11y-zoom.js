@@ -12,11 +12,17 @@ shrinks as a whole (--a11y-zoom-scale, the CSS zoom property), like a
 miniature of a wider screen. While the window sticks above the sliders
 (stacked), the script keeps its height up to date for the CSS, and makes
 the window a tab stop while it has to scroll.
+The button beside "Testa själv" moves the whole test into a dialog that
+fills the window (full screen mode), and back: the same elements, so the
+sliders keep their values. Its icon and words turn into "close"
+(components/a11y-zoom-full.css).
 Loaded only where the shortcode is (inc/accessibility-zoom.php).
-Decision: docs/decisions/0022-a11y-zoom.md.
+Decisions: docs/decisions/0022-a11y-zoom.md, 0026-a11y-zoom-modes.md.
 */
 (function () {
 	'use strict';
+
+	var root = document.documentElement;
 
 	/* The window's width that counts as 100 % zoom: the slider's widest */
 	var fullWidth = 560;
@@ -31,6 +37,130 @@ Decision: docs/decisions/0022-a11y-zoom.md.
 		fs: { prop: '--a11y-zoom-fs', unit: 'px', text: function (v) { return Math.round(v / 16 * 100) + ' %'; } },
 		ls: { prop: '--a11y-zoom-ls', unit: 'em', text: function (v) { return comma(Math.round(v * 100) / 100) + ' em'; } },
 		lh: { prop: '--a11y-zoom-lh', unit: '', text: function (v) { return comma(v.toFixed(1)); } }
+	};
+
+	/* ------------------ FULL SCREEN ------------------ */
+
+	/*
+	The test moves into its dialog and back. A modal <dialog> gives Escape,
+	focus kept inside and the page behind made inert; the test itself moves,
+	not a copy. An empty block as tall as the test keeps its place, so the
+	page doesn't shift. With motion on, a view transition moves the panel,
+	the window, the sliders and the button from one place to the other
+	*/
+	var full = function (test) {
+		var button = test.querySelector('[data-zoom-full]');
+		var dialog = button && document.getElementById(button.getAttribute('data-zoom-full'));
+
+		if (!dialog || typeof dialog.showModal !== 'function') {
+			return;
+		}
+
+		var label = button.querySelector('[data-zoom-full-label]');
+		var spot = document.createElement('div');
+		var busy = false;
+		var parts = {
+			panel: test,
+			window: test.querySelector('.a11y-zoom__window'),
+			controls: test.querySelector('.a11y-zoom__controls'),
+			button: button
+		};
+
+		spot.className = 'a11y-zoom-spot';
+
+		var name = function (on) {
+			Object.keys(parts).forEach(function (key) {
+				parts[key].style.viewTransitionName = on ? 'a11y-zoom-' + key : '';
+			});
+		};
+
+		/* The change, as a view transition with motion on, where the browser has them */
+		var move = function (direction, change) {
+			if (root.getAttribute('data-motion') !== 'on' || typeof document.startViewTransition !== 'function') {
+				change();
+				return Promise.resolve();
+			}
+
+			root.setAttribute('data-a11y-zoom-full', direction);
+			name(true);
+
+			return document.startViewTransition(change).finished.catch(function () {}).then(function () {
+				name(false);
+				root.removeAttribute('data-a11y-zoom-full');
+			});
+		};
+
+		var setOpen = function (open) {
+			var text = button.getAttribute(open ? 'data-label-close' : 'data-label-open');
+
+			test.toggleAttribute('data-full', open);
+			label.textContent = text;
+		};
+
+		var open = function () {
+			busy = true;
+			spot.style.height = test.offsetHeight + 'px';
+
+			move('opening', function () {
+				test.before(spot);
+				dialog.appendChild(test);
+				setOpen(true);
+				dialog.showModal();
+				button.focus();
+			}).then(function () {
+				busy = false;
+			});
+		};
+
+		var close = function () {
+			busy = true;
+
+			move('closing', function () {
+				spot.replaceWith(test);
+				setOpen(false);
+				dialog.close();
+				button.focus({ preventScroll: true });
+			}).then(function () {
+				busy = false;
+			});
+		};
+
+		button.addEventListener('click', function () {
+			if (!busy) {
+				(dialog.open ? close : open)();
+			}
+		});
+
+		/* Escape: the same move back instead of the dialog closing at once */
+		dialog.addEventListener('cancel', function (event) {
+			event.preventDefault();
+
+			if (!busy) {
+				close();
+			}
+		});
+
+		/* A click beside the panel lands on the dialog itself, as with the zoomed photos */
+		dialog.addEventListener('click', function (event) {
+			if (event.target === dialog && !busy) {
+				close();
+			}
+		});
+
+		/*
+		The tooltip can be put away with Escape without moving the pointer or
+		focus (WCAG 1.4.13); it comes back on the next hover or focus
+		*/
+		button.addEventListener('keydown', function (event) {
+			if ('Escape' === event.key && !dialog.open) {
+				button.setAttribute('data-tip-off', '');
+			}
+		});
+		['blur', 'pointerleave'].forEach(function (type) {
+			button.addEventListener(type, function () {
+				button.removeAttribute('data-tip-off');
+			});
+		});
 	};
 
 	document.querySelectorAll('[data-a11y-zoom]').forEach(function (test) {
@@ -140,5 +270,6 @@ Decision: docs/decisions/0022-a11y-zoom.md.
 		}).observe(stage);
 
 		reset();
+		full(test);
 	});
 })();

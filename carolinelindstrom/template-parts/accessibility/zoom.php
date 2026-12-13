@@ -2,7 +2,9 @@
 /**
  * The zoom test in "Zoomtestning" (inc/accessibility-zoom.php): the example
  * page in its window, then the sliders. Stacked, the window sticks above the
- * sliders (components/a11y-zoom.css).
+ * sliders (components/a11y-zoom.css). The button beside "Testa själv" moves
+ * the whole test into the dialog after it, which fills the window
+ * (components/a11y-zoom-full.css), and back.
  *
  * @package carolinelindstrom
  */
@@ -44,7 +46,22 @@ $clind_fields = $args['fields'];
 		</div>
 
 		<div class="a11y-zoom__controls" role="group" aria-labelledby="<?php echo esc_attr( $clind_id . '-title' ); ?>">
-			<p class="a11y-zoom__title" id="<?php echo esc_attr( $clind_id . '-title' ); ?>"><?php esc_html_e( 'Testa själv', 'carolinelindstrom' ); ?></p>
+			<div class="a11y-zoom__top">
+				<p class="a11y-zoom__title" id="<?php echo esc_attr( $clind_id . '-title' ); ?>"><?php esc_html_e( 'Testa själv', 'carolinelindstrom' ); ?></p>
+
+				<?php /* Its words are its tooltip and its name; the script swaps them when the dialog opens */ ?>
+				<button
+					class="a11y-zoom__full"
+					type="button"
+					data-zoom-full="<?php echo esc_attr( $clind_id . '-full' ); ?>"
+					data-label-open="<?php esc_attr_e( 'Fullskärmsläge', 'carolinelindstrom' ); ?>"
+					data-label-close="<?php esc_attr_e( 'Stäng fullskärmsläge', 'carolinelindstrom' ); ?>"
+				>
+					<svg class="a11y-zoom__full-icon a11y-zoom__full-icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+					<svg class="a11y-zoom__full-icon a11y-zoom__full-icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+					<span class="a11y-zoom__tip" data-zoom-full-label><?php esc_html_e( 'Fullskärmsläge', 'carolinelindstrom' ); ?></span>
+				</button>
+			</div>
 
 			<?php
 			foreach ( $clind_fields as $clind_name => $clind_field ) :
@@ -82,3 +99,5 @@ $clind_fields = $args['fields'];
 		</div>
 	</div>
 </div>
+
+<dialog class="a11y-zoom-full" id="<?php echo esc_attr( $clind_id . '-full' ); ?>" aria-labelledby="<?php echo esc_attr( $clind_id . '-title' ); ?>"></dialog>

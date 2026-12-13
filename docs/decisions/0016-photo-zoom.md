@@ -6,7 +6,7 @@
 
 ## In short
 
-Every polaroid with a photo on "Om mig" (the hero's three and the `about-polaroid` groups in "Vägen hit" and "Utanför skärmen") has a small magnifier in its white frame's lower right corner. It moves the polaroid to the middle of the window, straightened, with the photo at its full size and uncropped, and dims the page a little behind it. Caroline's wish: it should feel as if the photo itself moves, not as if a separate overlay opens. Not in the design; added by Caroline.
+Every polaroid with a photo on "Om mig" (the hero's three and the `about-polaroid` groups in "Vägen hit" and "Utanför skärmen") has a small magnifier in its white frame's lower right corner. It moves the polaroid to the middle of the window, straightened, with the photo at its full size and uncropped, and dims the page a little behind it. Caroline's wish: it should feel as if the photo itself moves, not as if a separate overlay opens. Not in the design; added by Caroline. Reused for the images on "Tillgänglighet" (0026).
 
 ## Decisions
 

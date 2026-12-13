@@ -61,6 +61,7 @@ function clind_enqueue_styles() {
 		'cl-a11y-keys'   => 'assets/css/components/a11y-keys.css',
 		'cl-a11y-zoom'   => 'assets/css/components/a11y-zoom.css',
 		'cl-a11y-zoom-w' => 'assets/css/components/a11y-zoom-window.css',
+		'cl-a11y-zoom-f' => 'assets/css/components/a11y-zoom-full.css',
 		'cl-a11y-result' => 'assets/css/components/a11y-result.css',
 		'cl-a11y-more'   => 'assets/css/components/a11y-more.css',
 		'cl-a11y-talks'  => 'assets/css/components/a11y-talks.css',
@@ -81,7 +82,7 @@ The header (toggles, mobile menu) and the footer (animations on scroll): on ever
 page, since both are. The hero's tilt and scroll fallback, the "Läs vidare" carousel and the code
 editor only on the start page; the polaroids' drag, shuffle and zoom and the laptop
 (which loads three.js itself, when it comes near the screen) only on Om mig; the
-orbit's tilt and the clickable keys only on Tillgänglighet.
+orbit's tilt, the clickable keys and the image zoom only on Tillgänglighet.
 */
 function clind_enqueue_scripts() {
 	$scripts = array(
@@ -102,8 +103,9 @@ function clind_enqueue_scripts() {
 	}
 
 	if ( is_page( 'tillganglighet' ) ) {
-		$scripts['clind-a11y-hero'] = 'assets/js/a11y-hero.js';
-		$scripts['clind-a11y-keys'] = 'assets/js/a11y-keys.js';
+		$scripts['clind-a11y-hero']  = 'assets/js/a11y-hero.js';
+		$scripts['clind-a11y-keys']  = 'assets/js/a11y-keys.js';
+		$scripts['clind-photo-zoom'] = 'assets/js/photo-zoom.js';
 	}
 
 	foreach ( $scripts as $handle => $path ) {

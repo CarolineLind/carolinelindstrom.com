@@ -91,6 +91,15 @@ readable at 320 px and 400 % zoom (WCAG 1.4.10)
   background: none;
 }
 
+/* Squircle corners where supported, as the code editor on the start page; others keep the plain rounding */
+@supports (corner-shape: squircle) {
+  .a11y-case .wp-block-code:not(.a11y-code *),
+  .a11y-code > .wp-block-group__inner-container {
+    border-radius: var(--radius-code-squircle);
+    corner-shape: squircle;
+  }
+}
+
 /* --- HEAD --- */
 
 /* The file name, and the bold label as a pill */

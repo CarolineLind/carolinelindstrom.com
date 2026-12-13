@@ -528,6 +528,22 @@ Breakpoints (media queries can't read variables):
   --color-zoom-backdrop: rgb(0 0 0 / 45%);
 
   /*
+  Zoomed images on "Tillgänglighet" (components/photo-zoom.css, "plain"):
+  a larger disc on the larger images, in a colour of its own on each (the
+  plates' lilac and yellow, sky for the braille photo), and the room the
+  caption takes below a zoomed image. Squircle corners where supported, as
+  the images on the page (--radius-a11y-sub-squircle)
+  */
+  --zoom-plain-button: 36px;
+  --zoom-plain-button-inset: 12px;
+  --zoom-plain-frame-y: 72px;
+  --radius-zoom-plain-squircle: 38px;
+  --radius-zoom-caption-squircle: 22px;
+  --color-zoom-subtitles: var(--color-a11y-sub-plate);
+  --color-zoom-case: var(--color-a11y-case-plate);
+  --color-zoom-result: var(--color-a11y-result-plate);
+
+  /*
   "Tillgänglighet" hero (components/a11y-*.css): the
   title on one line at every width (sized by its column, a container: the
   word is 5.7 font sizes wide, so 17cqi leaves a little room; the design's
@@ -566,7 +582,8 @@ Breakpoints (media queries can't read variables):
   "Ta till exempel undertexter" on "Tillgänglighet" (components/a11y-subtitles.css):
   the heading's bold word (yellow in dark mode, a marker stroke in light), the
   lilac plate behind the image, how far it sticks out and turns, the rounder
-  corners where squircles work, and the caption label's widest
+  corners where squircles work, and the caption label's widest. The case
+  sections' images (the braille photo) share the plate and label, on sky
   */
   --color-a11y-sub-word: var(--color-yellow);
   --color-a11y-sub-mark: transparent;
@@ -576,6 +593,7 @@ Breakpoints (media queries can't read variables):
   --a11y-sub-plate-turn: 2deg;
   --radius-a11y-sub-squircle: 38px;
   --a11y-sub-caption-max: 450px;
+  --color-a11y-case-plate: var(--color-sky);
 
   /*
   "WCAG" on "Tillgänglighet" (components/a11y-wcag.css): the tinted band, the
@@ -771,6 +789,15 @@ Breakpoints (media queries can't read variables):
   --color-a11y-zoom-logo: #6A60D6;
   --color-a11y-zoom-button: #FFE486;
   --color-a11y-zoom-button-text: #15131F;
+
+  /*
+  The zoom test in full screen mode (components/a11y-zoom-full.css): how
+  wide the panel may grow, the tooltip's gap to its button, and how high
+  the sticking window may be in the dialog, where no header sits above it
+  */
+  --a11y-zoom-full-max: 960px;
+  --a11y-zoom-tip-gap: 6px;
+  --a11y-zoom-full-window-max: 60svh;
 
   /* Reveal (components/reveal.css): how far a block slides up as it scrolls in */
   --reveal-distance: 32px;
